@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion de produits numériques (420.BG) — Est-ce pour toi ?</title>
+<style>
+:root{
+  --bg:#F8F5E9; --panel:#FFFFFF; --ink:#07181E; --muted:#47585F; --border:#D8D2BC;
+  --accent:#00587C; --accent-ink:#FFFFFF; --soft:#E6EEF0;
+  --head-bg:#00587C; --head-ink:#FFFFFF;
+  --note-bg:#FBF0D3; --note-ink:#4F3B00; --focus:#685EF7;
+  --c-fon:#685EF7; --t-fon:#FFFFFF;
+  --c-don:#00587C; --t-don:#FFFFFF;
+  --c-sec:#CDC19E; --t-sec:#07181E;
+  --c-gpp:#CC9F11; --t-gpp:#07181E;
+  --c-pra:#EB2D37; --t-pra:#07181E;
+}
+html[data-theme="dark"]{
+  --bg:#07181E; --panel:#0E2630; --ink:#F8F5E9; --muted:#A8B8BE; --border:#21404D;
+  --accent:#7CC4E3; --accent-ink:#07181E; --soft:#12303C;
+  --head-bg:#0B2E3D; --head-ink:#F8F5E9;
+  --note-bg:#3A2F10; --note-ink:#F2D88A; --focus:#9A93FF;
+  --c-don:#7CC4E3; --t-don:#07181E;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Modern Gothic',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-weight:400;letter-spacing:-0.02em;line-height:1.15;margin:0}
+p{margin:0 0 .8em}
+ul{margin:.3em 0 .8em;padding-left:1.2em}
+li{margin:.2em 0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--head-bg);color:var(--head-ink);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:8px 16px}
+.bar .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg-btn{display:flex;border:1px solid color-mix(in srgb,var(--head-ink) 45%,transparent);border-radius:8px;overflow:hidden}
+.seg-btn button{border:0;background:transparent;color:var(--head-ink);padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg-btn button[aria-pressed="true"]{background:color-mix(in srgb,var(--head-ink) 22%,transparent);font-weight:700}
+.tbtn{border:1px solid color-mix(in srgb,var(--head-ink) 45%,transparent);background:transparent;color:var(--head-ink);
+  border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.tbtn:hover,.seg-btn button:hover{background:color-mix(in srgb,var(--head-ink) 14%,transparent)}
+
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.hero{padding:28px 0 8px}
+.kicker{font-size:14px;color:var(--muted);margin-bottom:6px}
+h1{font-size:clamp(30px,6vw,48px);letter-spacing:-0.03em;line-height:1.02}
+h1 .code{color:var(--accent);white-space:nowrap}
+.lead{color:var(--muted);margin-top:12px;max-width:62ch}
+
+nav.jump{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:thin}
+nav.jump button{flex:0 0 auto;border:1px solid var(--border);background:var(--panel);color:var(--ink);
+  padding:7px 13px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+nav.jump button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* sections */
+details.sec{background:var(--panel);border:1px solid var(--border);border-radius:14px;margin:14px 0;scroll-margin-top:64px}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:16px 18px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{font-size:clamp(22px,4vw,28px);flex:1}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:50% 50% 50% 8px;background:var(--accent);color:var(--accent-ink);
+  display:grid;place-items:center;font-size:15px}
+.chev{flex:0 0 auto;transition:transform .2s;color:var(--muted)}
+details[open]>summary .chev{transform:rotate(90deg)}
+.body{padding:2px 18px 18px}
+
+.script{border-left:5px solid var(--accent);background:var(--soft);padding:14px 16px;border-radius:0 10px 10px 0;font-size:19px;line-height:1.45}
+.tag{display:inline-block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.chip{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.chip small{display:block;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.chip b{font-weight:600}
+.chiplink{display:block;margin-top:6px;font-size:14.5px}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0 18px}
+.col{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.col h3{font-size:19px;margin-bottom:6px;color:var(--accent)}
+.col.mid{border:2px solid var(--accent)}
+.col ul{padding-left:1.1em;font-size:15.5px}
+
+figure{margin:14px 0}
+figcaption{font-size:14px;color:var(--muted)}
+.chartwrap{overflow-x:auto}
+.chart{width:100%;height:auto;display:block;max-width:760px;min-width:540px}
+.chart .grid{stroke:var(--border);stroke-width:1}
+.chart .axl{fill:var(--muted);font-size:12px}
+.chart .tot{fill:var(--ink);font-size:12.5px;font-weight:700}
+.chart .seg{stroke:var(--panel);stroke-width:1.5}
+.chart .segt{font-size:12px;font-weight:700}
+.seg-fon{fill:var(--c-fon)} .seg-don{fill:var(--c-don)} .seg-sec{fill:var(--c-sec)} .seg-gpp{fill:var(--c-gpp)} .seg-pra{fill:var(--c-pra)}
+.st-fon{fill:var(--t-fon)} .st-don{fill:var(--t-don)} .st-sec{fill:var(--t-sec)} .st-gpp{fill:var(--t-gpp)} .st-pra{fill:var(--t-pra)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.sw-fon{background:var(--c-fon)} .sw-don{background:var(--c-don)} .sw-sec{background:var(--c-sec)} .sw-gpp{background:var(--c-gpp)} .sw-pra{background:var(--c-pra)}
+.legend{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 16px;font-size:15px}
+.legend li{margin:0}
+.takeaway{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:16px}
+.note{background:var(--note-bg);color:var(--note-ink);border-radius:10px;padding:10px 14px;font-size:15px}
+
+details.sub{border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--bg)}
+details.sub>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+details.sub>summary::-webkit-details-marker{display:none}
+details.sub>summary::before{content:"›";display:inline-block;transition:transform .2s;color:var(--muted);font-size:20px;line-height:1}
+details.sub[open]>summary::before{transform:rotate(90deg)}
+details.sub .inner{padding:0 14px 12px}
+.dim{color:var(--muted);font-weight:400}
+.courselist{list-style:none;padding:0}
+.courselist li{display:flex;gap:8px;align-items:baseline;justify-content:space-between;border-bottom:1px dashed var(--border);padding:4px 0}
+.courselist li span.h{color:var(--muted);white-space:nowrap}
+.field{margin:.5em 0}
+.field b{color:var(--accent)}
+.qb{border-bottom:1px dashed var(--border);padding:10px 0 4px}
+.qb p{margin:0 0 .45em}
+.qb .fu{color:var(--muted)}
+.qb .gs b{color:var(--accent)}
+details.sub .takeaway{margin-top:12px}
+.official{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:15.5px}
+.official p{margin:0 0 .5em}
+.src li{margin:.5em 0}
+.src .d{color:var(--muted);font-size:14.5px;display:block}
+
+footer{max-width:900px;margin:30px auto 60px;padding:0 16px;color:var(--muted);font-size:13px}
+.ai-attribution{max-width:680px;margin:10px auto 0;border-top:1px solid var(--border);padding-top:12px}
+.ai-attribution summary{cursor:pointer;font-weight:600;text-align:center}
+.ai-attribution p{margin:8px 0 0;font-size:12.5px;line-height:1.5}
+
+@media (max-width:560px){ body{font-size:16px} .script{font-size:17.5px} .bar{position:static} }
+@media print{
+  .bar,nav.jump{display:none}
+  body{background:#fff;color:#000}
+  details.sec,.col,.chip{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="tools">
+    <div class="seg-btn" role="group" aria-label="Langue / Language / Idioma">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+    <button type="button" class="tbtn" id="btnAll"></button>
+    <button type="button" class="tbtn" id="btnPrint"></button>
+    <button type="button" class="tbtn" id="btnTheme"></button>
+  </div>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="h1"></h1>
+    <p class="lead" id="lead"></p>
+    <nav class="jump" id="jump" aria-label="Sections"></nav>
+  </header>
+  <main id="main"></main>
+</div>
+<footer id="foot"></footer>
+
+<script>
+"use strict";
+/* ============================================================
+   Nothing is stored: no localStorage, no cookies, no requests.
+   Language: FR by default, or ?lang=en / ?lang=es in the URL.
+   ============================================================ */
+
+/* ---------- Course data ----------
+   [session, axis, hours, FR, EN, ES]
+   axes: fon = Fondements informatiques, don = Données et intelligence numérique,
+         sec = Sécurité de l'information, gpp = Gestion de projet et de produit, pra = Praxis professionnelle */
+const COURSES = [
+ [1,'pra',45,"Planification de carrière","Career Planning","Planificación de carrera"],
+ [1,'fon',45,"Outils informatiques","Computer Tools","Herramientas informáticas"],
+ [1,'fon',90,"Introduction à la programmation","Introduction to Programming","Introducción a la programación"],
+ [1,'fon',60,"Mathématiques appliquées à l’informatique","Applied Mathematics","Matemáticas aplicadas a la informática"],
+ [1,'pra',45,"Communication organisationnelle","Organizational Communication","Comunicación organizacional"],
+ [1,'fon',45,"Architecture des ordinateurs","Computer Architecture","Arquitectura de computadoras"],
+ [2,'fon',90,"Programmation orientée objet","Object-Oriented Programming","Programación orientada a objetos"],
+ [2,'sec',45,"Sécurité de l’information","Computer Security","Seguridad de la información"],
+ [2,'gpp',60,"Gestion d’équipe","Team Management","Gestión de equipos"],
+ [2,'pra',75,"Recherche, éthique et profession","Research, Ethics and Profession","Investigación, ética y profesión"],
+ [3,'don',90,"Bases de données","Databases","Bases de datos"],
+ [3,'gpp',75,"Introduction à la gestion de projets","Introduction to Project Management","Introducción a la gestión de proyectos"],
+ [3,'fon',60,"Création et gestion de site web","Website Creation and Management","Creación y gestión de sitios web"],
+ [3,'don',60,"Introduction à l’intelligence artificielle","Introduction to Artificial Intelligence","Introducción a la inteligencia artificial"],
+ [3,'pra',45,"Créativité, innovation et pensée critique","Creativity, Innovation and Critical Thinking","Creatividad, innovación y pensamiento crítico"],
+ [4,'don',75,"Gouvernance des données","Data Governance","Gobernanza de datos"],
+ [4,'gpp',60,"Méthodologie de projet","Project Methodology","Metodología de proyectos"],
+ [4,'sec',75,"Outils de cybersécurité","Cybersecurity Tools","Herramientas de ciberseguridad"],
+ [4,'gpp',150,"Projet intégrateur de compétences (épreuve synthèse de programme)","Integrative Skills Project","Proyecto integrador de competencias (prueba de síntesis del programa)"],
+ [5,'don',75,"Modélisation des systèmes et optimisation","Systems Modeling and Optimization","Modelado de sistemas y optimización"],
+ [5,'don',90,"Décision par données et simulation","Data-Driven Decision-Making and Simulation","Decisión basada en datos y simulación"],
+ [5,'fon',45,"Système d’exploitation et réseautique","Operating System and Networking","Sistemas operativos y redes"],
+ [5,'don',75,"Développement d’applications bases de données","Database Application Development","Desarrollo de aplicaciones con bases de datos"],
+ [5,'pra',45,"Intégration professionnelle","Professional Integration","Integración profesional"],
+ [6,'gpp',45,"Gestion du cycle de vie du projet","Project Lifecycle Management","Gestión del ciclo de vida del proyecto"],
+ [6,'sec',75,"Sécurité des terminaux","End-point Security","Seguridad de los dispositivos finales"],
+ [6,'pra',270,"Stage (épreuve synthèse de programme)","Internship","Pasantía profesional"]
+];
+const AX = ['fon','don','sec','gpp','pra'];
+const SESS_AX = {}, SESS_TOT = {}, AX_TOT = {fon:0,don:0,sec:0,gpp:0,pra:0};
+let GRAND = 0;
+COURSES.forEach(c=>{
+  SESS_AX[c[0]] = SESS_AX[c[0]] || {};
+  SESS_AX[c[0]][c[1]] = (SESS_AX[c[0]][c[1]]||0) + c[2];
+  SESS_TOT[c[0]] = (SESS_TOT[c[0]]||0) + c[2];
+  AX_TOT[c[1]] += c[2]; GRAND += c[2];
+});
+const STAGE_H = 270;
+const TECH_H = AX_TOT.fon + AX_TOT.don + AX_TOT.sec;
+
+/* ---------- Content ---------- */
+const FOOT_FR = {
+  title:"Comment cet outil a été créé",
+  p1:"Cet outil a été construit par une collaboration itérative entre Elisa Schaeffer, Doyenne de la Technologie et du Design, et Claude (Anthropic), un assistant IA. Le contenu pédagogique, la structure, les fonctionnalités, les priorités et les choix éditoriaux ont été définis, questionnés et affinés par Elisa à chaque étape. Claude a généré le code, proposé des formulations et signalé les incohérences — mais chaque décision substantielle a été prise par un être humain.",
+  p2:"Ce n’est pas du contenu IA généré en une seule fois. C’est le résultat d’un dialogue de révision prolongé : chaque session a été lue, critiquée et corrigée. L’outil évolue.",
+  p3s:"Utilisation réfléchie de l’IA",
+  p3:"L’IA générative est un outil de travail, non un substitut au jugement professionnel. Ce projet illustre une approche où l’humain reste l’auteur·rice : l’IA amplifie la capacité de production, mais la responsabilité éditoriale, pédagogique et éthique reste entièrement humaine. Dernière mise à jour : octobre 2026."
+};
+const FOOT_EN = {
+  title:"How this tool was made",
+  p1:"This tool was built through an iterative collaboration between Elisa Schaeffer, Dean of Technology and Design, and Claude (Anthropic), an AI assistant. The pedagogical content, structure, features, priorities, and editorial choices were defined, questioned, and refined by Elisa at every step. Claude generated the code, proposed wording, and flagged inconsistencies — but every substantive decision was made by a human.",
+  p2:"This is not one-shot AI-generated content. It is the result of an extended review dialogue: each session was read, critiqued, and corrected. The tool continues to evolve.",
+  p3s:"Thoughtful use of AI",
+  p3:"Generative AI is a working tool, not a substitute for professional judgment. This project illustrates an approach where the human remains the author: AI amplifies production capacity, but editorial, pedagogical, and ethical responsibility remains entirely human. Last updated: October 2026."
+};
+const FOOT_ES = {
+  title:"Cómo se creó esta herramienta",
+  p1:"Esta herramienta fue construida mediante una colaboración iterativa entre Elisa Schaeffer, Decana de Tecnología y Diseño, y Claude (Anthropic), un asistente de IA. El contenido pedagógico, la estructura, las funciones, las prioridades y las decisiones editoriales fueron definidos, cuestionados y refinados por Elisa en cada etapa. Claude generó el código, propuso formulaciones y señaló inconsistencias, pero cada decisión sustantiva fue tomada por una persona.",
+  p2:"No es contenido generado por IA de una sola vez. Es el resultado de un diálogo de revisión prolongado: cada sesión fue leída, criticada y corregida. La herramienta sigue evolucionando.",
+  p3s:"Uso reflexivo de la IA",
+  p3:"La IA generativa es una herramienta de trabajo, no un sustituto del juicio profesional. Este proyecto ilustra un enfoque en el que la persona humana sigue siendo la autora: la IA amplía la capacidad de producción, pero la responsabilidad editorial, pedagógica y ética sigue siendo enteramente humana. Última actualización: octubre de 2026."
+};
+
+const C = {};
+
+/* ===================== FRANÇAIS ===================== */
+C.fr = {
+  locale:'fr-CA', pct:n=>n+' %',
+  docTitle:'Gestion de produits numériques (420.BG) — Est-ce pour toi ?',
+  kicker:'DEC Techniques de l’informatique (420.B0) · profil 420.BG',
+  h1a:'Gestion de produits numériques',
+  lead:'Tu aimes la technologie, mais ce qui t’allume vraiment, c’est de faire avancer des projets, de comprendre ce dont les gens ont besoin et de coordonner une équipe ? Cette page t’aide à voir si ce profil est fait pour toi. Ouvre les sections qui t’intéressent.',
+  expandAll:'Tout ouvrir', collapseAll:'Tout fermer', print:'Imprimer', toDark:'Mode sombre', toLight:'Mode clair',
+  nav:{pitch:'En bref',where:'Entre gestion et TI',learn:'Ce que tu apprends',fits:'Est-ce pour toi ?',say:'Tes questions',jobs:'Après le diplôme'},
+  axes:{fon:'Fondements informatiques',don:'Données et intelligence numérique',sec:'Sécurité de l’information',gpp:'Gestion de projet et de produit',pra:'Praxis professionnelle'},
+  pitch:{
+    h:'En bref', tag:'L’idée en 30 secondes',
+    script:'Le profil Gestion de produits numériques, c’est un DEC en techniques de l’informatique avec un virage vers le produit et la coordination. Tu apprends à programmer, à gérer des données et à sécuriser des systèmes — assez pour parler d’égal à égal avec une équipe de développement — et tu apprends à analyser les besoins des utilisateurs, à prioriser les fonctionnalités et à coordonner la livraison avec les méthodes agiles de l’industrie. Ce n’est ni un programme de gestion qui survole la technologie, ni un programme de TI centré sur le code : c’est le pont entre les deux.',
+    chips:[
+      ['Diplôme','DEC (diplôme d’études collégiales), 420.B0 — profil 420.BG'],
+      ['Durée','6 sessions'],
+      ['Heures','2 670 h : 2 010 h de cours spécifiques + 660 h de formation générale'],
+      ['Unités','89,33 unités'],
+      ['Stage','270 h en session 6'],
+      ['Ordinateur','Ton propre ordinateur, PC ou Mac (catégorie Créativité)','https://collegelasalle.lcieducation.com/fr/admission-et-aide-financiere/vous-etes-admis/technological-requirements/list-of-programs','Voir les exigences technologiques']
+    ]
+  },
+  where:{
+    h:'Entre la gestion et les TI',
+    intro:'Ce profil emprunte aux deux mondes. Voici ce que tu y retrouves.',
+    cols:[
+      {t:'Côté gestion',items:['Gestion d’équipe (60 h)','Introduction à la gestion de projets (75 h)','Méthodologie de projet (60 h)','Gestion du cycle de vie du projet (45 h)','Communication organisationnelle (45 h)']},
+      {t:'Côté TI',items:['Introduction à la programmation (90 h)','Programmation orientée objet (90 h)','Bases de données (90 h)','Création et gestion de site web (60 h)','Sécurité : 3 cours (195 h)']},
+      {t:'Ce qui le distingue',mid:true,items:['Données et décision : gouvernance, modélisation, simulation (240 h)','Intelligence artificielle et développement assisté par IA','Créativité, innovation et pensée critique (45 h)','Projet intégrateur (150 h) et stage (270 h)']}
+    ],
+    chartH:'Où vont tes 2 010 h de cours spécifiques',
+    chartDesc:'Histogramme empilé : heures de cours spécifiques par session, réparties en cinq axes.',
+    sess:'S', hrs:'h',
+    takeaway:'{tech} des heures spécifiques sont techniques (fondements, données, sécurité), {gpp} portent sur la gestion de projet et de produit et {pra} sur la pratique professionnelle, dont le stage, qui pèse {stage} à lui seul.',
+    note:'Regroupement en cinq axes fait pour cette page : le projet intégrateur est compté dans Gestion de projet et de produit, le stage dans Praxis professionnelle. Survole une barre pour voir les cours.'
+  },
+  learn:{
+    h:'Ce que tu apprends',
+    endState:'À la fin, tu sais analyser des besoins d’affaires, prioriser des fonctionnalités et coordonner la réalisation de solutions numériques au sein d’une équipe de développement.',
+    outH:'Ce que tu sauras faire',
+    out:[
+      'Planifier, gérer et superviser des projets numériques avec les méthodes de gestion de projet adaptées aux environnements technologiques.',
+      'Exploiter les données pour appuyer les décisions : bases de données, gouvernance, analyse et simulation.',
+      'Maîtriser les bases de la programmation, de l’architecture des systèmes et du développement web pour comprendre les équipes techniques et collaborer efficacement avec elles.',
+      'Intégrer l’intelligence artificielle, l’innovation et la pensée critique dans la conception et l’amélioration de produits numériques.'
+    ],
+    aiH:'Développer avec l’IA — le « vibe coding » pris au sérieux',
+    aiP:['Le développement assisté par l’IA fait partie de la formation, y compris l’art de formuler de bonnes consignes (prompting).','L’idée : décrire ce que tu veux, diriger un assistant de programmation, relire, tester et rester responsable de ce que tu livres. Tu vas vite, mais tu comprends ce que tu livres — c’est pourquoi le profil garde une base solide en programmation, en bases de données et en sécurité.'],
+    coursesH:'Tes cours, session par session',
+    session:'Session', courses:'cours',
+    genH:'Formation générale (660 h)',
+    gen:'3 cours d’éducation physique (90 h) · 3 cours de philosophie (150 h) · 4 cours de langue et littérature (240 h) · 2 cours de langue seconde (90 h) · 2 cours complémentaires (90 h)'
+  },
+  fits:{
+    h:'Est-ce pour toi ?',
+    intro:'Ce n’est pas un test : ce sont des profils qu’on reconnaît ou non. Ouvre ceux qui te ressemblent. Chaque carte te dit ce que tu pourrais dire, pourquoi ça te va et ce qu’il faut te demander.',
+    hear:'Tu te reconnais si tu dis', why:'Pourquoi ça te va', check:'À te demander',
+    personas:[
+      {t:'Tu es celle ou celui qui organise',
+       hear:'« C’est moi qui coordonne les travaux d’équipe. » « J’aime que ça avance. » « J’aime la techno, mais je ne veux pas coder toute la journée. »',
+       why:'Gestion d’équipe, méthodes de projet et communication occupent une place centrale. Les fonctions visées incluent chargé(e) de projet en TI et coordonnateur(trice) de projets Web et applicatifs.',
+       check:'Es-tu prêt·e à programmer pour vrai ? Le programme compte 90 h d’introduction à la programmation et 90 h de programmation orientée objet.'},
+      {t:'Tu as des idées et tu les prototypes',
+       hear:'« J’ai fait une app ou un site avec des outils d’IA. » « Je veux comprendre ce qui se passe en dessous. »',
+       why:'Le développement assisté par IA fait partie de la formation, appuyé sur la programmation, les bases de données et la sécurité : tu apprends à diriger l’outil et à vérifier ce qu’il produit.',
+       check:'As-tu la patience de chasser un bogue ? Le programme cultive explicitement la persévérance face aux erreurs de code ou de configuration.'},
+      {t:'Tu veux comprendre ce dont les gens ont besoin',
+       hear:'« Je veux savoir pourquoi les gens utilisent ça. » « C’est moi qui fais le pont entre les équipes. »',
+       why:'Analyse des besoins, priorisation des fonctionnalités et données pour décider (gouvernance, simulation) : c’est le cœur du travail d’analyste d’affaires TI et de gestionnaire de produit.',
+       check:'Aimes-tu t’appuyer sur des données pour décider ? Le programme compte trois cours de données et de décision (gouvernance, modélisation, simulation).'},
+      {t:'Tu changes de voie',
+       hear:'« Je viens de l’administration, des affaires ou d’un domaine créatif, et je veux entrer en techno. »',
+       why:'Tu obtiens une base technique sans devoir devenir spécialiste du code, et un stage de 270 h en fin de parcours.',
+       check:'Es-tu prêt·e à apprendre la programmation à partir de zéro ? Le parcours commence par un cours d’introduction dès la première session.'},
+      {t:'Tu arrives d’ailleurs',
+       hear:'« Je cherche un diplôme collégial québécois avec un stage. » « Mes études ne sont pas du système québécois. »',
+       why:'Un parcours de 6 sessions avec stage de 270 h, et des fonctions en technologie et en gestion de projet qui se recrutent sur plusieurs marchés (voir Après le diplôme).',
+       check:'Veux-tu un diplôme qui inclut un stage en milieu de travail avant la fin ? Le parcours en compte un de 270 h, en dernière session.'}
+    ],
+    notH:'Ce n’est probablement pas pour toi si…',
+    not:[
+      'tu veux surtout programmer toute la journée (développement logiciel, ingénierie) : un programme centré sur le développement logiciel te conviendra mieux. Ici, la programmation sert à collaborer avec les équipes techniques.',
+      'tu veux de la gestion pure (finance, marketing, ressources humaines) avec peu de technologie : {tech} des heures spécifiques sont techniques.',
+      'tu évites le travail d’équipe, les présentations et la communication : ils sont au cœur du profil (gestion d’équipe, communication organisationnelle, leadership et collaboration).'
+    ],
+    qH:'Des questions à te poser',
+    qFollow:'Pour creuser', qFit:'Bon signe',
+    q:[
+      {q:'Qu’est-ce que tu as organisé, construit ou réparé dont tu es fier·ère ?',
+       f:'Ta fierté vient de quoi : que ça fonctionne, ou que les gens s’y soient retrouvés ?',
+       g:'tu parles du résultat pour les autres (une équipe qui a avancé, un outil que les gens ont adopté) ou d’avoir fait tenir ensemble des gens et de la technique. Si tu parles surtout de la prouesse technique elle-même, un programme centré sur le développement logiciel te conviendra peut-être mieux.'},
+      {q:'Quand un projet de groupe déraille, quel rôle prends-tu naturellement ?',
+       f:'Qu’est-ce que tu fais en premier ?',
+       g:'tu clarifies qui fait quoi, tu refais le plan, tu parles aux gens pour débloquer la situation — ou tu fais le pont entre celles et ceux qui comprennent la technique et les autres.'},
+      {q:'Devant un bogue ou un outil qui ne marche pas, quel est ton premier réflexe ?',
+       f:'Et si ça ne marche toujours pas deux heures plus tard ?',
+       g:'tu cherches, tu testes, tu demandes de l’aide ou tu documentes le problème sans abandonner. Le programme cultive volontairement la persévérance face aux erreurs de code ou de configuration. Ce sera plus difficile si tu perds l’intérêt dès que la technique résiste.'},
+      {q:'Préfères-tu décider quoi construire, ou le construire toi-même ?',
+       f:'Et si tu devais choisir pour une semaine complète ?',
+       g:'tu aimes décider quoi construire et pourquoi, et tu es content·e de comprendre comment c’est construit sans en faire ton travail à temps plein. Si ce que tu veux surtout, c’est construire, regarde du côté des programmes de développement logiciel.'},
+      {q:'Où as-tu déjà utilisé des outils d’IA, et que vérifies-tu avant de leur faire confiance ?',
+       f:'Qu’est-ce qui s’est passé la dernière fois que tu n’as pas vérifié ?',
+       g:'tu t’en sers pour aller plus vite ET tu relis, tu testes, tu questionnes ce qu’ils te donnent. C’est exactement le réflexe que le programme cultive : diriger l’outil et rester responsable de ce que tu livres. Si tu fais confiance sans vérifier, c’est un point à travailler — et le programme t’y entraîne.'},
+      {q:'Dans cinq ans, qu’aimerais-tu qu’on dise de ton travail ?',
+       f:'Qui le dit : un client, une équipe, un patron ?',
+       g:'« elle fait avancer les choses », « il comprend autant les gens que la technologie », « on lui fait confiance pour livrer ». Ces phrases décrivent les fonctions visées (chargé·e de projet, analyste, gestionnaire de produit).'}
+    ],
+    qEnd:'Si tu te reconnais dans la plupart des bons signes, ce profil mérite une place sur ta liste courte. Si tes réponses vont surtout dans l’autre sens, regarde un programme centré sur le développement logiciel ou, à l’inverse, sur la gestion pure.',
+    sbH:'Les qualités que le profil cultive chez toi',
+    sb:['Rigueur et précision dans la résolution de problèmes techniques','Persévérance face aux erreurs de code ou de configuration','Esprit critique face à la qualité des données et éthique dans leur utilisation','Leadership et collaboration','Adaptabilité face aux imprévus et aux changements de priorités']
+  },
+  say:{
+    h:'Tes questions',
+    qa:[
+      ['« C’est de la TI ou de la gestion ? »','Les deux, dans cet ordre : c’est un DEC en techniques de l’informatique (420.B0), avec une base technique complète, et un profil qui te pousse vers l’analyse des besoins, le produit et la coordination d’équipes. Tu en sors prêt·e pour des fonctions comme analyste d’affaires TI, coordonnateur ou analyste de produit, ou coordonnateur de projet.'],
+      ['« Vais-je devenir programmeur·se ? »','Tu vas programmer — introduction, programmation orientée objet, bases de données, applications connectées, site web — assez pour comprendre les équipes techniques et collaborer avec elles. Le profil ne vise pas à former des spécialistes du code : il vise celles et ceux qui orchestrent le travail autour du code.'],
+      ['« Et l’IA, on s’en sert vraiment ? »','Oui. Le développement assisté par IA, y compris savoir formuler de bonnes consignes (prompting), fait partie de la formation, et tu suis un cours d’introduction à l’intelligence artificielle en session 3. L’objectif : aller vite sans livrer ce que tu ne comprends pas.'],
+      ['« Y a-t-il des cours de gestion de produit ? »','Il n’y a pas de cours intitulé « gestion de produit ». Ce qu’on peut dire : le programme est organisé en cinq axes dont « Gestion de projet et de produit », et il vise l’analyse des besoins, la priorisation des fonctionnalités et la coordination avec le développement à travers les cours de gestion de projet et d’équipe, les cours de données et de décision, la créativité et l’innovation, le projet intégrateur et le stage.'],
+      ['« L’IA ne va-t-elle pas prendre ces emplois ? »','Personne ne peut le garantir. Les données citées plus bas montrent que les gestionnaires de projet figurent parmi les catégories à forte croissance nette d’ici 2030 (Forum économique mondial), mais elles ne portent pas sur le titre exact de gestionnaire de produit. Le profil mise sur ce qui reste humain — analyser les besoins, prioriser, coordonner, juger — tout en te faisant pratiquer l’IA.'],
+      ['« Quels emplois après ? »','Chargé(e) de projet en TI ; gestionnaire de produits numériques (product manager) ; analyste en données et systèmes d’information ; coordonnateur(trice) de projets Web et applicatifs ; spécialiste en gouvernance des données ; conseiller(ère) en transformation numérique.']
+    ]
+  },
+  jobs:{
+    h:'Après le diplôme',
+    rolesH:'Les fonctions vers lesquelles le profil te prépare',
+    roles:['Chargé(e) de projet en technologies de l’information','Gestionnaire de produits numériques (product manager)','Analyste en données et systèmes d’information','Coordonnateur(trice) de projets Web et applicatifs','Spécialiste en gouvernance des données','Conseiller(ère) en transformation numérique'],
+    exp:'Avec de l’expérience, ces parcours mènent aussi vers des fonctions de chef de projet et de gestion des technologies.',
+    dataH:'Ce que disent les données internationales',
+    data:[
+      {t:'États-Unis — gestion de projet',p:'Le Bureau of Labor Statistics projette une croissance de 7 % de l’emploi des « project management specialists » de 2025 à 2035, avec environ 76 500 postes à pourvoir par an. C’est une profession voisine, pas le titre exact de gestionnaire de produit.',
+       label:'BLS, Occupational Outlook Handbook — Project Management Specialists (page modifiée le 27 août 2026)',url:'https://www.bls.gov/ooh/business-and-financial/project-management-specialists.htm'},
+      {t:'Monde — perspectives 2025-2030',p:'Le Forum économique mondial range les gestionnaires de projet parmi les catégories qui contribuent le plus à la croissance nette de l’emploi d’ici 2030, dans un contexte de 170 millions d’emplois créés et 92 millions déplacés (net : 78 millions, soit 7 % de l’emploi actuel). Le rapport ne mentionne pas les gestionnaires de produit.',
+       label:'World Economic Forum, The Future of Jobs Report 2025 (7 janvier 2025), chapitre 2',url:'https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/'},
+      {t:'Offres de gestionnaire de produit en 2025 — un portrait inégal',p:'Inde : embauches de gestionnaires de produit en hausse de 42 % sur un an (janvier à août 2025). Espace économique européen : environ 4 200 postes ouverts, en baisse de 17 % sur un an. Ces chiffres viennent d’un rapport d’employeurs et de données LinkedIn résumés par une infolettre spécialisée : à prendre comme indicatifs.',
+       label:'Productify, « 2025 Product Management Job Market Review (US, EU, India) » — résume l’Institute of Product Leadership et Recruited',url:'https://productify.substack.com/p/2025-product-management-job-market'}
+    ],
+    src:'Source'
+  },
+  foot:FOOT_FR
+};
+
+/* ===================== ENGLISH ===================== */
+C.en = {
+  locale:'en-CA', pct:n=>n+'%',
+  docTitle:'Digital Product Management (420.BG) — Is it for you?',
+  kicker:'DEC Computer Science Technology (420.B0) · profile 420.BG',
+  h1a:'Digital Product Management',
+  lead:'You like technology, but what really gets you going is moving projects forward, figuring out what people need and coordinating a team? This page helps you see whether this profile is for you. Open the sections that interest you.',
+  expandAll:'Open all', collapseAll:'Close all', print:'Print', toDark:'Dark mode', toLight:'Light mode',
+  nav:{pitch:'In brief',where:'Between management and IT',learn:'What you learn',fits:'Is it for you?',say:'Your questions',jobs:'After graduation'},
+  axes:{fon:'Computing foundations',don:'Data and digital intelligence',sec:'Information security',gpp:'Project and product management',pra:'Professional practice'},
+  pitch:{
+    h:'In brief', tag:'The idea in 30 seconds',
+    script:'The Digital Product Management profile is a college diploma in computer science technology with a turn toward product and coordination. You learn to program, manage data and secure systems — enough to talk on equal terms with a development team — and you learn to analyze user needs, prioritize features and coordinate delivery using the agile methods the industry uses. It is not a management program that skims over technology, and it is not an IT program centred on code: it is the bridge between the two.',
+    chips:[
+      ['Credential','DEC (Quebec college diploma), 420.B0 — profile 420.BG'],
+      ['Length','6 semesters'],
+      ['Hours','2,670 h: 2,010 h specific courses + 660 h general education'],
+      ['Credits','89.33 units'],
+      ['Internship','270 h in semester 6'],
+      ['Computer','Your own computer, PC or Mac (Creativity category)','https://lasallecollege.lcieducation.com/en/admission-and-aid/you-are-in/technological-requirements/list-of-programs','See the technology requirements']
+    ]
+  },
+  where:{
+    h:'Between management and IT',
+    intro:'This profile borrows from both worlds. Here is what you get from each.',
+    cols:[
+      {t:'The management side',items:['Team Management (60 h)','Introduction to Project Management (75 h)','Project Methodology (60 h)','Project Lifecycle Management (45 h)','Organizational Communication (45 h)']},
+      {t:'The IT side',items:['Introduction to Programming (90 h)','Object-Oriented Programming (90 h)','Databases (90 h)','Website Creation and Management (60 h)','Security: 3 courses (195 h)']},
+      {t:'What sets it apart',mid:true,items:['Data and decisions: governance, modeling, simulation (240 h)','Artificial intelligence and AI-assisted development','Creativity, Innovation and Critical Thinking (45 h)','Integrative project (150 h) and internship (270 h)']}
+    ],
+    chartH:'Where your 2,010 h of specific courses go',
+    chartDesc:'Stacked bar chart: hours of specific courses per semester, split across five axes.',
+    sess:'S', hrs:'h',
+    takeaway:'{tech} of the specific hours are technical (foundations, data, security), {gpp} are project and product management, and {pra} are professional practice, including the internship, which alone is {stage}.',
+    note:'The grouping into five axes was done for this page: the integrative project is counted under Project and product management, the internship under Professional practice. Hover over a bar to see the courses.'
+  },
+  learn:{
+    h:'What you learn',
+    endState:'By the end, you can analyze business needs, prioritize features and coordinate the delivery of digital solutions within a development team.',
+    outH:'What you’ll be able to do',
+    out:[
+      'Plan, manage and supervise digital projects using project management methods adapted to technology environments.',
+      'Use data to support decisions: databases, governance, analysis and simulation.',
+      'Master the basics of programming, systems architecture and web development so you can understand technical teams and work effectively with them.',
+      'Bring artificial intelligence, innovation and critical thinking into the design and improvement of digital products.'
+    ],
+    aiH:'Building with AI — “vibe coding” done properly',
+    aiP:['AI-assisted development is part of the training, including the craft of writing good prompts.','The idea: describe what you want, direct a coding assistant, review, test, and stay accountable for what you ship. You move fast, but you understand what you deliver — which is why the profile keeps a solid base in programming, databases and security.'],
+    coursesH:'Your courses, semester by semester',
+    session:'Semester', courses:'courses',
+    genH:'General education (660 h)',
+    gen:'3 physical education courses (90 h) · 3 philosophy courses (150 h) · 4 language and literature courses (240 h) · 2 second-language courses (90 h) · 2 complementary courses (90 h)'
+  },
+  fits:{
+    h:'Is it for you?',
+    intro:'This is not a test: these are profiles you either recognize or don’t. Open the ones that sound like you. Each card gives what you might say, why it fits and what to ask yourself.',
+    hear:'You recognize yourself if you say', why:'Why it fits', check:'Ask yourself',
+    personas:[
+      {t:'You’re the one who organizes',
+       hear:'“I’m the one who coordinates the group work.” “I like it when things move forward.” “I like tech, but I don’t want to code all day.”',
+       why:'Team management, project methods and communication are central. The target roles include IT project manager and web and application project coordinator.',
+       check:'Are you ready to really program? The program has 90 h of introductory programming and 90 h of object-oriented programming.'},
+      {t:'You have ideas and you prototype them',
+       hear:'“I built an app or a site with AI tools.” “I want to understand what happens underneath.”',
+       why:'AI-assisted development is part of the training, anchored in programming, databases and security: you learn to direct the tool and check what it produces.',
+       check:'Do you have the patience to hunt a bug? The program explicitly builds perseverance in the face of code or configuration errors.'},
+      {t:'You want to understand what people need',
+       hear:'“I want to know why people use this.” “I’m the one bridging the teams.”',
+       why:'Needs analysis, feature prioritization and data for decisions (governance, simulation) are the core of the IT business analyst and product manager roles.',
+       check:'Do you like relying on data to make decisions? The program has three data-and-decision courses (governance, modeling, simulation).'},
+      {t:'You’re changing paths',
+       hear:'“I come from administration, business or a creative field, and I want to get into tech.”',
+       why:'You get a technical foundation without having to become a code specialist, and a 270 h internship at the end.',
+       check:'Are you ready to learn programming from scratch? The path starts with an introductory course in the very first semester.'},
+      {t:'You’re arriving from abroad',
+       hear:'“I’m looking for a Quebec college diploma with an internship.” “My studies are not from the Quebec system.”',
+       why:'A 6-semester path with a 270 h internship, and technology and project-management roles that are hired for in several markets (see After graduation).',
+       check:'Do you want a diploma that includes a workplace internship before the end? The path has a 270 h one, in the last semester.'}
+    ],
+    notH:'It’s probably not for you if…',
+    not:[
+      'you mostly want to program all day (software development, engineering): a program centred on software development will suit you better. Here, programming serves collaboration with technical teams.',
+      'you want pure management (finance, marketing, human resources) with little technology: {tech} of the specific hours are technical.',
+      'you avoid teamwork, presentations and communication: they are at the heart of the profile (team management, organizational communication, leadership and collaboration).'
+    ],
+    qH:'Questions to ask yourself',
+    qFollow:'Dig deeper', qFit:'Good sign',
+    q:[
+      {q:'What have you organized, built or fixed that you’re proud of?',
+       f:'What are you proudest of: that it worked, or that people found their place in it?',
+       g:'you talk about the result for others (a team that moved forward, a tool people adopted), or about holding people and technology together. If you mostly talk about the technical feat itself, a program centred on software development may suit you better.'},
+      {q:'When a group project goes off the rails, what role do you naturally take?',
+       f:'What do you do first?',
+       g:'you clarify who does what, rebuild the plan, talk to people to unblock things — or you translate between those who understand the tech and those who don’t.'},
+      {q:'Faced with a bug or a tool that doesn’t work, what is your first reflex?',
+       f:'And if it still isn’t working two hours later?',
+       g:'you search, test, ask for help or document the problem without giving up. The program deliberately builds perseverance in the face of code and configuration errors. It will be harder if you lose interest as soon as the technology resists.'},
+      {q:'Do you prefer deciding what to build, or building it yourself?',
+       f:'And if you had to pick one for a whole week?',
+       g:'you enjoy deciding what to build and why, and you’re happy to understand how it’s built without making it your full-time job. If you mostly want to build, look at software development programs.'},
+      {q:'Where have you already used AI tools, and what do you check before trusting them?',
+       f:'What happened the last time you didn’t check?',
+       g:'you use them to go faster AND you review, test and question what they give you. That is exactly the reflex the program builds: direct the tool and stay accountable for what you ship. If you tend to trust without checking, that is something to work on — and the program trains it.'},
+      {q:'In five years, what would you like people to say about your work?',
+       f:'Who is saying it: a client, a team, a boss?',
+       g:'“she gets things moving,” “he understands people as much as the technology,” “we trust her to deliver.” These sentences describe the target roles (project manager, analyst, product manager).'}
+    ],
+    qEnd:'If you recognize yourself in most of the good signs, this profile deserves a place on your shortlist. If your answers lean mostly the other way, look at a program centred on software development or, conversely, on pure management.',
+    sbH:'Qualities the profile develops in you',
+    sb:['Rigour and precision in solving technical problems','Perseverance in the face of code or configuration errors','A critical eye on data quality and ethical use of data','Leadership and collaboration','Adaptability to surprises and changing priorities']
+  },
+  say:{
+    h:'Your questions',
+    qa:[
+      ['“Is this IT or management?”','Both, in that order: it is a DEC in computer science technology (420.B0), with a complete technical base, and a profile that pushes you toward needs analysis, product and team coordination. You graduate ready for roles such as IT business analyst, product coordinator or analyst, or project coordinator.'],
+      ['“Will I become a programmer?”','You will program — introduction, object-oriented programming, databases, connected applications, websites — enough to understand technical teams and work with them. The profile is not meant to train code specialists: it is for the people who orchestrate the work around the code.'],
+      ['“And AI — do you really use it?”','Yes. AI-assisted development, including knowing how to write good prompts, is part of the training, and you take an introductory course in artificial intelligence in semester 3. The goal: move fast without shipping what you don’t understand.'],
+      ['“Are there product management courses?”','There is no course titled “product management.” What you can say: the program is organized in five axes, one of which is “Project and product management,” and it aims at needs analysis, feature prioritization and coordination with development through the project and team management courses, the data and decision courses, creativity and innovation, the integrative project and the internship.'],
+      ['“Won’t AI take these jobs?”','Nobody can guarantee that. The data cited below show project managers among the categories with strong net growth to 2030 (World Economic Forum), but they do not cover the exact title of product manager. The profile bets on what stays human — analyzing needs, prioritizing, coordinating, judging — while having you practise AI.'],
+      ['“What jobs after?”','IT project manager; digital product manager (product manager); data and information systems analyst; web and application project coordinator; data governance specialist; digital transformation advisor.']
+    ]
+  },
+  jobs:{
+    h:'After graduation',
+    rolesH:'The roles the profile prepares you for',
+    roles:['IT project manager','Digital product manager','Data and information systems analyst','Web and application project coordinator','Data governance specialist','Digital transformation advisor'],
+    exp:'With experience, these paths also lead toward project manager and technology management roles.',
+    dataH:'What international data says',
+    data:[
+      {t:'United States — project management',p:'The Bureau of Labor Statistics projects 7% employment growth for project management specialists from 2025 to 2035, with about 76,500 openings per year. This is a neighbouring occupation, not the exact title of product manager.',
+       label:'BLS, Occupational Outlook Handbook — Project Management Specialists (page last modified August 27, 2026)',url:'https://www.bls.gov/ooh/business-and-financial/project-management-specialists.htm'},
+      {t:'World — 2025–2030 outlook',p:'The World Economic Forum lists project managers among the categories contributing most to net job growth by 2030, in a context of 170 million jobs created and 92 million displaced (net: 78 million, or 7% of current employment). The report does not mention product managers.',
+       label:'World Economic Forum, The Future of Jobs Report 2025 (January 7, 2025), chapter 2',url:'https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/'},
+      {t:'Product manager postings in 2025 — an uneven picture',p:'India: product manager hiring up 42% year over year (January to August 2025). European Economic Area: about 4,200 open roles, down 17% year over year. These figures come from an employer-side report and LinkedIn data summarized by a specialist newsletter: treat them as indicative.',
+       label:'Productify, “2025 Product Management Job Market Review (US, EU, India)” — summarizes the Institute of Product Leadership and Recruited',url:'https://productify.substack.com/p/2025-product-management-job-market'}
+    ],
+    src:'Source'
+  },
+  foot:FOOT_EN
+};
+
+/* ===================== ESPAÑOL (Latinoamérica) ===================== */
+C.es = {
+  locale:'es-MX', pct:n=>n+' %',
+  docTitle:'Gestión de productos digitales (420.BG) — ¿Es para ti?',
+  kicker:'DEC Técnicas de informática (420.B0) · perfil 420.BG',
+  h1a:'Gestión de productos digitales',
+  lead:'¿Te gusta la tecnología, pero lo que de verdad te entusiasma es sacar adelante proyectos, entender lo que la gente necesita y coordinar un equipo? Esta página te ayuda a ver si este perfil es para ti. Abre las secciones que te interesen.',
+  expandAll:'Abrir todo', collapseAll:'Cerrar todo', print:'Imprimir', toDark:'Modo oscuro', toLight:'Modo claro',
+  nav:{pitch:'En breve',where:'Entre gestión y TI',learn:'Qué aprendes',fits:'¿Es para ti?',say:'Tus preguntas',jobs:'Después del diploma'},
+  axes:{fon:'Fundamentos informáticos',don:'Datos e inteligencia digital',sec:'Seguridad de la información',gpp:'Gestión de proyectos y de producto',pra:'Práctica profesional'},
+  pitch:{
+    h:'En breve', tag:'La idea en 30 segundos',
+    script:'El perfil de Gestión de productos digitales es un DEC en técnicas de informática con un giro hacia el producto y la coordinación. Aprendes a programar, a manejar datos y a proteger sistemas —lo suficiente para hablar de igual a igual con un equipo de desarrollo— y aprendes a analizar las necesidades de los usuarios, priorizar funcionalidades y coordinar la entrega con los métodos ágiles de la industria. No es un programa de administración que apenas roza la tecnología, ni un programa de TI centrado en el código: es el puente entre ambos.',
+    chips:[
+      ['Título','DEC (diploma de estudios colegiales de Quebec), 420.B0 — perfil 420.BG'],
+      ['Duración','6 semestres'],
+      ['Horas','2,670 h: 2,010 h de cursos específicos + 660 h de formación general'],
+      ['Créditos','89.33 unidades'],
+      ['Pasantía','270 h en el semestre 6'],
+      ['Computadora','La tuya, PC o Mac (categoría Creatividad)','https://lasallecollege.lcieducation.com/en/admission-and-aid/you-are-in/technological-requirements/list-of-programs','Ver los requisitos tecnológicos']
+    ]
+  },
+  where:{
+    h:'Entre la administración y las TI',
+    intro:'Este perfil toma de ambos mundos. Esto es lo que encuentras en cada uno.',
+    cols:[
+      {t:'Del lado de la gestión',items:['Gestión de equipos (60 h)','Introducción a la gestión de proyectos (75 h)','Metodología de proyectos (60 h)','Gestión del ciclo de vida del proyecto (45 h)','Comunicación organizacional (45 h)']},
+      {t:'Del lado de las TI',items:['Introducción a la programación (90 h)','Programación orientada a objetos (90 h)','Bases de datos (90 h)','Creación y gestión de sitios web (60 h)','Seguridad: 3 cursos (195 h)']},
+      {t:'Lo que lo distingue',mid:true,items:['Datos y decisión: gobernanza, modelado, simulación (240 h)','Inteligencia artificial y desarrollo asistido por IA','Creatividad, innovación y pensamiento crítico (45 h)','Proyecto integrador (150 h) y pasantía (270 h)']}
+    ],
+    chartH:'A qué se dedican tus 2,010 h de cursos específicos',
+    chartDesc:'Gráfico de barras apiladas: horas de cursos específicos por semestre, repartidas en cinco ejes.',
+    sess:'S', hrs:'h',
+    takeaway:'{tech} de las horas específicas son técnicas (fundamentos, datos, seguridad), {gpp} son de gestión de proyectos y de producto y {pra} de práctica profesional, incluida la pasantía, que por sí sola pesa {stage}.',
+    note:'La agrupación en cinco ejes se hizo para esta página: el proyecto integrador se cuenta en Gestión de proyectos y de producto, y la pasantía en Práctica profesional. Pasa el cursor sobre una barra para ver los cursos.'
+  },
+  learn:{
+    h:'Qué aprendes',
+    endState:'Al final, sabes analizar necesidades de negocio, priorizar funcionalidades y coordinar la realización de soluciones digitales dentro de un equipo de desarrollo.',
+    outH:'Lo que sabrás hacer',
+    out:[
+      'Planificar, gestionar y supervisar proyectos digitales con métodos de gestión de proyectos adaptados a entornos tecnológicos.',
+      'Aprovechar los datos para apoyar decisiones: bases de datos, gobernanza, análisis y simulación.',
+      'Dominar lo básico de la programación, la arquitectura de sistemas y el desarrollo web para entender a los equipos técnicos y colaborar eficazmente con ellos.',
+      'Integrar la inteligencia artificial, la innovación y el pensamiento crítico en el diseño y la mejora de productos digitales.'
+    ],
+    aiH:'Desarrollar con IA — el “vibe coding” bien hecho',
+    aiP:['El desarrollo asistido por IA forma parte de la formación, incluido el arte de redactar buenas instrucciones (prompting).','La idea: describir lo que quieres, dirigir a un asistente de programación, revisar, probar y seguir siendo responsable de lo que entregas. Avanzas rápido, pero entiendes lo que entregas; por eso el perfil mantiene una base sólida en programación, bases de datos y seguridad.'],
+    coursesH:'Tus cursos, semestre por semestre',
+    session:'Semestre', courses:'cursos',
+    genH:'Formación general (660 h)',
+    gen:'3 cursos de educación física (90 h) · 3 de filosofía (150 h) · 4 de lengua y literatura (240 h) · 2 de segunda lengua (90 h) · 2 cursos complementarios (90 h)'
+  },
+  fits:{
+    h:'¿Es para ti?',
+    intro:'No es un examen: son perfiles que reconoces o no. Abre los que se parezcan a ti. Cada tarjeta dice qué podrías decir, por qué encaja y qué conviene preguntarte.',
+    hear:'Te reconoces si dices', why:'Por qué encaja', check:'Pregúntate',
+    personas:[
+      {t:'Eres quien organiza',
+       hear:'“Yo soy quien coordina los trabajos en equipo.” “Me gusta que las cosas avancen.” “Me gusta la tecnología, pero no quiero programar todo el día.”',
+       why:'La gestión de equipos, los métodos de proyecto y la comunicación ocupan un lugar central. Los puestos a los que apunta incluyen responsable de proyectos de TI y coordinador(a) de proyectos web y de aplicaciones.',
+       check:'¿Estás dispuesto(a) a programar de verdad? El programa incluye 90 h de introducción a la programación y 90 h de programación orientada a objetos.'},
+      {t:'Tienes ideas y las prototipas',
+       hear:'“Hice una app o un sitio con herramientas de IA.” “Quiero entender lo que pasa por debajo.”',
+       why:'El desarrollo asistido por IA forma parte de la formación, apoyado en la programación, las bases de datos y la seguridad: aprendes a dirigir la herramienta y a verificar lo que produce.',
+       check:'¿Tienes paciencia para cazar un error? El programa cultiva expresamente la perseverancia frente a errores de código o de configuración.'},
+      {t:'Quieres entender lo que la gente necesita',
+       hear:'“Quiero saber por qué la gente usa esto.” “Soy yo quien hace de puente entre los equipos.”',
+       why:'El análisis de necesidades, la priorización de funcionalidades y los datos para decidir (gobernanza, simulación) son el corazón del trabajo de analista de negocio de TI y de gerente de producto.',
+       check:'¿Te gusta apoyarte en datos para decidir? El programa tiene tres cursos de datos y decisión (gobernanza, modelado, simulación).'},
+      {t:'Cambias de rumbo',
+       hear:'“Vengo de la administración, los negocios o un campo creativo y quiero entrar a la tecnología.”',
+       why:'Obtienes una base técnica sin tener que convertirte en especialista en código, y una pasantía de 270 h al final del recorrido.',
+       check:'¿Estás dispuesto(a) a aprender programación desde cero? El recorrido empieza con un curso de introducción desde el primer semestre.'},
+      {t:'Llegas de otro país',
+       hear:'“Busco un diploma colegial de Quebec con pasantía.” “Mis estudios no son del sistema de Quebec.”',
+       why:'Un recorrido de 6 semestres con pasantía de 270 h, y puestos de tecnología y gestión de proyectos que se contratan en varios mercados (ver Después del diploma).',
+       check:'¿Quieres un diploma que incluya una pasantía en un lugar de trabajo antes del final? El recorrido tiene una de 270 h, en el último semestre.'}
+    ],
+    notH:'Probablemente no es para ti si…',
+    not:[
+      'quieres sobre todo programar todo el día (desarrollo de software, ingeniería): un programa centrado en el desarrollo de software te convendrá más. Aquí la programación sirve para colaborar con los equipos técnicos.',
+      'quieres administración pura (finanzas, mercadotecnia, recursos humanos) con poca tecnología: {tech} de las horas específicas son técnicas.',
+      'evitas el trabajo en equipo, las presentaciones y la comunicación: están en el centro del perfil (gestión de equipos, comunicación organizacional, liderazgo y colaboración).'
+    ],
+    qH:'Preguntas para hacerte',
+    qFollow:'Para profundizar', qFit:'Buena señal',
+    q:[
+      {q:'¿Qué has organizado, construido o arreglado que te dé orgullo?',
+       f:'¿De qué estás más orgulloso(a): de que funcionara o de que la gente se encontrara en ello?',
+       g:'hablas del resultado para otras personas (un equipo que avanzó, una herramienta que la gente adoptó) o de haber unido a personas y tecnología. Si hablas sobre todo de la proeza técnica en sí, un programa centrado en el desarrollo de software puede convenirte más.'},
+      {q:'Cuando un proyecto de grupo se descarrila, ¿qué papel tomas de forma natural?',
+       f:'¿Qué haces primero?',
+       g:'aclaras quién hace qué, rehaces el plan, hablas con la gente para destrabar la situación, o haces de puente entre quienes entienden la técnica y quienes no.'},
+      {q:'Ante un error o una herramienta que no funciona, ¿cuál es tu primer reflejo?',
+       f:'¿Y si dos horas después sigue sin funcionar?',
+       g:'buscas, pruebas, pides ayuda o documentas el problema sin rendirte. El programa cultiva a propósito la perseverancia frente a errores de código y de configuración. Te costará más si pierdes el interés en cuanto la técnica se resiste.'},
+      {q:'¿Prefieres decidir qué construir o construirlo tú mismo(a)?',
+       f:'¿Y si tuvieras que elegir una sola opción durante una semana entera?',
+       g:'disfrutas decidiendo qué construir y por qué, y te basta con entender cómo está construido sin hacer de eso tu trabajo de tiempo completo. Si lo que quieres sobre todo es construir, mira programas de desarrollo de software.'},
+      {q:'¿Dónde has usado ya herramientas de IA y qué verificas antes de confiar en ellas?',
+       f:'¿Qué pasó la última vez que no verificaste?',
+       g:'las usas para ir más rápido Y revisas, pruebas y cuestionas lo que te dan. Es justo el reflejo que el programa cultiva: dirigir la herramienta y seguir siendo responsable de lo que entregas. Si sueles confiar sin verificar, es algo por trabajar, y el programa te entrena en eso.'},
+      {q:'Dentro de cinco años, ¿qué te gustaría que dijeran de tu trabajo?',
+       f:'¿Quién lo dice: un cliente, un equipo, una jefa?',
+       g:'“hace que las cosas avancen”, “entiende tanto a la gente como la tecnología”, “confiamos en que entrega”. Esas frases describen los puestos a los que apunta el programa (responsable de proyectos, analista, gerente de producto).'}
+    ],
+    qEnd:'Si te reconoces en la mayoría de las buenas señales, este perfil merece un lugar en tu lista corta. Si tus respuestas van sobre todo en el otro sentido, mira un programa centrado en el desarrollo de software o, al contrario, en administración pura.',
+    sbH:'Cualidades que el perfil cultiva en ti',
+    sb:['Rigor y precisión al resolver problemas técnicos','Perseverancia frente a errores de código o de configuración','Criterio crítico sobre la calidad de los datos y ética en su uso','Liderazgo y colaboración','Adaptabilidad ante imprevistos y cambios de prioridades']
+  },
+  say:{
+    h:'Tus preguntas',
+    qa:[
+      ['“¿Es de TI o de administración?”','De ambas, en ese orden: es un DEC en técnicas de informática (420.B0), con una base técnica completa, y un perfil que te empuja hacia el análisis de necesidades, el producto y la coordinación de equipos. Sales listo(a) para puestos como analista de negocio de TI, coordinador(a) o analista de producto, o coordinador(a) de proyectos.'],
+      ['“¿Voy a convertirme en programador(a)?”','Vas a programar —introducción, programación orientada a objetos, bases de datos, aplicaciones conectadas, sitios web— lo suficiente para entender a los equipos técnicos y colaborar con ellos. El perfil no busca formar especialistas en código: está pensado para quienes orquestan el trabajo alrededor del código.'],
+      ['“¿Y la IA? ¿De verdad se usa?”','Sí. El desarrollo asistido por IA, incluido saber redactar buenas instrucciones (prompting), forma parte de la formación, y tomas un curso de introducción a la inteligencia artificial en el semestre 3. El objetivo: avanzar rápido sin entregar lo que no entiendes.'],
+      ['“¿Hay cursos de gestión de producto?”','No hay un curso titulado “gestión de producto”. Lo que se puede decir: el programa se organiza en cinco ejes, uno de los cuales es “Gestión de proyectos y de producto”, y apunta al análisis de necesidades, la priorización de funcionalidades y la coordinación con el desarrollo a través de los cursos de gestión de proyectos y de equipos, los de datos y decisión, la creatividad y la innovación, el proyecto integrador y la pasantía.'],
+      ['“¿La IA no se va a llevar estos empleos?”','Nadie puede garantizarlo. Los datos citados más abajo muestran a los gestores de proyectos entre las categorías con mayor crecimiento neto hacia 2030 (Foro Económico Mundial), pero no cubren el título exacto de gerente de producto. El perfil apuesta por lo que sigue siendo humano —analizar necesidades, priorizar, coordinar, juzgar— y, a la vez, te hace practicar la IA.'],
+      ['“¿Qué empleos hay después?”','Responsable de proyectos de TI; gerente de productos digitales (product manager); analista de datos y sistemas de información; coordinador(a) de proyectos web y de aplicaciones; especialista en gobernanza de datos; asesor(a) en transformación digital.']
+    ]
+  },
+  jobs:{
+    h:'Después del diploma',
+    rolesH:'Los puestos para los que te prepara el perfil',
+    roles:['Responsable de proyectos de tecnologías de la información','Gerente de productos digitales (product manager)','Analista de datos y sistemas de información','Coordinador(a) de proyectos web y de aplicaciones','Especialista en gobernanza de datos','Asesor(a) en transformación digital'],
+    exp:'Con experiencia, estos recorridos también llevan a funciones de jefatura de proyectos y de gestión de tecnología.',
+    dataH:'Lo que dicen los datos internacionales',
+    data:[
+      {t:'Estados Unidos — gestión de proyectos',p:'La Oficina de Estadísticas Laborales proyecta un crecimiento del empleo de 7 % para los “project management specialists” entre 2025 y 2035, con unas 76,500 vacantes al año. Es una ocupación cercana, no el título exacto de gerente de producto.',
+       label:'BLS, Occupational Outlook Handbook — Project Management Specialists (página modificada el 27 de agosto de 2026)',url:'https://www.bls.gov/ooh/business-and-financial/project-management-specialists.htm'},
+      {t:'Mundo — perspectivas 2025-2030',p:'El Foro Económico Mundial incluye a los gestores de proyectos entre las categorías que más contribuyen al crecimiento neto del empleo hacia 2030, en un contexto de 170 millones de empleos creados y 92 millones desplazados (neto: 78 millones, es decir, 7 % del empleo actual). El informe no menciona a los gerentes de producto.',
+       label:'World Economic Forum, The Future of Jobs Report 2025 (7 de enero de 2025), capítulo 2',url:'https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/'},
+      {t:'Ofertas de gerente de producto en 2025 — un panorama desigual',p:'India: contratación de gerentes de producto al alza, 42 % interanual (enero a agosto de 2025). Espacio Económico Europeo: unas 4,200 vacantes abiertas, 17 % menos que un año antes. Las cifras provienen de un informe del lado de los empleadores y de datos de LinkedIn resumidos por un boletín especializado: tómalas como indicativas.',
+       label:'Productify, “2025 Product Management Job Market Review (US, EU, India)” — resume al Institute of Product Leadership y a Recruited',url:'https://productify.substack.com/p/2025-product-management-job-market'}
+    ],
+    src:'Fuente'
+  },
+  foot:FOOT_ES
+};
+
+/* ---------- State (in memory only) ---------- */
+let lang = 'fr';
+const openSet = new Set(['pitch']);
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => nb(String(s)).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const nb = s => { s = s.replace(/(\d) h(?![a-zà-ÿ])/g, '$1\u00A0h'); if(lang==='fr') s = s.replace(/ ([?!:;»%])/g,'\u00A0$1').replace(/« /g,'«\u00A0'); return s; };
+const NBSP = ' ';
+function nf(T, n){ return n.toLocaleString(T.locale); }
+function pctOf(T, h){ return T.pct(Math.round(100 * h / GRAND)); }
+function fx(T, s){
+  return s.replace(/\{tech\}/g, pctOf(T, TECH_H))
+          .replace(/\{gpp\}/g, pctOf(T, AX_TOT.gpp))
+          .replace(/\{pra\}/g, pctOf(T, AX_TOT.pra))
+          .replace(/\{stage\}/g, pctOf(T, STAGE_H))
+          ;
+}
+function idx(){ return {fr:3,en:4,es:5}[lang]; }
+
+/* ---------- Chart ---------- */
+function chartSVG(T){
+  const W=640,H=330,L=46,R=10,Tp=26,B=34, ph=H-Tp-B, pw=W-L-R, maxH=400;
+  const step=pw/6, bw=step*0.62, ci=idx();
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.where.chartDesc)}" class="chart">`;
+  for(let v=0; v<=maxH; v+=100){
+    const y = Tp+ph-(v/maxH)*ph;
+    s += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="grid"/><text x="${L-8}" y="${y+4}" text-anchor="end" class="axl">${v}</text>`;
+  }
+  for(let i=1;i<=6;i++){
+    const x = L + step*(i-1) + (step-bw)/2; let acc = 0;
+    AX.forEach(a=>{
+      const h = (SESS_AX[i]||{})[a] || 0; if(!h) return;
+      const hh = (h/maxH)*ph, y0 = Tp+ph-((acc+h)/maxH)*ph;
+      const names = COURSES.filter(c=>c[0]===i && c[1]===a).map(c=>`${c[ci]} (${c[2]} h)`).join(', ');
+      s += `<rect x="${x.toFixed(1)}" y="${y0.toFixed(1)}" width="${bw.toFixed(1)}" height="${hh.toFixed(1)}" class="seg seg-${a}"><title>${esc(T.axes[a])} — ${esc(names)}</title></rect>`;
+      if(hh>=16) s += `<text x="${(x+bw/2).toFixed(1)}" y="${(y0+hh/2+4).toFixed(1)}" text-anchor="middle" class="segt st-${a}">${h}</text>`;
+      acc += h;
+    });
+    const yTop = Tp+ph-(SESS_TOT[i]/maxH)*ph;
+    s += `<text x="${(x+bw/2).toFixed(1)}" y="${(yTop-6).toFixed(1)}" text-anchor="middle" class="tot">${SESS_TOT[i]}</text>`;
+    s += `<text x="${(x+bw/2).toFixed(1)}" y="${H-12}" text-anchor="middle" class="axl">${T.where.sess}${i}</text>`;
+  }
+  return s + '</svg>';
+}
+
+/* ---------- Section builders ---------- */
+function sec(id, n, title, body){
+  return `<details class="sec" id="${id}" data-id="${id}"${openSet.has(id)?' open':''}>
+    <summary><span class="num">${n}</span><h2>${esc(title)}</h2><span class="chev" aria-hidden="true">›</span></summary>
+    <div class="body">${body}</div></details>`;
+}
+function sub(id, title, body, dim){
+  return `<details class="sub" data-id="${id}"${openSet.has(id)?' open':''}><summary><span>${esc(title)}${dim?` <span class="dim">${esc(dim)}</span>`:''}</span></summary><div class="inner">${body}</div></details>`;
+}
+
+function buildPitch(T){
+  const P=T.pitch;
+  return sec('pitch',1,P.h,
+    `<div class="tag">${esc(P.tag)}</div><div class="script">${esc(P.script)}</div>
+     <div class="chips">${P.chips.map(c=>`<div class="chip"><small>${esc(c[0])}</small><b>${esc(c[1])}</b>${c[2]?`<a class="chiplink" href="${esc(c[2])}" target="_blank" rel="noopener noreferrer">${esc(c[3])} ↗</a>`:''}</div>`).join('')}</div>`);
+}
+function buildWhere(T){
+  const W=T.where;
+  const legend = AX.map(a=>`<li><span class="sw sw-${a}"></span>${esc(T.axes[a])} — <b>${nf(T,AX_TOT[a])}${NBSP}h</b> (${pctOf(T,AX_TOT[a])})</li>`).join('');
+  return sec('where',2,W.h,
+    `<p>${esc(W.intro)}</p>
+     <div class="cols">${W.cols.map(c=>`<div class="col${c.mid?' mid':''}"><h3>${esc(c.t)}</h3><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
+     <h3 style="font-size:21px;margin:6px 0">${esc(W.chartH)}</h3>
+     <figure><div class="chartwrap">${chartSVG(T)}</div><ul class="legend">${legend}</ul>
+       <div class="takeaway">${esc(fx(T,W.takeaway))}</div>
+       <figcaption style="margin-top:8px">${esc(W.note)}</figcaption></figure>`);
+}
+function buildLearn(T){
+  const L=T.learn, ci=idx();
+  const sess=[1,2,3,4,5,6].map(i=>{
+    const cs=COURSES.filter(c=>c[0]===i);
+    const body=`<ul class="courselist">${cs.map(c=>`<li><span><span class="sw sw-${c[1]}" title="${esc(T.axes[c[1]])}"></span>${esc(c[ci])}</span><span class="h">${c[2]}${NBSP}h</span></li>`).join('')}</ul>`;
+    return sub('learn-s'+i, `${L.session} ${i}`, body, `· ${nf(T,SESS_TOT[i])}${NBSP}h · ${cs.length} ${L.courses}`);
+  }).join('');
+  return sec('learn',3,L.h,
+    `<p>${esc(L.endState)}</p>
+     <h3 style="font-size:21px;margin:14px 0 6px">${esc(L.outH)}</h3>
+     <ul>${L.out.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
+     <div class="col mid" style="margin:14px 0"><h3>${esc(L.aiH)}</h3>${L.aiP.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+     <h3 style="font-size:21px;margin:14px 0 6px">${esc(L.coursesH)}</h3>${sess}
+     ${sub('learn-gen',L.genH,`<p>${esc(L.gen)}</p>`)}`);
+}
+function buildFits(T){
+  const F=T.fits;
+  const pers=F.personas.map((p,i)=>sub('persona-'+i,p.t,
+    `<p class="field"><b>${esc(F.hear)}${lang==='fr'?'\u00A0:':':'}</b> ${esc(fx(T,p.hear))}</p><p class="field"><b>${esc(F.why)}${lang==='fr'?'\u00A0:':':'}</b> ${esc(fx(T,p.why))}</p><p class="field"><b>${esc(F.check)}${lang==='fr'?'\u00A0:':':'}</b> ${esc(fx(T,p.check))}</p>`)).join('');
+  return sec('fits',4,F.h,
+    `<p>${esc(F.intro)}</p>${pers}
+     ${sub('fits-not',F.notH,`<ul>${F.not.map(n=>`<li>${esc(fx(T,n))}</li>`).join('')}</ul>`)}
+     ${sub('fits-q',F.qH,F.q.map(x=>`<div class="qb"><p><b>${esc(x.q)}</b></p><p class="fu"><i>${esc(F.qFollow)}${lang==='fr'?'\u00A0:':':'}</i> ${esc(x.f)}</p><p class="gs"><b>${esc(F.qFit)}${lang==='fr'?'\u00A0:':':'}</b> ${esc(x.g)}</p></div>`).join('')+`<p class="takeaway">${esc(F.qEnd)}</p>`)}
+     ${sub('fits-sb',F.sbH,`<ul>${F.sb.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`)}`);
+}
+function buildSay(T){
+  const S=T.say;
+  return sec('say',5,S.h, S.qa.map((qa,i)=>sub('qa-'+i,qa[0],`<p>${esc(fx(T,qa[1]))}</p>`)).join(''));
+}
+function buildJobs(T){
+  const J=T.jobs;
+  const data=J.data.map(d=>`<div class="col" style="margin:10px 0"><h3 style="font-size:18px">${esc(d.t)}</h3><p>${esc(d.p)}</p><p style="font-size:14.5px;margin:0"><b>${esc(J.src)}${lang==='fr'?' :':':'}</b> <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.label)}</a></p></div>`).join('');
+  return sec('jobs',6,J.h,
+    `<h3 style="font-size:21px;margin:4px 0 6px">${esc(J.rolesH)}</h3><ul>${J.roles.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p>${esc(J.exp)}</p>
+     <h3 style="font-size:21px;margin:14px 0 6px">${esc(J.dataH)}</h3>${data}`);
+}
+/* ---------- Render ---------- */
+function render(){
+  const T = C[lang];
+  document.documentElement.lang = lang;
+  document.title = T.docTitle;
+  $('#kicker').textContent = T.kicker;
+  $('#h1').innerHTML = `${esc(T.h1a)} <span class="code">420.BG</span>`;
+  $('#lead').textContent = T.lead;
+  $('#btnPrint').textContent = T.print;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang===lang)));
+  $('#jump').innerHTML = ['pitch','where','learn','fits','say','jobs'].map(id=>`<button type="button" data-go="${id}">${esc(T.nav[id])}</button>`).join('');
+  $('#main').innerHTML = buildPitch(T)+buildWhere(T)+buildLearn(T)+buildFits(T)+buildSay(T)+buildJobs(T);
+  const F=T.foot;
+  $('#foot').innerHTML = `<details class="ai-attribution"><summary>${esc(F.title)}</summary><p>${esc(F.p1)}</p><p>${esc(F.p2)}</p><p><strong>${esc(F.p3s)}</strong> — <span>${esc(F.p3)}</span></p></details>`;
+  updateTheme(); updateAllBtn();
+}
+function allOpen(){ const d=[...document.querySelectorAll('details.sec,details.sub')]; return d.length && d.every(x=>x.open); }
+function updateAllBtn(){ $('#btnAll').textContent = allOpen() ? C[lang].collapseAll : C[lang].expandAll; }
+function isDark(){ return document.documentElement.getAttribute('data-theme')==='dark'; }
+function updateTheme(){ $('#btnTheme').textContent = isDark() ? C[lang].toLight : C[lang].toDark; }
+
+/* ---------- Events ---------- */
+document.addEventListener('toggle', e=>{
+  const d=e.target;
+  if(d && d.tagName==='DETAILS' && d.dataset.id){ d.open ? openSet.add(d.dataset.id) : openSet.delete(d.dataset.id); updateAllBtn(); }
+}, true);
+document.addEventListener('click', e=>{
+  const lb = e.target.closest('[data-lang]');
+  if(lb){ lang = lb.dataset.lang; try{ const u=new URL(location.href); u.searchParams.set('lang',lang); history.replaceState(null,'',u); }catch(_){} render(); return; }
+  const go = e.target.closest('[data-go]');
+  if(go){ const el=document.getElementById(go.dataset.go); if(el){ el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); } return; }
+});
+$('#btnAll').addEventListener('click', ()=>{
+  const open = !allOpen();
+  document.querySelectorAll('details.sec,details.sub').forEach(d=>{ d.open=open; });
+});
+$('#btnTheme').addEventListener('click', ()=>{
+  document.documentElement.setAttribute('data-theme', isDark()?'light':'dark'); updateTheme();
+});
+$('#btnPrint').addEventListener('click', ()=>window.print());
+let _wasOpen=null;
+window.addEventListener('beforeprint', ()=>{ _wasOpen=[...document.querySelectorAll('details')].map(d=>[d,d.open]); _wasOpen.forEach(([d])=>d.open=true); });
+window.addEventListener('afterprint', ()=>{ if(_wasOpen){ _wasOpen.forEach(([d,o])=>d.open=o); _wasOpen=null; } });
+
+/* ---------- Init ---------- */
+(function init(){
+  const q = new URLSearchParams(location.search).get('lang');
+  if(q && C[q]) lang = q;
+  const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  render();
+})();
+</script>
+</body>
+</html>
