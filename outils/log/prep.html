@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Préparation de stage / Internship prep</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2300587c'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='white' stroke-width='2.4'/%3E%3Cpath d='M18.5 18.5L25 25' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+/* ============================================================
+   Recherche de stage — suivi hebdomadaire des pistes de stage
+   Même système de design que le Journal de stage (LCI Education Design System)
+   ============================================================ */
+
+/* ── Fonts ────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Modern Gothic';
+  src: local('Modern Gothic'), local('Modern Gothic Regular'),
+       url('https://dam.lcieducation.com/1fipm6Snk5jh2rLnFu4uq2hg8_sNzVmOTU5OWM0YzA4MDQ5/ModernGothic-Regular.woff2') format('woff2');
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'Modern Gothic';
+  src: local('Modern Gothic Medium'),
+       url('https://dam.lcieducation.com/1fidCrXy5z5kbAmnhACmEhth5_sYWE3Njc1ZTY2OGYwM2E1/ModernGothic-Medium.woff2') format('woff2');
+  font-weight: 500; font-display: swap;
+}
+@font-face {
+  font-family: 'Modern Gothic';
+  src: local('Modern Gothic Bold'),
+       url('https://dam.lcieducation.com/1fihEASn3qmjdpL2S77vCoz7w_sOWYzOTAxMGM2OTk3OTI5/ModernGothic-Bold.woff2') format('woff2');
+  font-weight: 700; font-display: swap;
+}
+
+/* ── Design tokens ────────────────────────────────────────── */
+:root {
+  --color-blue-500:        #00587c;
+  --color-blue-50:         #e0ebef;
+  --color-blue-100:        #b8d0da;
+  --color-blue-200:        #99bccb;
+  --color-blue-400:        #337996;
+  --color-blue-600:        #00435e;
+  --color-blue-700:        #00354a;
+  --color-red-500:         #eb2d37;
+  --color-red-error:       #c52806;
+  --color-cream-500:       #f8f5e9;
+  --color-cream-600:       #e5e2d6;
+  --color-cream-700:       #c7c4ba;
+  --color-charcoal-900:    #07181e;
+  --color-charcoal-800:    #202a2f;
+  --color-charcoal-700:    #2a3438;
+  --color-charcoal-600:    #343d41;
+  --color-charcoal-500:    #424f54;
+  --color-charcoal-400:    #576266;
+  --color-charcoal-300:    #6d7478;
+  --color-charcoal-200:    #9ca3a5;
+  --color-charcoal-100:    #babfc0;
+  --color-charcoal-50:     #e1e3e4;
+  --color-white:           #fff;
+  --color-cobalt-500:      #685ef7;
+  --color-gold-500:        #cc9f11;
+  --color-chlorophyll-500: #5b8000;
+  --color-chlorophyll-700: #3d5600;
+  --color-taupe-500:       #cdc19e;
+
+  --sp-1: 0.4rem; --sp-2: 0.8rem; --sp-3: 1.2rem; --sp-4: 1.6rem;
+  --sp-5: 2.0rem; --sp-6: 2.4rem; --sp-8: 3.2rem; --sp-10: 4.0rem;
+  --sp-12: 4.8rem;
+
+  --dur-fast: 0.1s; --dur-mod: 0.25s; --dur-slow: 0.4s;
+  --ease-exp:  cubic-bezier(0.4, 0.14, 0.3, 1);
+  --ease-prod: cubic-bezier(0.2, 0, 0.38, 0.9);
+
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px; --r-pill: 999px;
+
+  --shadow-sm: 0 1px 4px rgba(7,24,30,.06);
+  --shadow-md: 0 2px 12px rgba(7,24,30,.08);
+  --shadow-lg: 0 8px 24px rgba(0,88,124,.12);
+  --shadow-xl: 0 16px 48px rgba(7,24,30,.16);
+}
+
+/* ── Light theme ──────────────────────────────────────────── */
+:root, [data-theme="light"] {
+  --bg:          var(--color-cream-500);
+  --bg-card:     var(--color-white);
+  --bg-input:    var(--color-white);
+  --bg-subtle:   var(--color-cream-600);
+  --bg-header:   var(--color-charcoal-900);
+  --border:      var(--color-cream-700);
+  --border-focus:var(--color-blue-500);
+  --text:        var(--color-charcoal-900);
+  --text-muted:  var(--color-charcoal-400);
+  --text-subtle: var(--color-charcoal-300);
+  --text-on-dark:var(--color-white);
+  --accent:      var(--color-blue-500);
+  --accent-hover:var(--color-blue-600);
+  --danger:      var(--color-red-error);
+  --success:     var(--color-chlorophyll-500);
+  --warning:     var(--color-gold-500);
+  --tag-bg:      var(--color-blue-50);
+  --tag-text:    var(--color-blue-700);
+  --overlay:     rgba(7,24,30,.4);
+  --focus-ring:  var(--color-blue-50);
+
+  /* Statuts des pistes */
+  --st-identified: var(--color-charcoal-200);
+  --st-applied:    var(--color-blue-500);
+  --st-replied:    var(--color-cobalt-500);
+  --st-interview:  var(--color-gold-500);
+  --st-offer:      var(--color-chlorophyll-500);
+  --st-accepted:   var(--color-chlorophyll-700);
+  --st-rejected:   var(--color-red-error);
+  --st-withdrawn:  var(--color-taupe-500);
+
+  /* Séries du graphique hebdomadaire */
+  --series-a: var(--color-charcoal-200);
+  --series-b: var(--color-blue-500);
+  --series-c: var(--color-cobalt-500);
+  --series-d: var(--color-gold-500);
+}
+
+/* ── Dark theme ───────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg:          var(--color-charcoal-900);
+  --bg-card:     var(--color-charcoal-800);
+  --bg-input:    var(--color-charcoal-700);
+  --bg-subtle:   var(--color-charcoal-700);
+  --bg-header:   var(--color-charcoal-800);
+  --border:      var(--color-charcoal-600);
+  --border-focus:#4da6c4;
+  --text:        var(--color-cream-500);
+  --text-muted:  var(--color-charcoal-200);
+  --text-subtle: var(--color-charcoal-200);
+  --text-on-dark:var(--color-cream-500);
+  --accent:      #4da6c4;
+  --accent-hover:#6bbedd;
+  --danger:      #ff6b70;
+  --success:     #7ec850;
+  --warning:     #e6b830;
+  --tag-bg:      var(--color-charcoal-700);
+  --tag-text:    #4da6c4;
+  --overlay:     rgba(0,0,0,.6);
+  --focus-ring:  rgba(51,121,150,.25);
+
+  --st-identified: var(--color-charcoal-200);
+  --st-applied:    #4da6c4;
+  --st-replied:    #8e82f5;
+  --st-interview:  #e6b830;
+  --st-offer:      #7ec850;
+  --st-accepted:   #a3dd7a;
+  --st-rejected:   #ff6b70;
+  --st-withdrawn:  var(--color-taupe-500);
+
+  --series-a: var(--color-charcoal-200);
+  --series-b: #4da6c4;
+  --series-c: #8e82f5;
+  --series-d: #e6b830;
+}
+
+/* ── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 62.5%; scroll-behavior: smooth; }
+button { color: inherit; font-family: inherit; font-size: inherit; }
+body {
+  font-family: 'Modern Gothic', system-ui, -apple-system, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  transition: background var(--dur-mod) var(--ease-prod), color var(--dur-mod) var(--ease-prod);
+}
+h1,h2,h3,h4,h5,h6 { font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; color: var(--text); }
+h1 { font-size: clamp(3.2rem, 4vw, 5.6rem); }
+h2 { font-size: clamp(2.4rem, 3vw, 4.4rem); }
+h3 { font-size: clamp(2rem, 2.5vw, 2.8rem); }
+h4 { font-size: clamp(1.8rem, 2vw, 2.4rem); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { line-height: 1.6; }
+ul, ol { padding-left: var(--sp-6); }
+:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+/* ── Layout ───────────────────────────────────────────────── */
+.page-wrap { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; }
+.container { max-width: 80rem; margin: 0 auto; padding: 0 var(--sp-4); width: 100%; }
+.container--wide { max-width: 112rem; }
+.main-content { padding: var(--sp-8) 0; }
+
+/* ── Header ───────────────────────────────────────────────── */
+.site-header {
+  background: var(--bg-header);
+  color: var(--text-on-dark);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 5.6rem; gap: var(--sp-4); }
+.site-title { font-size: 1.8rem; font-weight: 500; color: var(--text-on-dark); letter-spacing: -0.02em; white-space: nowrap; }
+.site-nav { display: flex; align-items: center; }
+.nav-link {
+  color: var(--color-charcoal-200);
+  font-size: 1.4rem;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  transition: color var(--dur-fast), background var(--dur-fast);
+  text-decoration: none;
+}
+.nav-link:hover { color: var(--color-white); background: rgba(255,255,255,.08); text-decoration: none; }
+.nav-link.active { color: var(--color-white); font-weight: 500; }
+.header-actions { display: flex; align-items: center; gap: var(--sp-2); }
+.header-actions .btn--ghost {
+  color: var(--text-on-dark);
+  border-color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+}
+.header-actions .btn--ghost:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.5); color: var(--color-white); }
+.header-actions .lang-toggle-btn.active {
+  background: rgba(255,255,255,0.22);
+  border-color: rgba(255,255,255,0.6);
+  color: var(--color-white);
+  font-weight: 700;
+}
+.theme-toggle-btn { padding: var(--sp-2) !important; line-height: 0; min-width: 3.2rem; min-height: 3.2rem; display: inline-flex !important; align-items: center; justify-content: center; }
+.theme-toggle-btn svg { transition: transform var(--dur-mod) var(--ease-exp); }
+.theme-toggle-btn:hover svg { transform: rotate(20deg) scale(1.15); }
+[data-theme="dark"] .icon-moon, :root:not([data-theme="dark"]) .icon-sun { display: none; }
+
+/* ── Cards ────────────────────────────────────────────────── */
+.card { background: var(--bg-card); border-radius: var(--r-lg); padding: var(--sp-6); box-shadow: var(--shadow-md); }
+.card--flat { box-shadow: none; border: 1px solid var(--border); }
+.card--accent { border-left: 4px solid var(--accent); }
+.card-title { font-size: 1.8rem; font-weight: 500; margin-bottom: var(--sp-4); color: var(--text); }
+.card-hint { font-size: 1.4rem; color: var(--text-muted); margin: calc(-1 * var(--sp-2)) 0 var(--sp-4); }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-md);
+  font-family: inherit; font-size: 1.5rem; font-weight: 500;
+  cursor: pointer; border: none;
+  transition: all var(--dur-fast) var(--ease-prod);
+  text-decoration: none; white-space: nowrap;
+}
+.btn:hover { text-decoration: none; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+.btn--primary { background: var(--accent); color: var(--color-white); }
+[data-theme="dark"] .btn--primary { color: var(--color-charcoal-900); }
+.btn--primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn--secondary { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.btn--secondary:hover { background: var(--tag-bg); }
+.btn--ghost { background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); }
+.btn--ghost:hover { color: var(--text); border-color: var(--text-muted); }
+.btn--danger { background: var(--danger); color: var(--color-white); }
+[data-theme="dark"] .btn--danger { color: var(--color-charcoal-900); }
+.btn--danger:hover { filter: brightness(0.92); }
+.btn--icon { padding: var(--sp-2); background: transparent; color: var(--text-muted); border: none; font-size: 1.8rem; line-height: 1; }
+.btn--icon:hover { background: var(--bg-subtle); color: var(--text); }
+.btn--sm { font-size: 1.3rem; padding: var(--sp-1) var(--sp-3); }
+.btn--lg { font-size: 1.7rem; padding: var(--sp-3) var(--sp-6); }
+.btn--link { background: none; border: none; color: var(--text-subtle); text-decoration: underline; padding: 0; font-size: 1.3rem; cursor: pointer; font-family: inherit; }
+.btn--link:hover { color: var(--danger); }
+
+/* ── Forms ────────────────────────────────────────────────── */
+.form-group { margin-bottom: var(--sp-5); }
+.form-group:last-child { margin-bottom: 0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.form-row--3 { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 600px) { .form-row, .form-row--3 { grid-template-columns: 1fr; } }
+label { display: block; font-size: 1.4rem; font-weight: 500; color: var(--text-muted); margin-bottom: var(--sp-1); }
+.req { color: var(--danger); }
+input[type="text"], input[type="email"], input[type="date"], input[type="url"], input[type="search"],
+select, textarea {
+  width: 100%;
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2) var(--sp-3);
+  font-family: inherit; font-size: 1.5rem;
+  transition: border-color var(--dur-fast) var(--ease-prod), box-shadow var(--dur-fast);
+  outline: none; appearance: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); }
+textarea { resize: vertical; min-height: 8rem; }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23576266' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right var(--sp-3) center;
+  padding-right: var(--sp-8); cursor: pointer;
+}
+input[type="checkbox"] { width: 2rem; height: 2rem; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
+.form-hint { font-size: 1.3rem; color: var(--text-subtle); margin-top: var(--sp-1); }
+.form-error { font-size: 1.3rem; color: var(--danger); margin-top: var(--sp-1); }
+.check-label { display: flex; align-items: center; gap: var(--sp-2); cursor: pointer; font-size: 1.4rem; font-weight: 400; color: var(--text); margin: 0; min-height: 4rem; user-select: none; }
+@media (max-width: 768px) {
+  input[type="text"], input[type="email"], input[type="date"], input[type="url"], input[type="search"], select, textarea { font-size: 1.6rem; }
+}
+
+/* ── Section headings ─────────────────────────────────────── */
+.section-title {
+  font-size: 1.2rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-subtle); margin-bottom: var(--sp-4); padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--border);
+}
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-6); }
+.page-head h1 { font-size: clamp(2.8rem, 3.4vw, 4.2rem); }
+.page-head p { margin-top: var(--sp-2); }
+.text-muted { color: var(--text-muted); }
+.hidden { display: none !important; }
+.stack > * + * { margin-top: var(--sp-5); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+/* ── Tags / statuts ───────────────────────────────────────── */
+.tag {
+  display: inline-flex; align-items: center; gap: var(--sp-1);
+  padding: 0.2rem var(--sp-2); border-radius: var(--r-pill);
+  font-size: 1.2rem; font-weight: 500;
+  background: var(--tag-bg); color: var(--tag-text); white-space: nowrap;
+}
+.tag--status {
+  background: color-mix(in srgb, var(--st) 16%, var(--bg-card));
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--st) 45%, transparent);
+}
+.tag--status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--st); flex-shrink: 0; }
+.st-identified { --st: var(--st-identified); }
+.st-applied    { --st: var(--st-applied); }
+.st-replied    { --st: var(--st-replied); }
+.st-interview  { --st: var(--st-interview); }
+.st-offer      { --st: var(--st-offer); }
+.st-accepted   { --st: var(--st-accepted); }
+.st-rejected   { --st: var(--st-rejected); }
+.st-withdrawn  { --st: var(--st-withdrawn); }
+.tag--muted { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+.tag--warn { background: color-mix(in srgb, var(--warning) 18%, var(--bg-card)); color: var(--text); border: 1px solid color-mix(in srgb, var(--warning) 50%, transparent); }
+.tag--ok   { background: color-mix(in srgb, var(--success) 16%, var(--bg-card)); color: var(--text); border: 1px solid color-mix(in srgb, var(--success) 45%, transparent); }
+.tag--bad  { background: color-mix(in srgb, var(--danger) 12%, var(--bg-card)); color: var(--text); border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent); }
+
+/* ── Alerts ───────────────────────────────────────────────── */
+.alert { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-4); border-radius: var(--r-lg); font-size: 1.4rem; margin-bottom: var(--sp-4); }
+.alert-icon { font-size: 2rem; flex-shrink: 0; line-height: 1; }
+.alert-body { flex: 1; min-width: 0; }
+.alert-body strong { display: block; font-weight: 500; font-size: 1.5rem; }
+.alert-body p { margin-top: 2px; }
+.alert--info    { background: var(--color-blue-50); color: var(--color-blue-700); border: 1px solid var(--color-blue-100); }
+.alert--warning { background: rgba(204,159,17,.08); color: var(--text); border: 1px solid rgba(204,159,17,.35); }
+.alert--error   { background: rgba(235,45,55,.07); color: var(--danger); border: 1px solid rgba(235,45,55,.2); }
+.alert--success { background: rgba(91,128,0,.07); color: var(--text); border: 1px solid rgba(91,128,0,.25); }
+[data-theme="dark"] .alert--info { background: rgba(0,88,124,.2); color: var(--color-blue-200); }
+[data-theme="dark"] .alert--warning { background: rgba(204,159,17,.15); }
+[data-theme="dark"] .alert--success { background: rgba(126,200,80,.1); }
+.alert--success .alert-icon { color: var(--success); }
+.alert--warning .alert-icon { color: var(--warning); }
+@media (max-width: 600px) { .alert { flex-wrap: wrap; } }
+
+/* ── Stat tiles ───────────────────────────────────────────── */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--sp-4); margin-bottom: var(--sp-6); }
+.stat-tile { background: var(--bg-card); border-radius: var(--r-lg); padding: var(--sp-5); box-shadow: var(--shadow-md); }
+.stat-val { font-size: 3.6rem; letter-spacing: -0.04em; color: var(--accent); line-height: 1; margin-bottom: var(--sp-1); }
+.stat-label { font-size: 1.3rem; color: var(--text-muted); }
+.stat-sub { font-size: 1.2rem; color: var(--text-subtle); margin-top: var(--sp-1); }
+
+/* ── Tableau de bord : sections réordonnées selon le mois ─── */
+#view-dashboard { display: flex; flex-direction: column; }
+
+/* ── Accent du mois ───────────────────────────────────────── */
+.focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+@media (max-width: 900px) { .focus-grid { grid-template-columns: 1fr; } }
+.focus-tile { border: 1.5px solid var(--border); border-radius: var(--r-lg); padding: var(--sp-4); }
+.focus-tile.is-focus { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--bg-card)); box-shadow: var(--shadow-md); }
+.focus-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.focus-head strong { font-size: 1.7rem; font-weight: 500; }
+.focus-tile p { font-size: 1.4rem; color: var(--text-muted); margin-bottom: var(--sp-3); }
+.focus-metric { font-size: 1.3rem; color: var(--text); font-weight: 500; }
+
+/* ── Résultat ─────────────────────────────────────────────── */
+.task-row { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-2); align-items: center; }
+.task-row input { flex: 1; }
+.summary-list { display: grid; grid-template-columns: 18rem 1fr; gap: var(--sp-3) var(--sp-4); font-size: 1.5rem; margin: var(--sp-4) 0; }
+.summary-list dt { color: var(--text-muted); font-size: 1.4rem; }
+.summary-list dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.summary-list ol { padding-left: var(--sp-5); }
+@media (max-width: 600px) { .summary-list { grid-template-columns: 1fr; gap: var(--sp-1); } .summary-list dd { margin-bottom: var(--sp-3); } }
+
+/* ── Grille tableau de bord ───────────────────────────────── */
+.dash-grid { display: grid; grid-template-columns: 3fr 2fr; gap: var(--sp-4); margin-bottom: var(--sp-4); }
+@media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } }
+
+/* ── Graphique hebdomadaire (SVG) ─────────────────────────── */
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.chart .axis-label { fill: var(--text-subtle); font-size: 11px; font-family: inherit; }
+.chart .axis-label.current { fill: var(--text); font-weight: 700; }
+.chart .bar-a { fill: var(--series-a); }
+.chart .bar-b { fill: var(--series-b); }
+.chart .bar-c { fill: var(--series-c); }
+.chart .bar-d { fill: var(--series-d); }
+.chart .line-a, .chart .line-b, .chart .line-c { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line-a { stroke: var(--series-a); } .chart .line-b { stroke: var(--series-b); } .chart .line-c { stroke: var(--series-c); }
+.chart .dot-a, .chart .dot-b, .chart .dot-c { stroke: var(--bg-card); stroke-width: 1.5; }
+.chart .dot-a { fill: var(--series-a); } .chart .dot-b { fill: var(--series-b); } .chart .dot-c { fill: var(--series-c); }
+.chart-data { margin-top: var(--sp-3); font-size: 1.3rem; }
+.chart-data summary { cursor: pointer; color: var(--text-muted); }
+.label-row { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-1); }
+.label-row label { margin-bottom: 0; }
+.has-tip { position: relative; }
+.tip-row { display: block; margin-top: var(--sp-2); }
+.tip-text { display: inline-flex; align-items: center; gap: var(--sp-2); background: none; border: 0; padding: var(--sp-1) 0; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: help; }
+.tip-i { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; font-style: italic; font-weight: 700; flex-shrink: 0; }
+.fn-status { margin-top: var(--sp-3); display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; font-weight: 600; }
+.fn-status.dirty { color: var(--danger); }
+.tip-btn { width: 2.2rem; height: 2.2rem; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text); font-family: inherit; font-size: 1.2rem; font-weight: 700; font-style: italic; line-height: 1; cursor: help; display: inline-flex; align-items: center; justify-content: center; }
+.tip-btn:hover, .tip-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+.tooltip { position: absolute; left: 0; right: 0; top: 3rem; z-index: 40; padding: var(--sp-3) var(--sp-4); background: var(--bg-header); color: var(--text-on-dark); border: 1px solid var(--color-charcoal-500); border-radius: var(--r-md); box-shadow: var(--shadow-lg); font-size: 1.35rem; line-height: 1.45; visibility: hidden; opacity: 0; transition: opacity var(--dur-fast) var(--ease-prod); pointer-events: none; }
+.tip-wrap.open .tooltip { visibility: visible; opacity: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: 1.3rem; color: var(--text-muted); margin-top: var(--sp-3); }
+.legend-item { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--st, var(--series-a)); flex-shrink: 0; }
+.swatch--a { background: var(--series-a); } .swatch--b { background: var(--series-b); } .swatch--c { background: var(--series-c); } .swatch--d { background: var(--series-d); }
+
+/* ── Barre de pipeline ────────────────────────────────────── */
+.pipeline { display: flex; height: 2.4rem; border-radius: var(--r-pill); overflow: hidden; background: var(--bg-subtle); gap: 2px; }
+.pipeline-seg { background: var(--st); min-width: 6px; }
+.pipeline-legend { list-style: none; padding: 0; margin-top: var(--sp-4); display: grid; gap: var(--sp-2); font-size: 1.4rem; }
+.pipeline-legend li { display: flex; align-items: center; gap: var(--sp-2); }
+.pipeline-legend .count { margin-left: auto; font-weight: 500; }
+
+/* ── Liste à relancer ─────────────────────────────────────── */
+.mini-list { list-style: none; padding: 0; }
+.mini-list li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--border); }
+.mini-list li:last-child { border-bottom: none; }
+.mini-list .grow { flex: 1; min-width: 0; }
+.mini-list .grow strong { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-list .grow span { font-size: 1.3rem; color: var(--text-muted); }
+
+/* ── Barre d'outils + tableau ─────────────────────────────── */
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-bottom: var(--sp-4); }
+.toolbar .grow { flex: 1; min-width: 18rem; }
+.toolbar select { width: auto; min-width: 16rem; }
+.table-wrap { background: var(--bg-card); border-radius: var(--r-lg); box-shadow: var(--shadow-md); overflow: hidden; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 1.4rem; }
+.data-table th {
+  text-align: left; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-subtle); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.data-table td { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); vertical-align: middle; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: color-mix(in srgb, var(--bg-subtle) 45%, transparent); }
+.data-table .opp-main strong { display: block; font-weight: 500; }
+.data-table .opp-main span { color: var(--text-muted); font-size: 1.3rem; }
+.data-table .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.data-table .actions { text-align: right; white-space: nowrap; }
+@media (max-width: 768px) {
+  .data-table thead { display: none; }
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+  .data-table tr { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table td { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding: var(--sp-1) 0; border: none; text-align: right; }
+  .data-table td::before { content: attr(data-label); color: var(--text-subtle); font-size: 1.2rem; text-align: left; flex-shrink: 0; }
+  .data-table td.cell-main { display: block; text-align: left; padding-bottom: var(--sp-2); }
+  .data-table td.cell-main::before { display: none; }
+  .data-table td.actions { justify-content: flex-end; padding-top: var(--sp-2); }
+  .data-table td.actions::before { display: none; }
+}
+.empty-state { text-align: center; padding: var(--sp-10) var(--sp-6); }
+.empty-state .empty-icon { font-size: 4rem; line-height: 1; margin-bottom: var(--sp-3); }
+.empty-state h3 { margin-bottom: var(--sp-2); }
+.empty-state p { max-width: 44rem; margin: 0 auto var(--sp-5); color: var(--text-muted); }
+
+/* ── Remise hebdomadaire ──────────────────────────────────── */
+.wk-step { display: grid; grid-template-columns: 3.6rem 1fr auto; gap: var(--sp-4); padding: var(--sp-5) 0; border-bottom: 1px solid var(--border); align-items: start; }
+.wk-step:first-of-type { padding-top: 0; }
+.wk-step:last-of-type { border-bottom: none; padding-bottom: 0; }
+.wk-mark {
+  width: 3.2rem; height: 3.2rem; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid var(--border); color: var(--text-muted); font-weight: 500; font-size: 1.4rem;
+}
+.wk-step.done .wk-mark { background: var(--success); border-color: var(--success); color: var(--color-white); }
+[data-theme="dark"] .wk-step.done .wk-mark { color: var(--color-charcoal-900); }
+.wk-step h4 { font-size: 1.7rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: var(--sp-1); }
+.wk-step p { font-size: 1.4rem; color: var(--text-muted); }
+.wk-step .wk-state { margin-top: var(--sp-2); font-size: 1.3rem; color: var(--text); }
+.wk-step .wk-state.warn { color: var(--danger); }
+.wk-step .wk-state code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.2rem; background: var(--bg-subtle); padding: 1px 6px; border-radius: var(--r-sm); word-break: break-all; }
+.wk-actions { display: flex; flex-direction: column; gap: var(--sp-2); align-items: stretch; min-width: 22rem; }
+@media (max-width: 768px) {
+  .wk-step { grid-template-columns: 3.6rem 1fr; }
+  .wk-actions { grid-column: 1 / -1; min-width: 0; }
+}
+.week-line { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; color: var(--text-muted); font-size: 1.4rem; margin-top: var(--sp-2); }
+
+/* ── Modales ──────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; background: var(--overlay); z-index: 500;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: var(--sp-6) var(--sp-4); overflow-y: auto;
+  animation: fadeIn var(--dur-mod) var(--ease-exp);
+}
+.modal-box {
+  background: var(--bg-card); border-radius: var(--r-xl); width: 100%; max-width: 48rem;
+  box-shadow: var(--shadow-xl); margin: auto;
+  animation: slideUp var(--dur-mod) var(--ease-exp);
+}
+.modal-box--wide { max-width: 68rem; }
+.modal-header { padding: var(--sp-5) var(--sp-6); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.modal-header h3 { font-size: 2.2rem; margin: 0; }
+.modal-header.danger h3 { color: var(--danger); }
+.modal-body { padding: var(--sp-5) var(--sp-6); }
+.modal-footer { padding: var(--sp-4) var(--sp-6); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.modal-footer .right { display: flex; gap: var(--sp-3); margin-left: auto; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(2rem); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.history-list { list-style: none; padding: 0; margin-bottom: var(--sp-4); }
+.history-list li { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--border); font-size: 1.4rem; }
+.history-list .when { color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 9.5rem; }
+.history-list .what { flex: 1; min-width: 0; }
+.history-list .what small { display: block; color: var(--text-muted); font-size: 1.3rem; }
+.add-event { display: grid; grid-template-columns: 15rem 1fr; gap: var(--sp-3); align-items: end; }
+.add-event .span-2 { grid-column: 1 / -1; display: flex; gap: var(--sp-3); }
+.add-event .span-2 input { flex: 1; }
+@media (max-width: 600px) { .add-event { grid-template-columns: 1fr; } .add-event .span-2 { flex-direction: column; } }
+
+/* ── Toast ────────────────────────────────────────────────── */
+.toast {
+  position: fixed; left: 50%; bottom: var(--sp-6); transform: translateX(-50%);
+  background: var(--color-charcoal-900); color: var(--color-cream-500);
+  padding: var(--sp-3) var(--sp-5); border-radius: var(--r-md); box-shadow: var(--shadow-xl);
+  z-index: 700; font-size: 1.4rem; max-width: calc(100vw - 3.2rem);
+}
+[data-theme="dark"] .toast { background: var(--color-cream-500); color: var(--color-charcoal-900); }
+
+/* ── Intégration (première visite) ────────────────────────── */
+.onboard-steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: var(--sp-3); margin: var(--sp-4) 0; }
+.onboard-steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; gap: var(--sp-3); align-items: start; font-size: 1.5rem; }
+.onboard-steps li::before {
+  content: counter(s); width: 3rem; height: 3rem; border-radius: 50%;
+  background: var(--tag-bg); color: var(--tag-text); font-weight: 500;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem;
+}
+
+/* ── Pied de page + mention IA ────────────────────────────── */
+.site-footer { padding: var(--sp-6) 0; border-top: 1px solid var(--border); font-size: 1.3rem; color: var(--text-subtle); }
+.making-of { font-size: 1.1rem; color: var(--text-subtle); line-height: 1.65; opacity: 0.9; }
+.making-of-inner { text-align: left; max-width: 72rem; margin: 0 auto; padding: 0 var(--sp-4); }
+.making-of-toggle {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  cursor: pointer; padding: var(--sp-2) 0; gap: var(--sp-3); color: var(--text-subtle);
+  list-style: none;
+}
+.making-of-toggle::-webkit-details-marker { display: none; }
+.making-of-toggle:hover { color: var(--text-muted); }
+.making-of-label { font-size: 1.05rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; flex: 1; }
+.making-of-chevron { font-size: 1.4rem; line-height: 1; display: inline-block; transition: transform var(--dur-mod) var(--ease-exp); }
+details[open] > .making-of-toggle .making-of-chevron { transform: rotate(90deg); }
+.making-of-body { padding-bottom: var(--sp-4); }
+.making-of p { margin-bottom: var(--sp-2); }
+.making-of strong { color: var(--text); font-weight: 500; }
+.making-of-divider { width: 3.2rem; height: 2px; background: var(--accent); margin: var(--sp-3) 0 var(--sp-4); border-radius: var(--r-pill); }
+
+/* ── Navigation mobile ────────────────────────────────────── */
+.mobile-nav { display: none; }
+@media (max-width: 768px) {
+  .site-nav { display: none; }
+  .page-wrap { padding-bottom: calc(5.6rem + env(safe-area-inset-bottom)); }
+  .header-actions { gap: var(--sp-1); }
+  .header-actions .btn--ghost { padding: var(--sp-1) var(--sp-2); font-size: 1.2rem; }
+  .main-content { padding: var(--sp-5) 0; }
+  .card { padding: var(--sp-4); }
+  .mobile-nav {
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: var(--bg-header); border-top: 1px solid rgba(255,255,255,.1);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mobile-nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    height: 5.6rem; color: var(--color-charcoal-200); font-size: 1.1rem; text-decoration: none;
+  }
+  .mobile-nav-item.active { color: var(--color-white); font-weight: 500; }
+  .mobile-nav-icon { font-size: 1.8rem; line-height: 1; }
+  .site-title { font-size: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .site-header, .mobile-nav, .toast, .site-footer { display: none !important; }
+}
+  </style>
+</head>
+<body>
+<noscript><p style="padding:2rem">Cet outil nécessite JavaScript. / This tool requires JavaScript.</p></noscript>
+<div class="page-wrap">
+
+  <header class="site-header">
+    <div class="container container--wide">
+      <div class="header-inner">
+        <div class="site-title" data-i18n="app.title">Préparation de stage</div>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="#dashboard" class="nav-link" data-view="dashboard" data-i18n="nav.dashboard">Tableau de bord</a>
+          <a href="#opportunities" class="nav-link" data-view="opportunities" data-i18n="nav.opps">Pistes</a>
+          <a href="#weekly" class="nav-link" data-view="weekly" data-i18n="nav.weekly">Remise hebdo</a>
+          <a href="#outcome" class="nav-link" data-view="outcome" data-i18n="nav.outcome">Résultat</a>
+          <a href="#profile" class="nav-link" data-view="profile" data-i18n="nav.profile">Profil</a>
+          <a href="https://lci-mtl-acad-tech.github.io/outils/checklist.html" class="nav-link" target="_blank" rel="noopener"><span data-i18n="nav.advice">Conseils</span> ↗</a>
+          <a href="#" id="nav-upload" class="nav-link" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.upload">Dossier OneDrive</span> ↗</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="btn btn--ghost btn--sm lang-toggle-btn" id="btnLangFr" data-lang="fr" lang="fr">FR</button>
+          <button type="button" class="btn btn--ghost btn--sm lang-toggle-btn" id="btnLangEn" data-lang="en" lang="en">EN</button>
+          <button type="button" class="btn btn--ghost btn--sm theme-toggle-btn" id="btnThemeToggle" data-i18n-aria="theme.toggle" data-i18n-title="theme.toggle" aria-label="Changer de thème">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" id="main">
+    <div class="container container--wide">
+
+      <div id="file-notice" class="alert alert--info" role="note">
+        <span class="alert-icon" aria-hidden="true">ⓘ</span>
+        <div class="alert-body">
+          <strong data-i18n="fn.title"></strong>
+          <p data-i18n="fn.body"></p>
+          <span class="has-tip tip-row"><span class="tip-wrap"><button type="button" class="tip-text" id="json-tip-btn" aria-describedby="json-tip" aria-expanded="false"><span class="tip-i" aria-hidden="true">i</span><span data-i18n="jt.btn"></span></button><span role="tooltip" id="json-tip" class="tooltip" data-i18n="jt.tip"></span></span></span>
+          <div id="fn-status" class="fn-status hidden"></div>
+        </div>
+      </div>
+
+      <!-- ── Tableau de bord ───────────────────────────────── -->
+      <section id="view-dashboard" class="view hidden" aria-labelledby="dash-title">
+        <div class="page-head">
+          <div>
+            <h1 id="dash-title" tabindex="-1" data-i18n="dash.title">Ma recherche de stage</h1>
+            <p class="text-muted" id="dash-sub"></p>
+          </div>
+          <button type="button" class="btn btn--primary" data-action="new-opp" data-i18n="opp.add">+ Ajouter une piste</button>
+        </div>
+        <div id="dash-banner"></div>
+        <div id="dash-focus"></div>
+        <div id="dash-stats" class="stat-grid"></div>
+        <div class="dash-grid">
+          <div class="card">
+            <h2 class="card-title" data-i18n="ch.title">Chronologie de ma recherche</h2>
+            <div id="dash-chart"></div>
+          </div>
+          <div class="card">
+            <h2 class="card-title" data-i18n="pl.title">Où en sont mes pistes</h2>
+            <div id="dash-pipeline"></div>
+          </div>
+        </div>
+        <div id="dash-followups"></div>
+        <div id="dash-advice"></div>
+      </section>
+
+      <!-- ── Pistes ─────────────────────────────────────────── -->
+      <section id="view-opportunities" class="view hidden" aria-labelledby="opps-title">
+        <div class="page-head">
+          <div>
+            <h1 id="opps-title" tabindex="-1" data-i18n="opp.title">Mes pistes</h1>
+            <p class="text-muted" data-i18n="opp.lead">Chaque offre ou employeur repéré, même si tu n'as pas encore postulé.</p>
+          </div>
+          <button type="button" class="btn btn--primary" data-action="new-opp" data-i18n="opp.add">+ Ajouter une piste</button>
+        </div>
+        <div class="toolbar" id="opp-toolbar">
+          <div class="grow">
+            <label class="sr-only" for="flt-q" data-i18n="flt.search">Rechercher</label>
+            <input type="search" id="flt-q" data-i18n-placeholder="flt.search" placeholder="Rechercher" autocomplete="off">
+          </div>
+          <div>
+            <label class="sr-only" for="flt-status" data-i18n="f.status">Statut</label>
+            <select id="flt-status"></select>
+          </div>
+          <div>
+            <label class="sr-only" for="flt-sort" data-i18n="flt.sort">Trier par</label>
+            <select id="flt-sort"></select>
+          </div>
+          <label class="check-label"><input type="checkbox" id="flt-follow"><span data-i18n="flt.follow">À relancer seulement</span></label>
+        </div>
+        <div id="opp-list"></div>
+      </section>
+
+      <!-- ── Remise hebdomadaire ───────────────────────────── -->
+      <section id="view-weekly" class="view hidden" aria-labelledby="wk-title">
+        <div class="page-head">
+          <div>
+            <h1 id="wk-title" tabindex="-1" data-i18n="wk.title">Remise hebdomadaire</h1>
+            <p class="text-muted" data-i18n="wk.lead">Pour rester dans le programme de placement en stage, remets ton fichier chaque semaine.</p>
+          </div>
+        </div>
+        <div id="wk-banner"></div>
+        <div class="card" id="wk-card"></div>
+        <div class="card mt-6" style="margin-top:var(--sp-5)">
+          <h2 class="card-title" data-i18n="hist.title">Historique des remises</h2>
+          <div id="wk-history"></div>
+        </div>
+        <div class="card" style="margin-top:var(--sp-5)">
+          <h2 class="card-title" data-i18n="bk.title">Reprendre avec mon fichier JSON</h2>
+          <p class="card-hint" data-i18n="bk.desc"></p>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center">
+            <label class="btn btn--secondary" style="margin:0;cursor:pointer">
+              <input type="file" id="import-json" accept=".json,application/json" class="sr-only">
+              <span data-i18n="bk.import">Charger mon fichier JSON</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Résultat ───────────────────────────────────────── -->
+      <section id="view-outcome" class="view hidden" aria-labelledby="oc-title">
+        <div style="max-width:84rem;margin:0 auto">
+          <div id="oc-banner"></div>
+          <div class="page-head">
+            <div>
+              <h1 id="oc-title" tabindex="-1" data-i18n="oc.title">Résultat de ma recherche</h1>
+              <p class="text-muted" data-i18n="oc.lead"></p>
+            </div>
+          </div>
+
+          <div id="oc-choose" class="stack">
+            <form class="card card--accent" id="oc-form" novalidate>
+              <h2 class="card-title" id="oc-found-title" data-i18n="oc.foundTitle">J'ai trouvé un stage</h2>
+              <p class="card-hint" data-i18n="oc.foundHint"></p>
+              <div class="form-group" id="oc-lead-group">
+                <label for="oc-lead" data-i18n="oc.fromLead">Préremplir à partir d'une de mes pistes (facultatif)</label>
+                <select id="oc-lead"></select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="oc-company"><span data-i18n="oc.company">Entreprise</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="oc-company" maxlength="160" autocomplete="off">
+                  <div class="form-error hidden" id="oc-company-error" data-i18n="err.required"></div>
+                </div>
+                <div class="form-group">
+                  <label for="oc-sup"><span data-i18n="oc.sup">Nom de la personne superviseure</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="oc-sup" maxlength="160" autocomplete="off">
+                  <div class="form-error hidden" id="oc-sup-error" data-i18n="err.required"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="oc-email"><span data-i18n="oc.supEmail">Courriel de la personne superviseure</span> <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="oc-email" maxlength="160" autocomplete="off">
+                <div class="form-error hidden" id="oc-email-error" data-i18n="err.email"></div>
+              </div>
+              <div class="form-group">
+                <label id="oc-tasks-label"><span data-i18n="oc.tasks">Tâches que tu réaliseras</span> <span class="req" aria-hidden="true">*</span></label>
+                <div class="form-hint" style="margin:0 0 var(--sp-2)" data-i18n="oc.tasksHint"></div>
+                <div id="oc-tasks" role="group" aria-labelledby="oc-tasks-label"></div>
+                <button type="button" class="btn btn--ghost btn--sm" data-action="add-task" data-i18n="oc.addTask">+ Ajouter une tâche</button>
+                <div class="form-error hidden" id="oc-tasks-error" data-i18n="err.tasks"></div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:var(--sp-3);flex-wrap:wrap">
+                <button type="button" class="btn btn--ghost hidden" id="oc-cancel" data-action="oc-cancel" data-i18n="act.cancel">Annuler</button>
+                <button type="submit" class="btn btn--primary" id="oc-save" data-i18n="oc.save">Enregistrer mon stage</button>
+              </div>
+            </form>
+
+            <div class="card" id="oc-hub-card">
+              <h2 class="card-title" data-i18n="oc.hubTitle">Je passe au pôle d'innovation</h2>
+              <p class="card-hint" data-i18n="oc.hubText"></p>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center">
+                <button type="button" class="btn btn--secondary" id="btn-hub" data-action="hub-move" data-i18n="oc.hubBtn">Je suis passé·e au pôle d'innovation</button>
+                <span class="form-hint" id="hub-note" style="margin:0" data-i18n="oc.hubLocked"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="oc-done" class="stack hidden"></div>
+        </div>
+      </section>
+
+      <!-- ── Profil ─────────────────────────────────────────── -->
+      <section id="view-profile" class="view hidden" aria-labelledby="pf-title">
+        <div style="max-width:76rem;margin:0 auto">
+          <div class="page-head">
+            <div>
+              <h1 id="pf-title" tabindex="-1" data-i18n="pf.title">Ton profil</h1>
+            </div>
+          </div>
+
+          <div id="onboard" class="card card--accent hidden" style="margin-bottom:var(--sp-5)">
+            <h2 class="card-title" data-i18n="onb.title">Comment ça fonctionne</h2>
+            <p data-i18n="onb.lead"></p>
+            <ol class="onboard-steps">
+              <li data-i18n="onb.s1"></li>
+              <li data-i18n="onb.s2"></li>
+              <li data-i18n="onb.s3"></li>
+              <li data-i18n="onb.s4"></li>
+              <li data-i18n="onb.s5"></li>
+            </ol>
+          </div>
+
+          <div id="onboard-import" class="card hidden" style="margin-bottom:var(--sp-5)">
+            <h2 class="card-title" data-i18n="bk.firstTitle">Tu as déjà un fichier JSON?</h2>
+            <p class="card-hint" data-i18n="bk.firstHint"></p>
+            <label class="btn btn--secondary" style="margin:0;cursor:pointer">
+              <input type="file" id="import-json-first" accept=".json,application/json" class="sr-only">
+              <span data-i18n="bk.importFirst">Charger mon fichier JSON</span>
+            </label>
+          </div>
+
+          <form class="card" id="profile-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pf-id"><span data-i18n="f.studentId">Numéro d'étudiant·e</span> <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="pf-id" name="student-id" autocomplete="off" maxlength="20" required aria-describedby="pf-id-hint pf-id-error">
+                <div class="form-hint" id="pf-id-hint" data-i18n="pf.idHint"></div>
+                <div class="form-error hidden" id="pf-id-error" data-i18n="err.id"></div>
+              </div>
+              <div class="form-group">
+                <label for="pf-email"><span data-i18n="f.email">Courriel du Collège</span> <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="pf-email" name="email" autocomplete="email" maxlength="160" required aria-describedby="pf-email-hint pf-email-error">
+                <div class="form-hint" id="pf-email-hint" data-i18n="pf.emailHint"></div>
+                <div class="form-error hidden" id="pf-email-error" data-i18n="err.email"></div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group has-tip">
+                <div class="label-row">
+                  <label for="pf-program"><span data-i18n="f.program">Code du profil</span> <span class="req" aria-hidden="true">*</span></label>
+                  <span class="tip-wrap" id="pf-tip-wrap">
+                    <button type="button" class="tip-btn" id="pf-tip-btn" aria-describedby="pf-program-tip" aria-expanded="false" data-i18n-aria="pf.programTipBtn" aria-label="Où trouver le code du profil?">i</button>
+                    <span role="tooltip" id="pf-program-tip" class="tooltip" data-i18n="pf.programTip"></span>
+                  </span>
+                </div>
+                <input type="text" id="pf-program" name="program" maxlength="6" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXX.XX" style="text-transform:uppercase;font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em" aria-describedby="pf-program-hint pf-program-tip pf-program-error">
+                <div class="form-hint" id="pf-program-hint" data-i18n="pf.programHint"></div>
+                <div class="form-error hidden" id="pf-program-error" data-i18n="err.program"></div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-4)">
+              <button type="button" class="btn btn--link" data-action="open-reset" id="btn-reset" data-i18n="reset.btn">Tout effacer</button>
+              <button type="submit" class="btn btn--primary" id="pf-submit" data-i18n="pf.save">Enregistrer</button>
+            </div>
+          </form>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="making-of">
+      <div class="making-of-inner">
+        <details class="ai-attribution">
+          <summary class="making-of-toggle">
+            <span class="making-of-label" data-i18n="aiAttribTitle">Comment cet outil a été créé</span>
+            <span class="making-of-chevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="making-of-body">
+            <div class="making-of-divider"></div>
+            <p data-i18n="aiAttribP1"></p>
+            <p data-i18n="aiAttribP2"></p>
+            <p><strong data-i18n="aiAttribP3Strong"></strong> — <span data-i18n="aiAttribP3Rest"></span></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Modale : piste -->
+<div id="opp-modal" class="modal-overlay hidden">
+  <div class="modal-box modal-box--wide" role="dialog" aria-modal="true" aria-labelledby="opp-modal-title">
+    <form id="opp-form" novalidate>
+      <div class="modal-header">
+        <h3 id="opp-modal-title"></h3>
+        <button type="button" class="btn btn--icon" data-action="close-opp" data-i18n-aria="act.close" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="form-hint" id="opp-stamps" style="margin:0 0 var(--sp-4)"></p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-org"><span data-i18n="f.org">Organisation</span> <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f-org" maxlength="160" autocomplete="off">
+            <div class="form-error hidden" id="f-org-error" data-i18n="err.required"></div>
+          </div>
+          <div class="form-group">
+            <label for="f-role"><span data-i18n="f.role">Poste</span> <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f-role" maxlength="160" autocomplete="off">
+            <div class="form-error hidden" id="f-role-error" data-i18n="err.required"></div>
+          </div>
+        </div>
+        <div class="form-row--3 form-row">
+          <div class="form-group">
+            <label for="f-location" data-i18n="f.location">Lieu</label>
+            <input type="text" id="f-location" maxlength="120" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="f-modality" data-i18n="f.modality">Modalité</label>
+            <select id="f-modality"></select>
+          </div>
+          <div class="form-group">
+            <label for="f-source" data-i18n="f.source">Source</label>
+            <select id="f-source"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-url" data-i18n="f.url">Lien de l'offre</label>
+            <input type="url" id="f-url" maxlength="500" placeholder="https://" autocomplete="off">
+            <div class="form-error hidden" id="f-url-error" data-i18n="err.url"></div>
+          </div>
+          <div class="form-group">
+            <label for="f-contact" data-i18n="f.contact">Personne-ressource</label>
+            <input type="text" id="f-contact" maxlength="160" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-row--3 form-row">
+          <div class="form-group">
+            <label for="f-identified" data-i18n="f.identifiedOn">Repérée le</label>
+            <input type="date" id="f-identified">
+          </div>
+          <div class="form-group">
+            <label for="f-applied" data-i18n="f.appliedOn">Postulé le</label>
+            <input type="date" id="f-applied">
+          </div>
+          <div class="form-group">
+            <label for="f-status" data-i18n="f.status">Statut</label>
+            <select id="f-status"></select>
+          </div>
+        </div>
+        <div class="form-group" style="display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-6)">
+          <label class="check-label"><input type="checkbox" id="f-cv"><span data-i18n="f.cvCustom">CV personnalisé pour cette entreprise</span></label>
+          <label class="check-label"><input type="checkbox" id="f-letter"><span data-i18n="f.letterCustom">Lettre de motivation personnalisée</span></label>
+        </div>
+        <div class="form-group">
+          <label for="f-notes" data-i18n="f.notes">Notes</label>
+          <textarea id="f-notes" maxlength="2000" rows="3"></textarea>
+        </div>
+
+        <div class="section-title" data-i18n="h.title" style="margin-top:var(--sp-6)">Historique</div>
+        <ul class="history-list" id="history-list"></ul>
+        <div class="add-event">
+          <div>
+            <label for="e-date" data-i18n="h.date">Date</label>
+            <input type="date" id="e-date">
+          </div>
+          <div>
+            <label for="e-kind" data-i18n="h.kind">Événement</label>
+            <select id="e-kind"></select>
+          </div>
+          <div class="span-2">
+            <div style="flex:1">
+              <label class="sr-only" for="e-note" data-i18n="h.note">Note</label>
+              <input type="text" id="e-note" maxlength="300" data-i18n-placeholder="h.notePh" placeholder="Note (facultatif)" autocomplete="off">
+            </div>
+            <button type="button" class="btn btn--secondary" data-action="add-event" data-i18n="h.add">Ajouter</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--link" data-action="del-opp" id="btn-del-opp" data-i18n="opp.delete">Supprimer la piste</button>
+        <div class="right">
+          <button type="button" class="btn btn--ghost" data-action="close-opp" data-i18n="act.cancel">Annuler</button>
+          <button type="submit" class="btn btn--primary" data-i18n="act.save">Enregistrer</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modale : tout effacer -->
+<div id="reset-modal" class="modal-overlay hidden">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-header danger"><h3 id="reset-title" data-i18n="reset.title">Effacer toutes mes données</h3></div>
+    <div class="modal-body">
+      <div class="alert alert--error">
+        <span class="alert-icon" aria-hidden="true">⚠</span>
+        <div class="alert-body">
+          <p data-i18n="reset.warning"></p>
+          <p><strong data-i18n="reset.backupFirst"></strong></p>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reset-confirm" data-i18n="reset.confirmLabel">Écris SUPPRIMER pour confirmer</label>
+        <input type="text" id="reset-confirm" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.1em">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn--secondary btn--sm" data-action="export-json" data-i18n="bk.export">Exporter la sauvegarde (JSON)</button>
+      <div class="right">
+        <button type="button" class="btn btn--ghost" data-action="close-reset" data-i18n="act.cancel">Annuler</button>
+        <button type="button" class="btn btn--danger" id="reset-go" data-action="do-reset" disabled data-i18n="reset.cta">Effacer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<nav class="mobile-nav" aria-label="Navigation principale (mobile)">
+  <a href="#dashboard" class="mobile-nav-item" data-view="dashboard"><span class="mobile-nav-icon" aria-hidden="true">📊</span><span data-i18n="nav.dashboardShort">Accueil</span></a>
+  <a href="#opportunities" class="mobile-nav-item" data-view="opportunities"><span class="mobile-nav-icon" aria-hidden="true">📋</span><span data-i18n="nav.opps">Pistes</span></a>
+  <a href="#weekly" class="mobile-nav-item" data-view="weekly"><span class="mobile-nav-icon" aria-hidden="true">📤</span><span data-i18n="nav.weeklyShort">Remise</span></a>
+  <a href="#outcome" class="mobile-nav-item" data-view="outcome"><span class="mobile-nav-icon" aria-hidden="true">🎯</span><span data-i18n="nav.outcome">Résultat</span></a>
+  <a href="#profile" class="mobile-nav-item" data-view="profile"><span class="mobile-nav-icon" aria-hidden="true">👤</span><span data-i18n="nav.profile">Profil</span></a>
+</nav>
+
+<script>
+(function () {
+'use strict';
+
+/* ============================================================
+   CONFIG — à ajuster ici seulement
+   ============================================================ */
+const CONFIG = {
+  storageKey: 'lci-prep-v2',
+  langKey:    'lci-prep-lang',
+  themeKey:   'lci-prep-theme',
+  checklistUrl: 'https://lci-mtl-acad-tech.github.io/outils/checklist.html',
+  // Dossier OneDrive où les étudiant·es déposent leur fichier JSON (en remplaçant la version précédente)
+  uploadUrl: 'https://lcieducation-my.sharepoint.com/:f:/g/personal/elisa_schaeffer_collegelasalle_com/IgAC8VPoPVfVR43SmjJxtXM6AU8fOwsTm70EzlDiX9_Ou3w?e=oZRV4x',
+  emailDomains: [],   // ex. ['collegelasalle.com'] pour n'accepter que le courriel du Collège (sous-domaines inclus). Vide = format seulement.
+  followUpDays: 10,   // jours sans réponse avant de suggérer une relance
+  weeksMin:     8,    // semaines minimales affichées dans la chronologie
+  endMonth:     4,    // la préparation se termine en avril : aucune remise exigée pour les semaines commençant après le 30 avril
+  weeksMax:     40,   // semaines maximales affichées dans la chronologie
+  maxOpps:      500,
+  maxLog:       1000, // entrées conservées dans le journal des modifications
+  appId:        'lci-prep',
+  // Accent de chaque mois (numéro du mois -> activité). Les autres mois : 'open' (aucun accent).
+  // 'all' = les trois activités continuent (avril).
+  phases: { 1: 'identify', 2: 'apply', 3: 'follow', 4: 'all' },
+  hubMonths: [4, 5, 6, 7, 8],   // mois réels (pas l'aperçu ?month=) où l'on peut se déclarer passé·e au pôle d'innovation : dès avril, et encore après (personne ne reste sans résultat)
+  tasksMin: 4, tasksMax: 6      // tâches exigées quand un stage est trouvé
+};
+
+/* ============================================================
+   Traductions (FR-CA par défaut, EN-CA). Pour ajouter une langue :
+   ajouter un bloc ici et un bouton dans l'en-tête.
+   ============================================================ */
+const TRANSLATIONS = {
+fr: {
+  "app.title": "Préparation de stage",
+  "nav.dashboard": "Tableau de bord", "nav.dashboardShort": "Accueil",
+  "nav.opps": "Pistes", "nav.weekly": "Remise hebdo", "nav.weeklyShort": "Remise",
+  "nav.profile": "Profil", "nav.advice": "Conseils", "nav.upload": "Dossier OneDrive",
+  "theme.toLight": "Passer au mode clair", "theme.toDark": "Passer au mode sombre", "theme.toggle": "Changer de thème",
+    "fn.title": "Ton fichier JSON est créé par cet outil. Rien n'est enregistré automatiquement.",
+  "fn.body": "Ni dans ton navigateur, ni dans le nuage : si tu fermes ou rafraîchis cette page sans avoir exporté ton fichier, tout ce que tu as entré est perdu. Quand tu as fini de modifier, clique sur « Exporter mon fichier JSON ». Pour continuer plus tard, clique sur « Charger mon fichier JSON » et choisis ce fichier.",
+  "fn.dirty": "Modifications non exportées : exporte ton fichier avant de fermer cette page.",
+  "fn.clean": "Aucune modification non exportée.",
+  "fn.export": "Exporter mon fichier JSON",
+  "jt.btn": "C'est quoi, un fichier JSON?",
+  "jt.tip": "Un fichier JSON est un simple fichier texte, comme un document du Bloc-notes, qui contient tes données : tes pistes, tes dates, tes réponses. Ce n'est pas un programme : il ne peut rien installer ni rien exécuter, et il ne présente aucun risque pour ton ordinateur. Tu n'as jamais à l'ouvrir ni à le modifier toi-même : cet outil le crée quand tu cliques sur « Exporter » et le relit quand tu cliques sur « Charger ».",
+  "leave.msg": "Tu as des modifications non exportées.",
+  "act.close": "Fermer", "act.cancel": "Annuler", "act.save": "Enregistrer",
+  "err.required": "Ce champ est obligatoire.", "err.url": "Entre un lien valide (https://…).",
+
+  "onb.title": "Comment ça fonctionne",
+  "onb.lead": "Cet outil te sert à suivre ta recherche de stage. Tu entres tes données ici, tu exportes un fichier JSON, et c'est ce fichier que tu téléverses chaque semaine dans OneDrive. Cette remise est obligatoire pour rester dans le programme de placement.",
+  "onb.s1": "Note chaque piste de stage que tu repères : organisation, poste, source.",
+  "onb.s2": "Mets le statut à jour quand tu postules et à chaque réponse : accusé de réception, entrevue, offre ou refus.",
+  "onb.s3": "Quand tu as fini de modifier (et au moins une fois par semaine), exporte ton fichier JSON et téléverse-le dans le dossier OneDrive du programme, en remplaçant la version précédente.",
+  "onb.s4": "Rien n'est enregistré automatiquement. La prochaine fois, charge ce même fichier JSON dans l'outil pour reprendre où tu en étais. Chaque modification est horodatée automatiquement.",
+  "pf.title": "Ton profil", "pf.save": "Valider mon profil", "pf.start": "Commencer",
+  "pf.idHint": "Ce numéro identifie ton fichier dans le dossier OneDrive.", "pf.saved": "Profil validé. Exporte ton fichier JSON quand tu as fini de modifier.",
+  "pf.emailHint": "Ton adresse de courriel du Collège.", "pf.programHint": "Format : XXX.XX (trois caractères, un point, deux caractères)",
+  "pf.programTipBtn": "Où trouver le code du profil?",
+  "pf.programTip": "Copie ce code depuis ton Document B. Pas de mémoire, pas d'un·e ami·e, pas d'un site web : seul le Document B fait foi.",
+  "err.id": "Entre ton numéro d'étudiant·e (lettres, chiffres ou tirets, de 3 à 20 caractères).",
+  "err.program": "Le code doit avoir le format XXX.XX : trois caractères, un point, deux caractères.",
+  "bk.firstTitle": "Tu as déjà un fichier JSON?", "bk.firstHint": "Tu reprends ta recherche? Charge ton fichier JSON au lieu de tout recommencer. Rappel : l'outil ne garde rien d'une visite à l'autre.",
+  "bk.importFirst": "Charger mon fichier JSON",
+  "f.studentId": "Numéro d'étudiant·e", "f.email": "Courriel du Collège", "f.program": "Code du profil",
+  "f.org": "Organisation", "f.role": "Poste", "f.location": "Lieu", "f.modality": "Modalité", "f.source": "Source",
+  "f.url": "Lien de l'offre", "f.contact": "Personne-ressource", "f.identifiedOn": "Repérée le", "f.appliedOn": "Postulé le",
+  "f.status": "Statut", "f.notes": "Notes",
+
+  "dash.title": "Ma recherche de stage",
+  "b.done": "Remise de la semaine {week} complétée",
+  "b.doneSub": "Téléversée le {date}.",
+  "b.todo": "Remise de la semaine {week} à faire avant le {deadline}",
+  "b.todoSub.one": "{n} étape sur 3 complétée · {left}.", "b.todoSub.other": "{n} étapes sur 3 complétées · {left}.",
+  "b.go": "Faire ma remise",
+  "b.missed.one": "{n} semaine sans remise",
+  "b.missed.other": "{n} semaines sans remise",
+  "b.missedSub": "Si c'est une erreur ou si tu as une situation particulière, communique avec la personne responsable du programme.",
+  "left.one": "il reste {n} jour", "left.other": "il reste {n} jours", "left.today": "dernier jour",
+  "st.total": "Pistes repérées", "st.applied": "Candidatures envoyées", "st.replies": "Réponses reçues",
+  "st.interviews": "Entrevues", "st.offers": "Offres reçues",
+  "st.replyRate": "{pct} % des candidatures",
+  "ch.title": "Chronologie de ma recherche",
+  "ch.note": "Totaux cumulatifs à la fin de chaque semaine, selon la date et l'heure d'enregistrement de chaque modification.",
+  "ch.data": "Voir les données du graphique", "ch.colWeek": "Semaine du",
+  "ch.a": "Pistes repérées", "ch.b": "Candidatures envoyées", "ch.c": "Réponses reçues",
+  "ch.empty": "Aucune activité pour le moment. Ajoute ta première piste.",
+  "ch.aria": "Graphique cumulatif par semaine. Au total : {a} pistes repérées, {b} candidatures envoyées, {c} réponses reçues.",
+  "ch.week": "S{n}",
+  "pl.title": "Où en sont mes pistes", "pl.empty": "Aucune piste pour le moment.",
+  "pl.aria": "Répartition des pistes par statut.",
+  "fu.title": "À relancer",
+  "fu.hint": "Candidatures sans réponse depuis {n} jours ou plus.",
+  "fu.sent.one": "Dernière action il y a {n} jour", "fu.sent.other": "Dernière action il y a {n} jours",
+  "fu.all": "Voir toutes les pistes à relancer",
+  "adv.title": "Besoin d'un coup de main?",
+  "adv.default": "La liste de vérification couvre le CV, le portfolio, la lettre de motivation, la présence en ligne, le réseautage, l'entretien et la vigilance.",
+  "adv.noLeads": "Tu n'as pas encore de pistes? Commence par la liste de vérification : le réseautage et la présence en ligne t'aident à en trouver.",
+  "adv.noReply": "{n} candidatures envoyées, aucune réponse. Avant d'en envoyer d'autres, revois ton CV et ta lettre de motivation avec la liste de vérification.",
+  "adv.interview": "Tu as une entrevue en cours : la liste de vérification a une section pour t'y préparer.",
+  "adv.cta": "Ouvrir la liste de vérification",
+
+  "opp.title": "Mes pistes", "opp.lead": "Chaque offre ou employeur repéré, même si tu n'as pas encore postulé.",
+  "opp.add": "+ Ajouter une piste", "opp.edit": "Modifier", "opp.new": "Nouvelle piste", "opp.editTitle": "Modifier la piste",
+  "opp.delete": "Supprimer la piste", "opp.deleteConfirm": "Supprimer cette piste et son historique?",
+  "opp.saved": "Piste notée. Exporte ton fichier JSON quand tu as fini de modifier.", "opp.deleted": "Piste supprimée.",
+  "opp.empty": "Aucune piste pour le moment",
+  "opp.emptyText": "Ajoute chaque offre ou employeur que tu repères, même si tu ne postules pas tout de suite. Ton premier fichier hebdomadaire part de là.",
+  "opp.noMatch": "Aucune piste ne correspond aux filtres.",
+  "opp.followChip": "À relancer",
+  "flt.search": "Rechercher", "flt.sort": "Trier par", "flt.allStatuses": "Tous les statuts", "flt.follow": "À relancer seulement",
+  "sort.activity": "Dernière activité", "sort.identified": "Date de repérage", "sort.org": "Organisation",
+  "col.opp": "Piste", "col.status": "Statut", "col.identified": "Repérée", "col.applied": "Postulé", "col.activity": "Dernière activité",
+
+  "status.identified": "Repérée", "status.applied": "Candidature envoyée", "status.replied": "Réponse reçue",
+  "status.interview": "Entrevue", "status.offer": "Offre reçue", "status.accepted": "Offre acceptée",
+  "status.rejected": "Refus de l'employeur", "status.withdrawn": "Retirée",
+  "mod.": "—", "mod.onsite": "Sur place", "mod.hybrid": "Hybride", "mod.remote": "À distance",
+  "src.": "—", "src.job_board": "Site d'emploi", "src.linkedin": "LinkedIn", "src.network": "Réseau ou recommandation",
+  "src.school": "Collège ou enseignant·e", "src.spontaneous": "Candidature spontanée", "src.fair": "Salon ou événement", "src.other": "Autre",
+  "ev.applied": "Candidature envoyée", "ev.followup": "Relance envoyée", "ev.reply": "Réponse reçue",
+  "ev.interview": "Entrevue", "ev.offer": "Offre reçue", "ev.accepted": "Offre acceptée", "ev.rejection": "Refus", "ev.withdrawn": "Piste retirée par moi",
+  "h.title": "Historique", "h.date": "Date", "h.kind": "Événement", "h.note": "Note", "h.notePh": "Note (facultatif)",
+  "h.add": "Ajouter", "h.empty": "Aucun événement noté.", "h.remove": "Retirer l'événement",
+  "h.recorded": "enregistré le {at}", "opp.stamps": "Enregistrée le {created} · dernière modification le {updated}",
+
+  "wk.title": "Remise hebdomadaire",
+  "wk.lead": "Pour rester dans le programme de placement en stage, téléverse ton fichier JSON à jour au moins une fois par semaine.",
+  "wk.current": "Semaine {week}",
+  "wk.range": "du {from} au {to}",
+  "wk.deadline": "À remettre avant le {deadline}",
+  "wk.statusDone": "Remise complétée", "wk.statusOpen": "En cours", "wk.statusMissed": "Non remise",
+  "wk.streak.one": "{n} semaine consécutive remise", "wk.streak.other": "{n} semaines consécutives remises",
+  "s1.title": "1. Mettre à jour mes pistes",
+  "s1.desc": "Ajoute les nouvelles pistes, les candidatures envoyées et les réponses reçues.",
+  "s1.btn": "Ouvrir mes pistes", "s1.none": "Rien de nouveau cette semaine",
+  "s1.noneHint": "Si tu n'as rien à changer, confirme-le : sans mise à jour ni confirmation, la remise n'est pas complète.",
+  "s1.doneEdit": "Mis à jour le {date}.", "s1.doneNone": "Confirmé le {date} : aucune mise à jour cette semaine.",
+  "s2.title": "2. Exporter mon fichier JSON",
+  "s2.desc": "Télécharge ton fichier : c'est cet outil qui le crée, à partir de ce que tu as entré. Fais-le chaque fois que tu as fini de modifier. Tu rechargeras ce même fichier la prochaine fois : il contient toutes tes pistes et l'horodatage de chaque modification.",
+  "s2.btn": "Télécharger mon fichier JSON", "s2.file": "Nom du fichier : {name}",
+  "s2.done": "Exporté le {date} ({leads}).", "s2.stale": "Tes pistes ont changé depuis l'export : télécharge le fichier à nouveau.",
+  "s3.title": "3. Téléverser dans OneDrive",
+  "s3.desc": "Dépose le fichier dans le dossier OneDrive du programme et remplace la version précédente. Le nom doit rester exactement {name} : si ton navigateur a ajouté « (1) », renomme le fichier avant de le téléverser.",
+  "s3.open": "Ouvrir le dossier OneDrive", "s3.mark": "J'ai téléversé le fichier",
+  "s3.done": "Téléversement noté le {date}.",
+  "s3.note": "Ce bouton sert à ton propre suivi : c'est le fichier présent dans le dossier OneDrive qui fait foi.",
+  "s3.nolink": "Le lien du dossier OneDrive n'est pas configuré dans cette version de l'outil.",
+  "s3.needExport": "Télécharge d'abord le fichier de cette semaine.",
+  "hist.title": "Historique des remises", "hist.week": "Semaine", "hist.period": "Période", "hist.state": "État",
+  "hist.exported": "Exporté", "hist.uploaded": "Téléversé", "hist.empty": "Aucune semaine à afficher.",
+  "bk.title": "Reprendre avec mon fichier JSON",
+  "bk.desc": "Ce fichier JSON est créé par cet outil et c'est ta seule copie de tes données. Rien n'est enregistré automatiquement, ni dans ton navigateur ni dans le nuage. Quand tu as fini de modifier, exporte-le; pour continuer plus tard, charge-le de nouveau; puis téléverse-le chaque semaine dans OneDrive.",
+  "bk.export": "Exporter mon fichier JSON", "bk.import": "Charger mon fichier JSON",
+  "bk.importConfirm": "Le chargement remplacera toutes les données actuellement ouvertes dans l'outil par le contenu du fichier. Continuer?",
+  "bk.importOlder": "Attention : ce fichier est plus ancien que les données actuellement ouvertes dans l'outil (dernière modification du fichier : {file}; des données ouvertes : {local}). Le charger quand même et perdre les modifications plus récentes?",
+  "bk.importOk": "Fichier chargé.", "bk.importErr": "Fichier JSON invalide ou non reconnu.",
+  "bk.hubDropped": "Le passage au pôle d'innovation inscrit dans ce fichier a été ignoré : il est daté d'avant avril.",
+  "toast.json": "Fichier exporté : {name}", "toast.noChange": "Confirmation enregistrée.", "toast.uploaded": "Téléversement noté.",
+  "unit.lead.one": "{n} piste", "unit.lead.other": "{n} pistes",
+  "unit.step.one": "{n} étape", "unit.step.other": "{n} étapes",
+
+  "reset.btn": "Tout effacer", "reset.title": "Effacer toutes mes données",
+  "reset.warning": "Cette action efface ton profil, tes pistes et ton historique de remises dans l'outil. Elle ne touche pas aux fichiers déjà exportés ni à ceux déjà téléversés dans OneDrive.",
+  "reset.backupFirst": "Exporte d'abord ton fichier JSON.",
+  "reset.confirmLabel": "Écris SUPPRIMER pour confirmer", "reset.word": "SUPPRIMER", "reset.cta": "Effacer", "reset.done": "Données effacées.",
+
+  "nav.outcome": "Résultat",
+  "f.cvCustom": "CV personnalisé pour cette entreprise", "f.letterCustom": "Lettre de motivation personnalisée",
+  "err.email": "Entre un courriel valide.", "err.tasks": "Entre de 4 à 6 tâches.",
+  "onb.s5": "Quand tu trouves un stage, ou quand tu passes au pôle d'innovation (à partir d'avril), indique-le dans l'onglet Résultat : les remises hebdomadaires s'arrêtent. Après le 30 avril, tu dois avoir déclaré l'un ou l'autre.",
+  "focus.title.identify": "Repérer des entreprises", "focus.title.apply": "Envoyer des candidatures personnalisées",
+  "focus.title.follow": "Faire les relances", "focus.title.all": "Les trois activités continuent", "focus.title.open": "Les trois activités sont possibles",
+  "focus.tag": "Priorité du mois", "focus.tagOther": "Toujours possible",
+  "focus.t.identify": "Repérer", "focus.t.apply": "Postuler", "focus.t.follow": "Relancer",
+  "focus.d.identify": "Trouve des entreprises qui correspondent à ton profil. Ajoute chaque piste, même sans offre affichée.",
+  "focus.d.apply": "Envoie des candidatures avec un CV et une lettre de motivation adaptés à chaque entreprise.",
+  "focus.d.follow": "Relance les employeurs sans réponse après {days} jours et prépare tes entretiens.",
+  "fm.identify.one": "{n} piste ajoutée ce mois-ci", "fm.identify.other": "{n} pistes ajoutées ce mois-ci",
+  "fm.apply.one": "{n} candidature envoyée ce mois-ci · {c} avec CV et lettre personnalisés", "fm.apply.other": "{n} candidatures envoyées ce mois-ci · {c} avec CV et lettre personnalisés",
+  "fm.follow.one": "{n} relance envoyée ce mois-ci · {d} à faire", "fm.follow.other": "{n} relances envoyées ce mois-ci · {d} à faire",
+  "focus.outcomeNote": "Tu as trouvé un stage? Indique-le dans l'onglet Résultat : les remises hebdomadaires s'arrêtent.",
+  "focus.hubNote": "Si tu n'as pas trouvé de stage par toi-même d'ici le 30 avril, tu passes au pôle d'innovation. Tu l'indiques dans l'onglet Résultat. À la fin d'avril, chaque étudiant·e doit avoir déclaré un stage ou son passage au pôle.",
+  "b.over": "La préparation est terminée : il te reste à déclarer ton résultat", "b.overSub": "Après le 30 avril, chaque étudiant·e doit avoir déclaré un stage trouvé ou son passage au pôle d'innovation. Fais-le dans l'onglet Résultat, puis exporte et téléverse ton fichier.", "b.goOutcome": "Déclarer mon résultat",
+  "focus.goOutcome": "Ouvrir l'onglet Résultat",
+  "adv.default.identify": "Pour repérer des entreprises, regarde les sections Réseautage et Présence en ligne de la liste de vérification.",
+  "adv.default.apply": "Pour des candidatures solides, regarde les sections CV, Portfolio et Lettre de motivation de la liste de vérification.",
+  "adv.default.follow": "Pour les relances et les entrevues, regarde les sections Réseautage et Entretien de la liste de vérification.",
+  "b.finalTodo": "Dernier envoi à faire : exporte et téléverse ton fichier final",
+  "b.finalTodoSub": "C'est ce fichier qui informe le programme de ton résultat. Ensuite, plus aucune remise.",
+  "b.goFinal": "Faire le dernier envoi",
+  "b.finalDone": "C'est complété : plus de remise hebdomadaire",
+  "b.finalDoneSub": "Ton résultat est enregistré et ton fichier final est téléversé.",
+  "wk.stopped": "Les remises hebdomadaires ne sont plus requises",
+  "wk.stoppedSub": "Tu as enregistré ton résultat. Il reste seulement le dernier envoi, dans l'onglet Résultat, s'il n'est pas déjà fait.",
+  "wk.statusExempt": "Non requise",
+  "oc.title": "Résultat de ma recherche",
+  "oc.lead": "Tu as trouvé un stage ou tu passes au pôle d'innovation? Indique-le ici : tu n'auras plus de remise hebdomadaire à faire.",
+  "oc.foundTitle": "J'ai trouvé un stage", "oc.editTitle": "Modifier les détails de mon stage",
+  "oc.foundHint": "Entre l'entreprise, la personne superviseure et de 4 à 6 tâches que tu réaliseras pendant le stage.",
+  "oc.fromLead": "Préremplir à partir d'une de mes pistes (facultatif)", "oc.noLead": "—",
+  "oc.company": "Entreprise", "oc.sup": "Nom de la personne superviseure", "oc.supEmail": "Courriel de la personne superviseure",
+  "oc.tasks": "Tâches que tu réaliseras", "oc.tasksHint": "De 4 à 6 tâches, une par ligne.",
+  "oc.taskPh": "Tâche {n}", "oc.addTask": "+ Ajouter une tâche", "oc.rmTask": "Retirer la tâche",
+  "oc.save": "Enregistrer mon stage", "oc.update": "Mettre à jour",
+  "oc.confirmFound": "Une fois enregistré, tu n'auras plus de remise hebdomadaire à faire, mais tu devras téléverser un dernier fichier. Continuer?",
+  "oc.hubTitle": "Je passe au pôle d'innovation",
+  "oc.hubText": "Si tu n'as pas trouvé de stage par toi-même, tu poursuis ta recherche sur une autre plateforme. Marque-le ici pour arrêter les remises hebdomadaires.",
+  "oc.hubBtn": "Je suis passé·e au pôle d'innovation", "oc.hubLocked": "Disponible à partir d'avril.",
+  "oc.hubConfirm": "Confirmer que tu passes au pôle d'innovation? Tu n'auras plus de remise hebdomadaire à faire, mais tu devras téléverser un dernier fichier.",
+  "oc.doneFound": "Stage enregistré", "oc.doneHub": "Passage au pôle d'innovation enregistré",
+  "oc.recordedOn": "Enregistré le {date}.",
+  "oc.edit": "Modifier les détails", "oc.reopen": "Je cherche encore",
+  "oc.reopenConfirm": "Annuler cet enregistrement et reprendre la recherche? Les remises hebdomadaires reprendront à partir de la semaine prochaine.",
+  "oc.saved": "Stage enregistré.", "oc.hubSaved": "Passage au pôle d'innovation enregistré.", "oc.reopened": "Enregistrement annulé.",
+  "fin.title": "Dernier envoi",
+  "fin.desc": "Ce fichier final informe le programme de ton résultat. Après cet envoi, tu n'as plus rien à remettre.",
+  "fin.s1": "1. Exporter le fichier final", "fin.s1desc": "Télécharge ton fichier JSON : il contient ton résultat et toutes tes pistes.",
+  "fin.s2": "2. Téléverser dans OneDrive", "fin.s2desc": "Dépose le fichier dans le dossier OneDrive du programme et remplace la version précédente. Le nom doit rester exactement {name}.",
+  "fin.stale": "Tes détails ont changé depuis l'export : télécharge le fichier à nouveau.",
+  "fin.allDone": "Tout est complété. Tu n'as plus de remise à faire.",
+  "aiAttribTitle": "Comment cet outil a été créé",
+  "aiAttribP1": "Cet outil a été construit par une collaboration itérative entre Elisa Schaeffer, Doyenne de la Technologie et du Design au Collège LaSalle Montréal, et Claude (Anthropic), un assistant IA. Le contenu pédagogique, la structure, les fonctionnalités, les priorités et les choix éditoriaux ont été définis, questionnés et affinés par Elisa à chaque étape. Claude a généré le code, proposé des formulations et signalé les incohérences — mais chaque décision substantielle a été prise par un être humain.",
+  "aiAttribP2": "Ce n'est pas du contenu IA généré en une seule fois. C'est le résultat d'un dialogue de révision prolongé : chaque session a été lue, critiquée et corrigée. L'outil évolue.",
+  "aiAttribP3Strong": "Utilisation réfléchie de l'IA",
+  "aiAttribP3Rest": "L'IA générative est un outil de travail, non un substitut au jugement professionnel. Ce projet illustre une approche où l'humain reste l'auteur·rice : l'IA amplifie la capacité de production, mais la responsabilité éditoriale, pédagogique et éthique reste entièrement humaine. Dernière mise à jour : décembre 2026."
+},
+en: {
+  "app.title": "Internship prep",
+  "nav.dashboard": "Dashboard", "nav.dashboardShort": "Home",
+  "nav.opps": "Opportunities", "nav.weekly": "Weekly submission", "nav.weeklyShort": "Submit",
+  "nav.profile": "Profile", "nav.advice": "Advice", "nav.upload": "OneDrive folder",
+  "theme.toLight": "Switch to light mode", "theme.toDark": "Switch to dark mode", "theme.toggle": "Switch theme",
+    "fn.title": "Your JSON file is created by this tool. Nothing is saved automatically.",
+  "fn.body": "Not in your browser, not in the cloud: if you close or refresh this page without exporting your file, everything you entered is lost. When you finish editing, click “Export my JSON file”. To continue later, click “Load my JSON file” and choose that file.",
+  "fn.dirty": "Unexported changes: export your file before you close this page.",
+  "fn.clean": "No unexported changes.",
+  "fn.export": "Export my JSON file",
+  "jt.btn": "What is a JSON file?",
+  "jt.tip": "A JSON file is a plain text file, like a Notepad document, that holds your data: your leads, your dates, your responses. It is not a program: it cannot install or run anything, and it poses no risk to your computer. You never have to open or edit it yourself: this tool creates it when you click “Export” and reads it back when you click “Load”.",
+  "leave.msg": "You have unexported changes.",
+  "act.close": "Close", "act.cancel": "Cancel", "act.save": "Save",
+  "err.required": "This field is required.", "err.url": "Enter a valid link (https://…).",
+
+  "onb.title": "How it works",
+  "onb.lead": "This tool helps you track your internship search. You enter your data here, export a JSON file, and that file is what you upload to OneDrive every week. This submission is required to stay in the placement program.",
+  "onb.s1": "Log every internship lead you find: organization, position, source.",
+  "onb.s2": "Update the status when you apply and at every response: acknowledgment, interview, offer or rejection.",
+  "onb.s3": "When you finish editing (and at least once a week), export your JSON file and upload it to the program's OneDrive folder, replacing the previous version.",
+  "onb.s4": "Nothing is saved automatically. Next time, load that same JSON file into the tool to pick up where you left off. Every edit is timestamped automatically.",
+  "pf.title": "Your profile", "pf.save": "Confirm my profile", "pf.start": "Get started",
+  "pf.idHint": "This number identifies your file in the OneDrive folder.", "pf.saved": "Profile confirmed. Export your JSON file when you finish editing.",
+  "pf.emailHint": "Your College email address.", "pf.programHint": "Format: XXX.XX (three characters, a dot, two characters)",
+  "pf.programTipBtn": "Where do I find the profile code?",
+  "pf.programTip": "Copy this code from your Document B. Not from memory, not from a friend, not from a website: only Document B is authoritative.",
+  "err.id": "Enter your student number (letters, digits or hyphens, 3 to 20 characters).",
+  "err.program": "The code must look like XXX.XX: three characters, a dot, two characters.",
+  "bk.firstTitle": "Already have a JSON file?", "bk.firstHint": "Resuming your search? Load your JSON file instead of starting over. Reminder: the tool keeps nothing from one visit to the next.",
+  "bk.importFirst": "Load my JSON file",
+  "f.studentId": "Student number", "f.email": "College email", "f.program": "Profile code",
+  "f.org": "Organization", "f.role": "Position", "f.location": "Location", "f.modality": "Work mode", "f.source": "Source",
+  "f.url": "Posting link", "f.contact": "Contact person", "f.identifiedOn": "Identified on", "f.appliedOn": "Applied on",
+  "f.status": "Status", "f.notes": "Notes",
+
+  "dash.title": "My internship search",
+  "b.done": "Week {week} submission complete",
+  "b.doneSub": "Uploaded on {date}.",
+  "b.todo": "Week {week} submission due by {deadline}",
+  "b.todoSub.one": "{n} of 3 steps complete · {left}.", "b.todoSub.other": "{n} of 3 steps complete · {left}.",
+  "b.go": "Do my submission",
+  "b.missed.one": "{n} week without a submission",
+  "b.missed.other": "{n} weeks without a submission",
+  "b.missedSub": "If this is a mistake or you have special circumstances, contact the person in charge of the program.",
+  "left.one": "{n} day left", "left.other": "{n} days left", "left.today": "last day",
+  "st.total": "Leads identified", "st.applied": "Applications sent", "st.replies": "Responses received",
+  "st.interviews": "Interviews", "st.offers": "Offers received",
+  "st.replyRate": "{pct}% of applications",
+  "ch.title": "My search timeline",
+  "ch.note": "Cumulative totals at the end of each week, based on the date and time each edit was recorded.",
+  "ch.data": "Show chart data", "ch.colWeek": "Week of",
+  "ch.a": "Leads identified", "ch.b": "Applications sent", "ch.c": "Responses received",
+  "ch.empty": "No activity yet. Add your first lead.",
+  "ch.aria": "Cumulative chart by week. In total: {a} leads identified, {b} applications sent, {c} responses received.",
+  "ch.week": "W{n}",
+  "pl.title": "Where my leads stand", "pl.empty": "No leads yet.",
+  "pl.aria": "Leads by status.",
+  "fu.title": "To follow up",
+  "fu.hint": "Applications with no response for {n} days or more.",
+  "fu.sent.one": "Last action {n} day ago", "fu.sent.other": "Last action {n} days ago",
+  "fu.all": "See all leads to follow up",
+  "adv.title": "Need a hand?",
+  "adv.default": "The checklist covers the résumé, portfolio, cover letter, online presence, networking, interview and vigilance.",
+  "adv.noLeads": "No leads yet? Start with the checklist: networking and online presence help you find some.",
+  "adv.noReply": "{n} applications sent, no response. Before sending more, review your résumé and cover letter with the checklist.",
+  "adv.interview": "You have an interview in progress: the checklist has a section to help you prepare.",
+  "adv.cta": "Open the checklist",
+
+  "opp.title": "My opportunities", "opp.lead": "Every posting or employer you spot, even if you haven't applied yet.",
+  "opp.add": "+ Add a lead", "opp.edit": "Edit", "opp.new": "New lead", "opp.editTitle": "Edit lead",
+  "opp.delete": "Delete lead", "opp.deleteConfirm": "Delete this lead and its history?",
+  "opp.saved": "Lead noted. Export your JSON file when you finish editing.", "opp.deleted": "Lead deleted.",
+  "opp.empty": "No leads yet",
+  "opp.emptyText": "Add every posting or employer you spot, even if you don't apply right away. Your first weekly file starts from here.",
+  "opp.noMatch": "No lead matches the filters.",
+  "opp.followChip": "Follow up",
+  "flt.search": "Search", "flt.sort": "Sort by", "flt.allStatuses": "All statuses", "flt.follow": "Follow-ups only",
+  "sort.activity": "Last activity", "sort.identified": "Date identified", "sort.org": "Organization",
+  "col.opp": "Lead", "col.status": "Status", "col.identified": "Identified", "col.applied": "Applied", "col.activity": "Last activity",
+
+  "status.identified": "Identified", "status.applied": "Applied", "status.replied": "Response received",
+  "status.interview": "Interview", "status.offer": "Offer received", "status.accepted": "Offer accepted",
+  "status.rejected": "Rejected by employer", "status.withdrawn": "Withdrawn",
+  "mod.": "—", "mod.onsite": "On site", "mod.hybrid": "Hybrid", "mod.remote": "Remote",
+  "src.": "—", "src.job_board": "Job board", "src.linkedin": "LinkedIn", "src.network": "Network or referral",
+  "src.school": "College or teacher", "src.spontaneous": "Unsolicited application", "src.fair": "Fair or event", "src.other": "Other",
+  "ev.applied": "Application sent", "ev.followup": "Follow-up sent", "ev.reply": "Response received",
+  "ev.interview": "Interview", "ev.offer": "Offer received", "ev.accepted": "Offer accepted", "ev.rejection": "Rejection", "ev.withdrawn": "Lead withdrawn by me",
+  "h.title": "History", "h.date": "Date", "h.kind": "Event", "h.note": "Note", "h.notePh": "Note (optional)",
+  "h.add": "Add", "h.empty": "No events logged.", "h.remove": "Remove event",
+  "h.recorded": "recorded {at}", "opp.stamps": "Recorded on {created} · last edited on {updated}",
+
+  "wk.title": "Weekly submission",
+  "wk.lead": "To stay in the internship placement program, upload your up-to-date JSON file at least once a week.",
+  "wk.current": "Week {week}",
+  "wk.range": "{from} to {to}",
+  "wk.deadline": "Due by {deadline}",
+  "wk.statusDone": "Submitted", "wk.statusOpen": "In progress", "wk.statusMissed": "Not submitted",
+  "wk.streak.one": "{n} consecutive week submitted", "wk.streak.other": "{n} consecutive weeks submitted",
+  "s1.title": "1. Update my leads",
+  "s1.desc": "Add new leads, applications sent and responses received.",
+  "s1.btn": "Open my leads", "s1.none": "Nothing new this week",
+  "s1.noneHint": "If you have nothing to change, confirm it: without an update or a confirmation, the submission is not complete.",
+  "s1.doneEdit": "Updated on {date}.", "s1.doneNone": "Confirmed on {date}: no updates this week.",
+  "s2.title": "2. Export my JSON file",
+  "s2.desc": "Download your file: this tool creates it from what you entered. Do it every time you finish editing. You will load this same file back next time: it holds all your leads and the timestamp of every edit.",
+  "s2.btn": "Download my JSON file", "s2.file": "File name: {name}",
+  "s2.done": "Exported on {date} ({leads}).", "s2.stale": "Your leads changed since the export: download the file again.",
+  "s3.title": "3. Upload to OneDrive",
+  "s3.desc": "Drop the file in the program's OneDrive folder and replace the previous version. The name must stay exactly {name}: if your browser added “(1)”, rename the file before uploading.",
+  "s3.open": "Open the OneDrive folder", "s3.mark": "I uploaded the file",
+  "s3.done": "Upload noted on {date}.",
+  "s3.note": "This button is for your own tracking: the file in the OneDrive folder is what counts.",
+  "s3.nolink": "The OneDrive folder link is not configured in this version of the tool.",
+  "s3.needExport": "Download this week's file first.",
+  "hist.title": "Submission history", "hist.week": "Week", "hist.period": "Period", "hist.state": "Status",
+  "hist.exported": "Exported", "hist.uploaded": "Uploaded", "hist.empty": "No weeks to show.",
+  "bk.title": "Resume with my JSON file",
+  "bk.desc": "This JSON file is created by this tool and it is the only copy of your data. Nothing is saved automatically, neither in your browser nor in the cloud. When you finish editing, export it; to continue later, load it again; then upload it to OneDrive every week.",
+  "bk.export": "Export my JSON file", "bk.import": "Load my JSON file",
+  "bk.importConfirm": "Loading will replace all data currently open in the tool with the file's contents. Continue?",
+  "bk.importOlder": "Warning: this file is older than the data currently open in the tool (file last edited: {file}; open data: {local}). Load it anyway and lose the more recent edits?",
+  "bk.importOk": "File loaded.", "bk.importErr": "Invalid or unrecognized JSON file.",
+  "bk.hubDropped": "The Innovation Hub record in this file was ignored: it is dated before April.",
+  "toast.json": "File exported: {name}", "toast.noChange": "Confirmation saved.", "toast.uploaded": "Upload noted.",
+  "unit.lead.one": "{n} lead", "unit.lead.other": "{n} leads",
+  "unit.step.one": "{n} step", "unit.step.other": "{n} steps",
+
+  "reset.btn": "Erase everything", "reset.title": "Erase all my data",
+  "reset.warning": "This erases your profile, leads and submission history in the tool. It does not affect files you already exported or files already uploaded to OneDrive.",
+  "reset.backupFirst": "Export your JSON file first.",
+  "reset.confirmLabel": "Type DELETE to confirm", "reset.word": "DELETE", "reset.cta": "Erase", "reset.done": "Data erased.",
+
+  "nav.outcome": "Outcome",
+  "f.cvCustom": "Résumé customized for this company", "f.letterCustom": "Customized cover letter",
+  "err.email": "Enter a valid email.", "err.tasks": "Enter 4 to 6 tasks.",
+  "onb.s5": "When you find an internship, or when you move to the Innovation Hub (from April), record it in the Outcome tab: weekly submissions stop. After April 30, you must have reported one or the other.",
+  "focus.title.identify": "Identify companies", "focus.title.apply": "Send customized applications",
+  "focus.title.follow": "Follow up", "focus.title.all": "All three activities continue", "focus.title.open": "All three activities are possible",
+  "focus.tag": "This month's focus", "focus.tagOther": "Still possible",
+  "focus.t.identify": "Identify", "focus.t.apply": "Apply", "focus.t.follow": "Follow up",
+  "focus.d.identify": "Find companies that match your profile. Add every lead, even without a posting.",
+  "focus.d.apply": "Send applications with a résumé and cover letter tailored to each company.",
+  "focus.d.follow": "Follow up with employers who haven't replied after {days} days, and prepare for interviews.",
+  "fm.identify.one": "{n} lead added this month", "fm.identify.other": "{n} leads added this month",
+  "fm.apply.one": "{n} application sent this month · {c} with customized résumé and letter", "fm.apply.other": "{n} applications sent this month · {c} with customized résumé and letter",
+  "fm.follow.one": "{n} follow-up sent this month · {d} to do", "fm.follow.other": "{n} follow-ups sent this month · {d} to do",
+  "focus.outcomeNote": "Found an internship? Record it in the Outcome tab: weekly submissions stop.",
+  "focus.hubNote": "If you haven't found an internship on your own by April 30, you move to the Innovation Hub. You record it in the Outcome tab. By the end of April, every student must have reported an internship or a move to the Hub.",
+  "b.over": "Preparation is over: you still need to report your outcome", "b.overSub": "After April 30, every student must have reported an internship found or a move to the Innovation Hub. Do it in the Outcome tab, then export and upload your file.", "b.goOutcome": "Report my outcome",
+  "focus.goOutcome": "Open the Outcome tab",
+  "adv.default.identify": "To identify companies, look at the Networking and Online Presence sections of the checklist.",
+  "adv.default.apply": "For strong applications, look at the CV, Portfolio and Cover Letter sections of the checklist.",
+  "adv.default.follow": "For follow-ups and interviews, look at the Networking and Interview sections of the checklist.",
+  "b.finalTodo": "Final submission to do: export and upload your final file",
+  "b.finalTodoSub": "This file tells the program your outcome. After that, no more submissions.",
+  "b.goFinal": "Do the final submission",
+  "b.finalDone": "All done: no more weekly submissions",
+  "b.finalDoneSub": "Your outcome is recorded and your final file is uploaded.",
+  "wk.stopped": "Weekly submissions are no longer required",
+  "wk.stoppedSub": "You recorded your outcome. Only the final submission remains, in the Outcome tab, if not already done.",
+  "wk.statusExempt": "Not required",
+  "oc.title": "Outcome of my search",
+  "oc.lead": "Found an internship, or moving to the Innovation Hub? Record it here: you will no longer need to submit weekly updates.",
+  "oc.foundTitle": "I found an internship", "oc.editTitle": "Edit my internship details",
+  "oc.foundHint": "Enter the company, the supervisor, and 4 to 6 tasks you will carry out during the internship.",
+  "oc.fromLead": "Prefill from one of my leads (optional)", "oc.noLead": "—",
+  "oc.company": "Company", "oc.sup": "Supervisor's name", "oc.supEmail": "Supervisor's email",
+  "oc.tasks": "Tasks you will carry out", "oc.tasksHint": "4 to 6 tasks, one per line.",
+  "oc.taskPh": "Task {n}", "oc.addTask": "+ Add a task", "oc.rmTask": "Remove task",
+  "oc.save": "Save my internship", "oc.update": "Update",
+  "oc.confirmFound": "Once saved, you no longer need to submit weekly updates, but you must upload one last file. Continue?",
+  "oc.hubTitle": "I'm moving to the Innovation Hub",
+  "oc.hubText": "If you haven't found an internship on your own, you continue your search on another platform. Mark it here to stop weekly submissions.",
+  "oc.hubBtn": "I moved to the Innovation Hub", "oc.hubLocked": "Available from April.",
+  "oc.hubConfirm": "Confirm that you are moving to the Innovation Hub? You will no longer need to submit weekly updates, but you must upload one last file.",
+  "oc.doneFound": "Internship recorded", "oc.doneHub": "Move to the Innovation Hub recorded",
+  "oc.recordedOn": "Recorded on {date}.",
+  "oc.edit": "Edit details", "oc.reopen": "I'm still searching",
+  "oc.reopenConfirm": "Cancel this record and resume your search? Weekly submissions resume from next week.",
+  "oc.saved": "Internship recorded.", "oc.hubSaved": "Move to the Innovation Hub recorded.", "oc.reopened": "Record cancelled.",
+  "fin.title": "Final submission",
+  "fin.desc": "This final file tells the program your outcome. After it, you have nothing left to submit.",
+  "fin.s1": "1. Export the final file", "fin.s1desc": "Download your JSON file: it contains your outcome and all your leads.",
+  "fin.s2": "2. Upload to OneDrive", "fin.s2desc": "Drop the file in the program's OneDrive folder and replace the previous version. The name must stay exactly {name}.",
+  "fin.stale": "Your details changed since the export: download the file again.",
+  "fin.allDone": "Everything is complete. You have nothing left to submit.",
+  "aiAttribTitle": "How this tool was made",
+  "aiAttribP1": "This tool was built through an iterative collaboration between Elisa Schaeffer, Dean of Technology and Design at Collège LaSalle Montréal, and Claude (Anthropic), an AI assistant. The pedagogical content, structure, features, priorities, and editorial choices were defined, questioned, and refined by Elisa at every step. Claude generated the code, proposed wording, and flagged inconsistencies — but every substantive decision was made by a human.",
+  "aiAttribP2": "This is not one-shot AI-generated content. It is the result of an extended review dialogue: each session was read, critiqued, and corrected. The tool continues to evolve.",
+  "aiAttribP3Strong": "Thoughtful use of AI",
+  "aiAttribP3Rest": "Generative AI is a working tool, not a substitute for professional judgment. This project illustrates an approach where the human remains the author: AI amplifies production capacity, but editorial, pedagogical, and ethical responsibility remains entirely human. Last updated: December 2026."
+}
+};
+
+/* ============================================================
+   Utilitaires
+   ============================================================ */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+let currentLang = 'fr';
+
+function t(key, vars) {
+  const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+  let s = (key in dict) ? dict[key] : ((key in TRANSLATIONS.fr) ? TRANSLATIONS.fr[key] : key);
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  return s;
+}
+function locale() { return currentLang === 'en' ? 'en-CA' : 'fr-CA'; }
+// Pluriel par mot entier : « base.one » / « base.other »
+function tp(base, n, vars) {
+  const cat = new Intl.PluralRules(locale()).select(n);
+  return t(base + (cat === 'one' ? '.one' : '.other'), Object.assign({ n: n }, vars || {}));
+}
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function uid() { return 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+/* ── Dates (toutes stockées en AAAA-MM-JJ, heure locale) ──── */
+function pad(n) { return String(n).padStart(2, '0'); }
+function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function todayISO() { return toISO(new Date()); }
+function parseISO(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function daysBetween(a, b) { const da = parseISO(a), db = parseISO(b); return (da && db) ? Math.round((db - da) / 864e5) : 0; }
+function mondayOf(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+function isoWeekKey(d) {
+  const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dow = x.getUTCDay() || 7;
+  x.setUTCDate(x.getUTCDate() + 4 - dow);
+  const y = x.getUTCFullYear();
+  const w = Math.ceil((((x - Date.UTC(y, 0, 1)) / 864e5) + 1) / 7);
+  return y + '-W' + pad(w);
+}
+function weekNum(key) { return parseInt(key.split('-W')[1], 10); }
+function weekEnd(monday) { return new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6, 23, 59, 59); }
+function fmtDate(iso, opts) {
+  const d = typeof iso === 'string' ? parseISO(iso) : iso;
+  if (!d) return '';
+  return new Intl.DateTimeFormat(locale(), opts || { year: 'numeric', month: 'short', day: 'numeric' }).format(d);
+}
+function fmtStamp(iso) { return iso ? fmtDate(new Date(iso), { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; }
+function fmtDeadline(d) { return fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); }
+function fmtRangeDay(d) { return fmtDate(d, { day: 'numeric', month: 'long' }); }
+
+/* ============================================================
+   Données
+   ============================================================ */
+const STATUSES = ['identified', 'applied', 'replied', 'interview', 'offer', 'accepted', 'rejected', 'withdrawn'];
+const EVENT_KINDS = ['applied', 'followup', 'reply', 'interview', 'offer', 'accepted', 'rejection', 'withdrawn'];
+const MODALITIES = ['', 'onsite', 'hybrid', 'remote'];
+const SOURCES = ['', 'job_board', 'linkedin', 'network', 'school', 'spontaneous', 'fair', 'other'];
+const EVENT_STATUS = { applied: 'applied', reply: 'replied', interview: 'interview', offer: 'offer', accepted: 'accepted', rejection: 'rejected', withdrawn: 'withdrawn' };
+const RESPONSE_KINDS = ['reply', 'interview', 'offer', 'accepted', 'rejection'];
+const APPLIED_STATUSES = ['applied', 'replied', 'interview', 'offer', 'accepted'];
+
+let memoryStore = {};
+let storageOk = true;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { storageOk = false; return memoryStore[k] != null ? memoryStore[k] : null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { storageOk = false; memoryStore[k] = v; } },
+  remove(k) { try { localStorage.removeItem(k); } catch (e) { storageOk = false; } delete memoryStore[k]; }
+};
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ID_RE = /^[A-Za-z0-9-]{3,20}$/;
+const PROGRAM_RE = /^[A-Z0-9]{3}\.[A-Z0-9]{2}$/;   // code du profil : trois caractères, un point, deux caractères
+const LOG_KINDS = ['profile', 'lead_add', 'lead_edit', 'lead_delete', 'outcome', 'outcome_edit', 'outcome_reopen', 'no_change', 'export', 'upload', 'import'];
+const NON_EDIT_KINDS = ['export', 'upload', 'import'];   // ces entrées du journal ne modifient pas les données
+function emailOk(e) {
+  if (!EMAIL_RE.test(e)) return false;
+  if (!CONFIG.emailDomains.length) return true;
+  const d = e.split('@')[1].toLowerCase();
+  return CONFIG.emailDomains.some(x => d === x || d.endsWith('.' + x));
+}
+
+function defaultState() {
+  return { v: 2, profile: { studentId: '', email: '', program: '', createdAt: new Date().toISOString() }, opps: [], weeks: {}, outcome: null, exempt: [], log: [] };
+}
+const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const isoDateOrEmpty = v => { const d = typeof v === 'string' ? parseISO(v) : null; return d && toISO(d) === v ? v : ''; };
+// Horodatage = date ET heure ; jamais dans le futur.
+const isoStampOrEmpty = v => {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v)) return '';
+  const ms = Date.parse(v);
+  return isNaN(ms) ? '' : new Date(Math.min(ms, Date.now())).toISOString();
+};
+const pick = (v, list, fallback) => (list.indexOf(v) >= 0 ? v : fallback);
+function hubMonthOk(iso) { const d = new Date(iso); return !isNaN(d.getTime()) && CONFIG.hubMonths.indexOf(d.getMonth() + 1) >= 0; }
+
+function sanitizeOpp(o) {
+  o = o && typeof o === 'object' ? o : {};
+  const now = new Date().toISOString();
+  const created = isoStampOrEmpty(o.createdAt) || now, updated = isoStampOrEmpty(o.updatedAt) || created;
+  const events = (Array.isArray(o.events) ? o.events : []).slice(0, 100).map(e => {
+    e = e && typeof e === 'object' ? e : {};
+    return { id: /^[A-Za-z0-9_-]{1,40}$/.test(e.id || '') ? e.id : uid(), date: isoDateOrEmpty(e.date) || todayISO(), kind: pick(e.kind, EVENT_KINDS, 'followup'), note: str(e.note, 300), at: isoStampOrEmpty(e.at) || updated };
+  });
+  const lead = {
+    id: /^[A-Za-z0-9_-]{1,40}$/.test(o.id || '') ? o.id : uid(),
+    org: str(o.org, 160), role: str(o.role, 160), location: str(o.location, 120),
+    modality: pick(o.modality, MODALITIES, ''), source: pick(o.source, SOURCES, ''),
+    url: /^https?:\/\//i.test(str(o.url, 500)) ? str(o.url, 500) : '', contact: str(o.contact, 160),
+    identifiedOn: isoDateOrEmpty(o.identifiedOn) || todayISO(), appliedOn: isoDateOrEmpty(o.appliedOn),
+    cvCustom: o.cvCustom === true, letterCustom: o.letterCustom === true,
+    status: pick(o.status, STATUSES, 'identified'), notes: str(o.notes, 2000), events: events,
+    createdAt: created, updatedAt: updated, appliedAt: '', repliedAt: ''
+  };
+  // Horodatages des jalons : conservés seulement si le jalon est toujours vrai
+  const f = flags(lead);
+  lead.appliedAt = f.applied ? (isoStampOrEmpty(o.appliedAt) || updated) : '';
+  lead.repliedAt = f.replied ? (isoStampOrEmpty(o.repliedAt) || updated) : '';
+  return lead;
+}
+function sanitizeOutcome(o) {
+  if (!o || typeof o !== 'object' || ['internship', 'hub'].indexOf(o.type) < 0) return null;
+  const now = new Date().toISOString(), decided = isoStampOrEmpty(o.decidedAt) || now;
+  if (o.type === 'hub' && !hubMonthOk(decided)) return null;   // le Hub d'innovation n'est pas accessible avant avril
+  return {
+    type: o.type, decidedAt: decided, updatedAt: isoStampOrEmpty(o.updatedAt) || decided,
+    company: str(o.company, 160), supervisorName: str(o.supervisorName, 160), supervisorEmail: str(o.supervisorEmail, 160),
+    tasks: (Array.isArray(o.tasks) ? o.tasks : []).slice(0, CONFIG.tasksMax).map(x => str(x, 300)).filter(Boolean),
+    leadId: /^[A-Za-z0-9_-]{1,40}$/.test(o.leadId || '') ? o.leadId : '',
+    exportedAt: isoStampOrEmpty(o.exportedAt), uploadedAt: isoStampOrEmpty(o.uploadedAt)
+  };
+}
+function sanitizeLog(a) {
+  return (Array.isArray(a) ? a : []).slice(-CONFIG.maxLog).map(x => {
+    x = x && typeof x === 'object' ? x : {};
+    const at = isoStampOrEmpty(x.at);
+    return at && LOG_KINDS.indexOf(x.kind) >= 0 ? { at: at, kind: x.kind, ref: /^[A-Za-z0-9_-]{1,40}$/.test(x.ref || '') ? x.ref : '' } : null;
+  }).filter(Boolean);
+}
+function sanitizeState(raw) {
+  if (!raw || typeof raw !== 'object') throw new Error('shape');
+  const s = defaultState(), p = raw.profile && typeof raw.profile === 'object' ? raw.profile : {};
+  s.profile = { studentId: str(p.studentId, 20), email: str(p.email, 160), program: str(p.program, 6).toUpperCase(), createdAt: isoStampOrEmpty(p.createdAt) || s.profile.createdAt };
+  s.opps = (Array.isArray(raw.opps) ? raw.opps : []).slice(0, CONFIG.maxOpps).map(sanitizeOpp).filter(o => o.org || o.role);
+  s.outcome = sanitizeOutcome(raw.outcome);
+  s.exempt = (Array.isArray(raw.exempt) ? raw.exempt : []).filter(k => typeof k === 'string' && /^\d{4}-W\d{2}$/.test(k)).slice(0, 120);
+  s.log = sanitizeLog(raw.log);
+  const w = raw.weeks && typeof raw.weeks === 'object' ? raw.weeks : {};
+  Object.keys(w).forEach(k => {
+    if (!/^\d{4}-W\d{2}$/.test(k) || !w[k] || typeof w[k] !== 'object') return;
+    s.weeks[k] = {
+      touchedAt: isoStampOrEmpty(w[k].touchedAt), noChangeAt: isoStampOrEmpty(w[k].noChangeAt),
+      exportedAt: isoStampOrEmpty(w[k].exportedAt), exportedCount: Math.max(0, Math.min(CONFIG.maxOpps, parseInt(w[k].exportedCount, 10) || 0)),
+      uploadedAt: isoStampOrEmpty(w[k].uploadedAt)
+    };
+  });
+  return s;
+}
+/* Aucune donnée n'est conservée par l'outil (ni navigateur, ni nuage) : le seul enregistrement est le fichier JSON exporté.
+   Seuls la langue et le thème (préférences d'affichage) sont mémorisés dans le navigateur. */
+let state = defaultState();
+function saveState() { /* volontairement vide : voir ci-dessus */ }
+window.addEventListener('beforeunload', e => {
+  if (editedSinceExport()) { e.preventDefault(); e.returnValue = t('leave.msg'); return e.returnValue; }
+});
+function profileComplete() { const p = state.profile; return ID_RE.test(p.studentId) && emailOk(p.email) && PROGRAM_RE.test(p.program); }
+
+/* ── Semaines et remise ───────────────────────────────────── */
+function currentWeekKey() { return isoWeekKey(new Date()); }
+function wk(key) { return state.weeks[key] || {}; }
+function ensureWk(key) { if (!state.weeks[key]) state.weeks[key] = { touchedAt: '', noChangeAt: '', exportedAt: '', exportedCount: 0, uploadedAt: '' }; return state.weeks[key]; }
+/* ── Journal des modifications : chaque modification porte la date et l'heure ── */
+function recordEdit(kind, ref) {
+  const now = new Date().toISOString();
+  state.log.push({ at: now, kind: kind, ref: ref || '' });
+  if (state.log.length > CONFIG.maxLog) state.log = state.log.slice(-CONFIG.maxLog);
+  if (kind === 'lead_add' || kind === 'lead_edit' || kind === 'lead_delete') ensureWk(currentWeekKey()).touchedAt = now;
+  return now;
+}
+function lastEditOf(s) {
+  let m = '';
+  s.log.forEach(x => { if (NON_EDIT_KINDS.indexOf(x.kind) < 0 && x.at > m) m = x.at; });
+  return m;
+}
+function lastEditAt() { return lastEditOf(state); }
+// « Modifié depuis le dernier export ? » : on compare l'ORDRE du journal, pas les heures (une horloge déréglée ne bloque rien)
+function editedSinceExport() {
+  for (let i = state.log.length - 1; i >= 0; i--) {
+    const k = state.log[i].kind;
+    if (k === 'export') return false;
+    if (NON_EDIT_KINDS.indexOf(k) < 0) return true;
+  }
+  return false;
+}
+// Horodate le moment où une piste devient « postulée » ou « répondue » pour la première fois
+function stampMilestones(o, now) {
+  const f = flags(o);
+  o.appliedAt = f.applied ? (o.appliedAt || now) : '';
+  o.repliedAt = f.replied ? (o.repliedAt || now) : '';
+}
+function wkSteps(key) {
+  const r = wk(key);
+  const s1 = !!(r.touchedAt || r.noChangeAt);
+  const exported = !!r.exportedAt;
+  const stale = exported && key === currentWeekKey() && editedSinceExport();
+  const s2 = exported && !stale;
+  const s3 = s2 && !!r.uploadedAt && r.uploadedAt >= r.exportedAt;
+  return { s1: s1, s2: s2, s3: s3, stale: stale, done: s1 && s2 && s3 };
+}
+function weeksList() {
+  const out = [], start = mondayOf(new Date(state.profile.createdAt)), end = mondayOf(new Date());
+  for (let m = new Date(start); m <= end; m.setDate(m.getDate() + 7)) out.push({ monday: new Date(m), key: isoWeekKey(m) });
+  return out.reverse(); // plus récente d'abord
+}
+function outcomeWeekKey() { return state.outcome ? isoWeekKey(new Date(state.outcome.decidedAt)) : ''; }
+function keyMonday(key) { const p = key.split('-W'), j4 = new Date(+p[0], 0, 4); const m = mondayOf(j4); m.setDate(m.getDate() + 7 * (+p[1] - 1)); return m; }
+function prepEnded(key) { const m = keyMonday(key); return m > new Date(m.getFullYear(), CONFIG.endMonth, 0, 23, 59, 59); }   // lundi après le dernier jour d'avril
+function isRequired(key) { const ow = outcomeWeekKey(); return state.exempt.indexOf(key) < 0 && !(ow && key >= ow) && !prepEnded(key); }
+function missedWeeks() { const cur = currentWeekKey(); return weeksList().filter(w => w.key !== cur && isRequired(w.key) && !wkSteps(w.key).done); }
+function streak() {
+  const list = weeksList(), cur = currentWeekKey(); let n = 0;
+  for (let i = 0; i < list.length; i++) {
+    if (!isRequired(list[i].key)) continue;
+    const done = wkSteps(list[i].key).done;
+    if (list[i].key === cur && !done) continue;
+    if (done) n++; else break;
+  }
+  return n;
+}
+function finalStale() { const o = state.outcome; return !!(o && o.exportedAt && editedSinceExport()); }
+function finalExported() { const o = state.outcome; return !!(o && o.exportedAt && !finalStale()); }
+function finalDone() { const o = state.outcome; return !!(o && finalExported() && o.uploadedAt && o.uploadedAt >= o.exportedAt); }
+
+/* ── Accent du mois ───────────────────────────────────────── */
+function activeMonth() {   // ?month=2 dans l'adresse permet de prévisualiser un autre mois
+  const m = /[?&]month=(\d{1,2})(?:&|$)/.exec(location.search), n = m ? parseInt(m[1], 10) : 0;
+  return (n >= 1 && n <= 12) ? n : new Date().getMonth() + 1;
+}
+function prepOverNow() { const m = activeMonth(); return m > CONFIG.endMonth && CONFIG.hubMonths.indexOf(m) >= 0; }   // après le 30 avril (aperçu ?month= pris en compte)
+function currentPhase() { return CONFIG.phases[activeMonth()] || 'open'; }
+function monthName(m) { const s = fmtDate(new Date(2000, m - 1, 1), { month: 'long' }); return s.charAt(0).toUpperCase() + s.slice(1); }
+function monthCounts() {   // selon la date et l'heure d'enregistrement, comme la chronologie
+  const now = new Date(), ym = now.getFullYear() + '-' + pad(now.getMonth() + 1), c = { ident: 0, applied: 0, appliedCustom: 0, follow: 0, due: 0 };
+  const inMonth = st => { if (!st) return false; const d = new Date(st); return d.getFullYear() + '-' + pad(d.getMonth() + 1) === ym; };
+  state.opps.forEach(o => {
+    if (inMonth(o.createdAt)) c.ident++;
+    if (flags(o).applied && inMonth(o.appliedAt)) { c.applied++; if (o.cvCustom && o.letterCustom) c.appliedCustom++; }
+    o.events.forEach(e => { if (e.kind === 'followup' && inMonth(e.at)) c.follow++; });
+    if (needsFollowUp(o)) c.due++;
+  });
+  return c;
+}
+
+/* ── Dérivés d'une piste ──────────────────────────────────── */
+function flags(o) {
+  const kinds = new Set(o.events.map(e => e.kind)), st = o.status;
+  return {
+    applied: !!o.appliedOn || kinds.has('applied') || APPLIED_STATUSES.indexOf(st) >= 0,
+    replied: RESPONSE_KINDS.some(k => kinds.has(k)) || ['replied', 'interview', 'offer', 'accepted', 'rejected'].indexOf(st) >= 0,
+    interview: kinds.has('interview') || ['interview', 'offer', 'accepted'].indexOf(st) >= 0,
+    offer: kinds.has('offer') || kinds.has('accepted') || st === 'offer' || st === 'accepted'
+  };
+}
+function lastActivity(o) {
+  const ds = [o.identifiedOn, o.appliedOn].concat(o.events.map(e => e.date)).filter(Boolean).sort();
+  return ds.length ? ds[ds.length - 1] : '';
+}
+function followUpDays(o) {
+  if (o.status !== 'applied') return -1;
+  const f = flags(o);
+  if (!f.applied || f.replied) return -1;
+  const base = [o.appliedOn].concat(o.events.filter(e => e.kind === 'applied' || e.kind === 'followup').map(e => e.date)).filter(Boolean).sort().pop() || o.identifiedOn;
+  return daysBetween(base, todayISO());
+}
+function needsFollowUp(o) { return followUpDays(o) >= CONFIG.followUpDays; }
+function responseInfo(o) {
+  const ev = o.events.filter(e => RESPONSE_KINDS.indexOf(e.kind) >= 0).sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id));
+  const last = ev[ev.length - 1];
+  return last ? { on: last.date, type: last.kind } : { on: '', type: '' };
+}
+
+/* ============================================================
+   Fichier JSON : le même fichier sert à reprendre dans l'outil
+   et à la remise hebdomadaire dans OneDrive (il remplace la version précédente)
+   ============================================================ */
+function jsonFileName() { return 'prep_' + (state.profile.studentId.replace(/[^A-Za-z0-9-]/g, '') || 'etudiant') + '.json'; }
+function download(name, text, mime) {
+  const url = URL.createObjectURL(new Blob([text], { type: mime }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function summaryOf() {   // résumé lisible sans calcul pour l'équipe (ignoré au chargement)
+  const fl = state.opps.map(flags);
+  return {
+    leads: state.opps.length, applied: fl.filter(f => f.applied).length, responses: fl.filter(f => f.replied).length,
+    interviews: fl.filter(f => f.interview).length, offers: fl.filter(f => f.offer).length,
+    outcome: state.outcome ? state.outcome.type : 'searching', lastEditAt: lastEditAt()
+  };
+}
+function exportJson() {
+  const final = !!state.outcome, key = currentWeekKey(), now = new Date().toISOString();
+  // Les marques d'export sont posées AVANT l'écriture, pour qu'elles figurent dans le fichier remis
+  if (final) state.outcome.exportedAt = now;
+  else { const r = ensureWk(key); r.exportedAt = now; r.exportedCount = state.opps.length; }
+  recordEdit('export');
+  saveState();
+  const name = jsonFileName();
+  const payload = { app: CONFIG.appId, version: 2, kind: final ? 'final' : 'weekly', week: key, exportedAt: now, summary: summaryOf(), state: state };
+  download(name, JSON.stringify(payload, null, 2), 'application/json');
+  renderAll(); toast(t('toast.json', { name: name }));
+}
+function importJson(file) {
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { toast(t('bk.importErr')); return; }
+  file.text().then(txt => {
+    let next, raw;
+    try {
+      raw = JSON.parse(txt);
+      if (!raw || raw.app !== CONFIG.appId || !raw.state || typeof raw.state !== 'object') throw new Error('app');
+      next = sanitizeState(raw.state);
+    } catch (e) { toast(t('bk.importErr')); return; }
+    if (state.opps.length || profileComplete()) {
+      const localAt = lastEditAt(), fileAt = lastEditOf(next);
+      const older = localAt && (!fileAt || fileAt < localAt);
+      const msg = older ? t('bk.importOlder', { file: fileAt ? fmtStamp(fileAt) : '—', local: fmtStamp(localAt) }) : t('bk.importConfirm');
+      if (!window.confirm(msg)) return;
+    }
+    const hubDropped = !!(raw.state.outcome && raw.state.outcome.type === 'hub' && !next.outcome);
+    state = next; recordEdit('import'); saveState(); renderAll();
+    toast(t('bk.importOk') + (hubDropped ? ' ' + t('bk.hubDropped') : ''));
+    location.hash = profileComplete() ? '#dashboard' : '#profile'; route();
+  }).catch(() => toast(t('bk.importErr')));
+}
+
+/* ============================================================
+   Thème et langue
+   ============================================================ */
+function isDarkTheme() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+function updateThemeButton() {
+  const b = $('#btnThemeToggle'); if (!b) return;
+  const label = isDarkTheme() ? t('theme.toLight') : t('theme.toDark');
+  b.setAttribute('aria-label', label); b.setAttribute('title', label);
+}
+function initTheme() {
+  const saved = store.get(CONFIG.themeKey);
+  const theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+}
+$('#btnThemeToggle').addEventListener('click', () => {
+  const next = isDarkTheme() ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  store.set(CONFIG.themeKey, next);
+  updateThemeButton();   // les graphiques utilisent des variables CSS : aucun redessin nécessaire
+});
+
+function applyStaticI18n() {
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+  $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
+  $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+  $$('[data-i18n-title]').forEach(el => { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
+  document.documentElement.lang = currentLang === 'en' ? 'en-CA' : 'fr-CA';
+  document.title = currentLang === 'en' ? 'Internship prep · LCI Montréal' : 'Préparation de stage · LCI Montréal';
+}
+function applyLanguage(lang) {
+  currentLang = TRANSLATIONS[lang] ? lang : 'fr';
+  store.set(CONFIG.langKey, currentLang);
+  applyStaticI18n();
+  $$('.lang-toggle-btn').forEach(b => {
+    const on = b.getAttribute('data-lang') === currentLang;
+    b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  initSelects();
+  updateThemeButton();
+  if (!$('#opp-modal').classList.contains('hidden')) renderHistory();
+  renderAll();
+}
+$$('.lang-toggle-btn').forEach(b => b.addEventListener('click', () => applyLanguage(b.getAttribute('data-lang'))));
+
+/* ============================================================
+   Aides d'affichage
+   ============================================================ */
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.remove('hidden');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
+}
+function statusTag(st) { return '<span class="tag tag--status st-' + esc(st) + '">' + esc(t('status.' + st)) + '</span>'; }
+function uploadUrl() { return /^https:\/\//i.test(CONFIG.uploadUrl) ? CONFIG.uploadUrl : ''; }
+function fillSelect(sel, items, value) {
+  sel.innerHTML = items.map(i => '<option value="' + esc(i.v) + '">' + esc(i.l) + '</option>').join('');
+  sel.value = value != null ? value : (items[0] ? items[0].v : '');
+}
+function initSelects() {
+  fillSelect($('#f-modality'), MODALITIES.map(v => ({ v: v, l: t('mod.' + v) })), $('#f-modality').value || '');
+  fillSelect($('#f-source'), SOURCES.map(v => ({ v: v, l: t('src.' + v) })), $('#f-source').value || '');
+  fillSelect($('#f-status'), STATUSES.map(v => ({ v: v, l: t('status.' + v) })), $('#f-status').value || 'identified');
+  fillSelect($('#e-kind'), EVENT_KINDS.map(v => ({ v: v, l: t('ev.' + v) })), $('#e-kind').value || 'applied');
+  fillSelect($('#flt-status'), [{ v: '', l: t('flt.allStatuses') }].concat(STATUSES.map(v => ({ v: v, l: t('status.' + v) }))), ui.status);
+  fillSelect($('#flt-sort'), ['activity', 'identified', 'org'].map(v => ({ v: v, l: t('sort.' + v) })), ui.sort);
+}
+
+/* ============================================================
+   Tableau de bord
+   ============================================================ */
+function alertHTML(kind, icon, title, sub, ctaHref, ctaLabel) {
+  return '<div class="alert alert--' + kind + '" role="' + (kind === 'error' ? 'alert' : 'status') + '">' +
+    '<span class="alert-icon" aria-hidden="true">' + icon + '</span>' +
+    '<div class="alert-body"><strong>' + esc(title) + '</strong>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' +
+    (ctaHref ? '<a class="btn btn--primary btn--sm" href="' + ctaHref + '">' + esc(ctaLabel) + '</a>' : '') + '</div>';
+}
+function bannerHTML(withCta) {
+  let html = '';
+  if (state.outcome) {
+    html += finalDone() ? alertHTML('success', '✓', t('b.finalDone'), t('b.finalDoneSub'), '', '')
+      : alertHTML('warning', '⏳', t('b.finalTodo'), t('b.finalTodoSub'), '#outcome', t('b.goFinal'));
+  } else if (prepOverNow()) {
+    html += alertHTML('error', '⚠', t('b.over'), t('b.overSub'), withCta ? '#outcome' : '', t('b.goOutcome'));
+  } else {
+    const key = currentWeekKey(), st = wkSteps(key), r = wk(key), dl = weekEnd(mondayOf(new Date()));
+    if (st.done) {
+      html += alertHTML('success', '✓', t('b.done', { week: weekNum(key) }), t('b.doneSub', { date: fmtStamp(r.uploadedAt) }));
+    } else {
+      const n = [st.s1, st.s2, st.s3].filter(Boolean).length;
+      const days = Math.ceil((dl - new Date()) / 864e5);
+      const left = days <= 1 ? t('left.today') : tp('left', days);
+      html += alertHTML('warning', '⏳', t('b.todo', { week: weekNum(key), deadline: fmtDeadline(dl) }), tp('b.todoSub', n, { left: left }), withCta ? '#weekly' : '', t('b.go'));
+    }
+  }
+  const missed = missedWeeks().length;
+  if (missed) html += alertHTML('error', '⚠', tp('b.missed', missed), t('b.missedSub'), '', '');
+  return html;
+}
+
+function focusHTML() {
+  if (state.outcome) return '';
+  const ph = currentPhase(), c = monthCounts();
+  const emph = ph === 'all' ? ['identify', 'apply', 'follow'] : (ph === 'open' ? [] : [ph]);
+  const metric = { identify: tp('fm.identify', c.ident), apply: tp('fm.apply', c.applied, { c: c.appliedCustom }), follow: tp('fm.follow', c.follow, { d: c.due }) };
+  const tiles = ['identify', 'apply', 'follow'].map(k => {
+    const on = emph.indexOf(k) >= 0;
+    return '<div class="focus-tile' + (on ? ' is-focus' : '') + '"><div class="focus-head"><strong>' + esc(t('focus.t.' + k)) + '</strong>' +
+      (ph === 'open' ? '' : '<span class="tag' + (on ? '' : ' tag--muted') + '">' + esc(t(on ? 'focus.tag' : 'focus.tagOther')) + '</span>') + '</div>' +
+      '<p>' + esc(t('focus.d.' + k, { days: CONFIG.followUpDays })) + '</p><div class="focus-metric">' + esc(metric[k]) + '</div></div>';
+  }).join('');
+  const note = (ph === 'all' ? '<p class="card-hint" style="margin:var(--sp-4) 0 0">' + esc(t('focus.hubNote')) + '</p>' : '') +
+    '<p style="margin-top:var(--sp-3);font-size:1.4rem">' + esc(t('focus.outcomeNote')) + ' <a href="#outcome">' + esc(t('focus.goOutcome')) + '</a></p>';
+  return '<div class="card" style="margin-bottom:var(--sp-4)"><h2 class="card-title">' + esc(monthName(activeMonth())) + ' · ' + esc(t('focus.title.' + ph)) + '</h2><div class="focus-grid">' + tiles + '</div>' + note + '</div>';
+}
+
+function renderDashboard() {
+  const p = state.profile, ph = currentPhase();
+  $('#dash-sub').textContent = [p.studentId, p.program].filter(Boolean).join(' · ');
+  $('#dash-banner').innerHTML = bannerHTML(true);
+  $('#dash-focus').innerHTML = focusHTML();
+
+  const total = state.opps.length;
+  const fl = state.opps.map(flags);
+  const applied = fl.filter(f => f.applied).length, replies = fl.filter(f => f.replied).length;
+  const interviews = fl.filter(f => f.interview).length, offers = fl.filter(f => f.offer).length;
+  const rate = applied ? Math.round(replies / applied * 100) : 0;
+  const tile = (val, label, sub) => '<div class="stat-tile"><div class="stat-val">' + val + '</div><div class="stat-label">' + esc(label) + '</div>' + (sub ? '<div class="stat-sub">' + esc(sub) + '</div>' : '') + '</div>';
+  $('#dash-stats').innerHTML = tile(total, t('st.total')) + tile(applied, t('st.applied')) +
+    tile(replies, t('st.replies'), applied ? t('st.replyRate', { pct: rate }) : '') + tile(interviews, t('st.interviews')) + tile(offers, t('st.offers'));
+
+  $('#dash-chart').innerHTML = chartHTML();
+  $('#dash-pipeline').innerHTML = pipelineHTML();
+
+  // À relancer
+  const due = state.opps.filter(needsFollowUp).sort((a, b) => followUpDays(b) - followUpDays(a));
+  if (due.length && !state.outcome) {
+    $('#dash-followups').innerHTML = '<div class="card" style="margin-bottom:var(--sp-4)"><h2 class="card-title">' + esc(t('fu.title')) + ' <span class="tag tag--warn">' + due.length + '</span></h2>' +
+      '<p class="card-hint">' + esc(t('fu.hint', { n: CONFIG.followUpDays })) + '</p><ul class="mini-list">' +
+      due.slice(0, 5).map(o => '<li><div class="grow"><strong>' + esc(o.org) + ' — ' + esc(o.role) + '</strong><span>' + esc(tp('fu.sent', followUpDays(o))) + '</span></div>' +
+        '<button type="button" class="btn btn--secondary btn--sm" data-action="open-opp" data-id="' + esc(o.id) + '">' + esc(t('opp.edit')) + '</button></li>').join('') +
+      '</ul>' + (due.length > 5 ? '<p style="margin-top:var(--sp-3)"><a href="#opportunities" data-action="follow-filter">' + esc(t('fu.all')) + '</a></p>' : '') + '</div>';
+  } else { $('#dash-followups').innerHTML = ''; }
+
+  // Conseils (lien vers la liste de vérification), selon la situation puis selon le mois
+  if (state.outcome) { $('#dash-advice').innerHTML = ''; }
+  else {
+    let msg = (['identify', 'apply', 'follow'].indexOf(ph) >= 0) ? t('adv.default.' + ph) : t('adv.default');
+    if (!total) msg = t('adv.noLeads');
+    else if (applied >= 5 && replies === 0) msg = t('adv.noReply', { n: applied });
+    else if (state.opps.some(o => o.status === 'interview')) msg = t('adv.interview');
+    $('#dash-advice').innerHTML = '<div class="card card--accent"><h2 class="card-title">' + esc(t('adv.title')) + '</h2><p style="margin-bottom:var(--sp-4)">' + esc(msg) + '</p>' +
+      '<a class="btn btn--secondary" href="' + esc(CONFIG.checklistUrl) + '" target="_blank" rel="noopener">' + esc(t('adv.cta')) + ' ↗</a></div>';
+  }
+
+  // Ordre des sections : en mars (relances), la liste à relancer passe en haut
+  const ord = { '#view-dashboard > .page-head': 0, '#dash-banner': 1, '#dash-focus': 2, '#dash-stats': 4, '#view-dashboard > .dash-grid': 5, '#dash-followups': ph === 'follow' ? 3 : 6, '#dash-advice': 7 };
+  Object.keys(ord).forEach(sel => { const el = $(sel); if (el) el.style.order = ord[sel]; });
+}
+
+/* Chronologie : totaux cumulatifs à la fin de chaque semaine, d'après les horodatages d'enregistrement */
+function timelineData() {
+  const A = [], B = [], C = [];
+  state.opps.forEach(o => {
+    const f = flags(o);
+    A.push(Date.parse(o.createdAt));
+    if (f.applied && o.appliedAt) B.push(Date.parse(o.appliedAt));
+    if (f.replied && o.repliedAt) C.push(Date.parse(o.repliedAt));
+  });
+  const all = A.concat(B, C).filter(n => !isNaN(n));
+  const curMon = mondayOf(new Date());
+  let first = all.length ? mondayOf(new Date(Math.min.apply(null, all))) : new Date(curMon);
+  const floor = new Date(curMon); floor.setDate(floor.getDate() - 7 * (CONFIG.weeksMin - 1));
+  if (first > floor) first = floor;
+  const cap = new Date(curMon); cap.setDate(cap.getDate() - 7 * (CONFIG.weeksMax - 1));
+  if (first < cap) first = cap;
+  const count = (arr, lim) => arr.filter(ms => ms < lim).length, weeks = [];
+  for (let m = new Date(first); m <= curMon; m.setDate(m.getDate() + 7)) {
+    const mon = new Date(m), next = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 7).getTime();
+    weeks.push({ monday: mon, key: isoWeekKey(mon), a: count(A, next), b: count(B, next), c: count(C, next) });
+  }
+  return weeks;
+}
+
+function chartHTML() {
+  const weeks = timelineData(), N = weeks.length, last = weeks[N - 1];
+  const SERIES = [['a', 'ch.a'], ['b', 'ch.b'], ['c', 'ch.c']];
+  const legend = '<div class="legend">' + SERIES.map(s => '<span class="legend-item"><span class="swatch swatch--' + s[0] + '"></span>' + esc(t(s[1])) + '</span>').join('') + '</div>';
+  if (!last.a && !last.b && !last.c) return '<p class="text-muted">' + esc(t('ch.empty')) + '</p>' + legend;
+
+  const W = 640, H = 230, pl = 30, pr = 12, pt = 12, pb = 28, pw = W - pl - pr, ph = H - pt - pb;
+  const maxV = Math.max(1, last.a, last.b, last.c);
+  const step = maxV <= 5 ? 1 : Math.ceil(maxV / 5), top = Math.ceil(maxV / step) * step;
+  const X = i => pl + i * pw / (N - 1), Y = v => pt + ph - v / top * ph;
+  let svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t('ch.aria', { a: last.a, b: last.b, c: last.c })) + '">';
+  for (let v = 0; v <= top; v += step) {
+    const y = Y(v);
+    svg += '<line class="grid" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '"/><text class="axis-label" x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '</text>';
+  }
+  const every = N > 24 ? 4 : (N > 12 ? 2 : 1);
+  weeks.forEach((w, i) => {
+    if ((N - 1 - i) % every) return;
+    svg += '<text class="axis-label' + (i === N - 1 ? ' current' : '') + '" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(t('ch.week', { n: weekNum(w.key) })) + '</text>';
+  });
+  SERIES.forEach(s => {
+    svg += '<polyline class="line-' + s[0] + '" points="' + weeks.map((w, i) => X(i).toFixed(1) + ',' + Y(w[s[0]]).toFixed(1)).join(' ') + '"/>';
+  });
+  SERIES.forEach(s => {
+    weeks.forEach((w, i) => {
+      const v = w[s[0]];
+      if (i > 0 && i < N - 1 && v === weeks[i - 1][s[0]]) return;   // points aux changements seulement
+      svg += '<circle class="dot-' + s[0] + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="3.2"><title>' +
+        esc(t('ch.week', { n: weekNum(w.key) }) + ' · ' + fmtRangeDay(w.monday) + ' · ' + t(s[1]) + ' : ' + v) + '</title></circle>';
+    });
+  });
+  svg += '</svg>';
+
+  const rows = weeks.slice().reverse().map(w => '<tr><td data-label="' + esc(t('ch.colWeek')) + '">' + esc(t('ch.week', { n: weekNum(w.key) }) + ' · ' + fmtRangeDay(w.monday)) + '</td>' +
+    SERIES.map(s => '<td class="num" data-label="' + esc(t(s[1])) + '">' + w[s[0]] + '</td>').join('') + '</tr>').join('');
+  const table = '<details class="chart-data"><summary>' + esc(t('ch.data')) + '</summary><div class="table-wrap" style="box-shadow:none;border:1px solid var(--border);margin-top:var(--sp-3)"><table class="data-table"><thead><tr><th scope="col">' +
+    esc(t('ch.colWeek')) + '</th>' + SERIES.map(s => '<th scope="col">' + esc(t(s[1])) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div></details>';
+  return svg + legend + '<p class="card-hint" style="margin:var(--sp-3) 0 0">' + esc(t('ch.note')) + '</p>' + table;
+}
+
+function pipelineHTML() {
+  const total = state.opps.length;
+  if (!total) return '<p class="text-muted">' + esc(t('pl.empty')) + '</p>';
+  const counts = {}; STATUSES.forEach(s => counts[s] = 0); state.opps.forEach(o => counts[o.status]++);
+  const used = STATUSES.filter(s => counts[s]);
+  return '<div class="pipeline" role="img" aria-label="' + esc(t('pl.aria')) + '">' + used.map(s => '<div class="pipeline-seg st-' + s + '" style="flex:' + counts[s] + ' 1 0" title="' + esc(t('status.' + s) + ' : ' + counts[s]) + '"></div>').join('') + '</div>' +
+    '<ul class="pipeline-legend">' + used.map(s => '<li class="st-' + s + '"><span class="swatch" style="background:var(--st)"></span>' + esc(t('status.' + s)) + '<span class="count">' + counts[s] + '</span></li>').join('') + '</ul>';
+}
+
+/* ============================================================
+   Pistes (liste)
+   ============================================================ */
+const ui = { q: '', status: '', follow: false, sort: 'activity' };
+
+function filteredOpps() {
+  let list = state.opps.slice();
+  const q = ui.q.trim().toLowerCase();
+  if (q) list = list.filter(o => [o.org, o.role, o.location, o.contact, o.notes].join(' ').toLowerCase().indexOf(q) >= 0);
+  if (ui.status) list = list.filter(o => o.status === ui.status);
+  if (ui.follow) list = list.filter(needsFollowUp);
+  const loc = locale();
+  if (ui.sort === 'org') list.sort((a, b) => a.org.localeCompare(b.org, loc));
+  else if (ui.sort === 'identified') list.sort((a, b) => b.identifiedOn.localeCompare(a.identifiedOn));
+  else list.sort((a, b) => (lastActivity(b) + b.updatedAt).localeCompare(lastActivity(a) + a.updatedAt));
+  return list;
+}
+function renderOpps() {
+  const host = $('#opp-list');
+  $('#opp-toolbar').classList.toggle('hidden', !state.opps.length);
+  if (!state.opps.length) {
+    host.innerHTML = '<div class="card empty-state"><div class="empty-icon" aria-hidden="true">🔎</div><h2>' + esc(t('opp.empty')) + '</h2><p>' + esc(t('opp.emptyText')) + '</p>' +
+      '<button type="button" class="btn btn--primary" data-action="new-opp">' + esc(t('opp.add')) + '</button></div>';
+    return;
+  }
+  const list = filteredOpps();
+  if (!list.length) { host.innerHTML = '<div class="card empty-state"><p style="margin:0">' + esc(t('opp.noMatch')) + '</p></div>'; return; }
+  host.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+    ['col.opp', 'col.status', 'col.identified', 'col.applied', 'col.activity'].map(k => '<th scope="col">' + esc(t(k)) + '</th>').join('') + '<th scope="col"><span class="sr-only">' + esc(t('opp.edit')) + '</span></th></tr></thead><tbody>' +
+    list.map(o => {
+      const sub = [o.role, o.location].filter(Boolean).join(' · ');
+      const link = o.url ? ' <a href="' + esc(o.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('f.url')) + '">↗</a>' : '';
+      return '<tr><td class="cell-main"><div class="opp-main"><strong>' + esc(o.org) + link + '</strong><span>' + esc(sub) + '</span></div></td>' +
+        '<td data-label="' + esc(t('col.status')) + '">' + statusTag(o.status) + (needsFollowUp(o) ? ' <span class="tag tag--warn">' + esc(t('opp.followChip')) + '</span>' : '') + '</td>' +
+        '<td class="num" data-label="' + esc(t('col.identified')) + '">' + esc(fmtDate(o.identifiedOn)) + '</td>' +
+        '<td class="num" data-label="' + esc(t('col.applied')) + '">' + (o.appliedOn ? esc(fmtDate(o.appliedOn)) : '—') + '</td>' +
+        '<td class="num" data-label="' + esc(t('col.activity')) + '">' + esc(fmtDate(lastActivity(o))) + '</td>' +
+        '<td class="actions"><button type="button" class="btn btn--secondary btn--sm" data-action="open-opp" data-id="' + esc(o.id) + '">' + esc(t('opp.edit')) + '</button></td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+$('#flt-q').addEventListener('input', e => { ui.q = e.target.value; renderOpps(); });
+$('#flt-status').addEventListener('change', e => { ui.status = e.target.value; renderOpps(); });
+$('#flt-sort').addEventListener('change', e => { ui.sort = e.target.value; renderOpps(); });
+$('#flt-follow').addEventListener('change', e => { ui.follow = e.target.checked; renderOpps(); });
+
+/* ============================================================
+   Remise hebdomadaire
+   ============================================================ */
+function stepHTML(n, done, title, desc, bodyHTML, actionsHTML) {
+  return '<div class="wk-step' + (done ? ' done' : '') + '"><div class="wk-mark" aria-hidden="true">' + (done ? '✓' : n) + '</div>' +
+    '<div><h3 class="sr-only">' + esc(title) + (done ? ' ✓' : '') + '</h3><h4 aria-hidden="true">' + esc(title) + '</h4><p>' + esc(desc) + '</p>' + bodyHTML + '</div>' +
+    '<div class="wk-actions">' + actionsHTML + '</div></div>';
+}
+function renderWeekly() {
+  const key = currentWeekKey(), mon = mondayOf(new Date()), st = wkSteps(key), r = wk(key);
+  $('#wk-banner').innerHTML = bannerHTML(false);
+  const dl = weekEnd(mon), sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+  const sk = streak();
+  const name = jsonFileName(), url = uploadUrl();
+
+  if (state.outcome) {
+    $('#wk-card').innerHTML = '<h2 class="card-title">' + esc(t('wk.stopped')) + '</h2><p class="text-muted">' + esc(t('wk.stoppedSub')) + '</p>' +
+      (finalDone() ? '' : '<p style="margin-top:var(--sp-4)"><a class="btn btn--primary" href="#outcome">' + esc(t('b.goFinal')) + '</a></p>');
+  } else {
+    const s1body = st.s1
+      ? '<div class="wk-state">✓ ' + esc(r.touchedAt ? t('s1.doneEdit', { date: fmtStamp(r.touchedAt) }) : t('s1.doneNone', { date: fmtStamp(r.noChangeAt) })) + '</div>'
+      : '<div class="form-hint">' + esc(t('s1.noneHint')) + '</div>';
+    const s1act = '<a class="btn btn--secondary" href="#opportunities">' + esc(t('s1.btn')) + '</a>' +
+      (!st.s1 ? '<button type="button" class="btn btn--ghost" data-action="no-change">' + esc(t('s1.none')) + '</button>' : '');
+
+    const s2body = '<span class="has-tip tip-row"><span class="tip-wrap"><button type="button" class="tip-text" aria-describedby="json-tip-wk" aria-expanded="false"><span class="tip-i" aria-hidden="true">i</span><span>' + esc(t('jt.btn')) + '</span></button><span role="tooltip" id="json-tip-wk" class="tooltip">' + esc(t('jt.tip')) + '</span></span></span>' +
+      '<div class="wk-state"><code>' + esc(name) + '</code></div>' +
+      (st.stale ? '<div class="wk-state warn">⚠ ' + esc(t('s2.stale')) + '</div>'
+        : (r.exportedAt ? '<div class="wk-state">✓ ' + esc(t('s2.done', { date: fmtStamp(r.exportedAt), leads: tp('unit.lead', r.exportedCount || 0) })) + '</div>' : ''));
+    const s2act = '<button type="button" class="btn btn--primary" data-action="export-json">' + esc(t('s2.btn')) + '</button>';
+
+    const s3body = (st.s3 ? '<div class="wk-state">✓ ' + esc(t('s3.done', { date: fmtStamp(r.uploadedAt) })) + '</div>' : '') +
+      '<div class="form-hint">' + esc(t('s3.note')) + '</div>' + (!url ? '<div class="wk-state warn">' + esc(t('s3.nolink')) + '</div>' : '') +
+      (!st.s2 && !st.s3 ? '<div class="form-hint">' + esc(t('s3.needExport')) + '</div>' : '');
+    const s3act = (url ? '<a class="btn btn--primary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('s3.open')) + ' ↗</a>' : '') +
+      '<button type="button" class="btn btn--secondary" data-action="mark-uploaded"' + (st.s2 && !st.s3 ? '' : ' disabled') + '>' + esc(t('s3.mark')) + '</button>';
+
+    $('#wk-card').innerHTML =
+      '<h2 class="card-title">' + esc(t('wk.current', { week: weekNum(key) })) + ' <span class="text-muted" style="font-weight:400">· ' + esc(t('wk.range', { from: fmtRangeDay(mon), to: fmtRangeDay(sun) })) + '</span></h2>' +
+      '<div class="week-line"><span>' + esc(t('wk.deadline', { deadline: fmtDeadline(dl) })) + '</span>' +
+      (st.done ? '<span class="tag tag--ok">' + esc(t('wk.statusDone')) + '</span>' : '<span class="tag tag--warn">' + esc(t('wk.statusOpen')) + '</span>') +
+      (sk ? '<span>' + esc(tp('wk.streak', sk)) + '</span>' : '') + '</div>' +
+      '<div style="margin-top:var(--sp-5)">' +
+      stepHTML(1, st.s1, t('s1.title'), t('s1.desc'), s1body, s1act) +
+      stepHTML(2, st.s2, t('s2.title'), t('s2.desc'), s2body, s2act) +
+      stepHTML(3, st.s3, t('s3.title'), t('s3.desc', { name: name }), s3body, s3act) + '</div>';
+  }
+
+  // Historique
+  const cur = key, list = weeksList().slice(0, 52);
+  if (!list.length) { $('#wk-history').innerHTML = '<p class="text-muted">' + esc(t('hist.empty')) + '</p>'; return; }
+  $('#wk-history').innerHTML = '<div class="table-wrap" style="box-shadow:none;border:1px solid var(--border)"><table class="data-table"><thead><tr>' +
+    ['hist.week', 'hist.period', 'hist.state', 'hist.exported', 'hist.uploaded'].map(k => '<th scope="col">' + esc(t(k)) + '</th>').join('') + '</tr></thead><tbody>' +
+    list.map(w => {
+      const s = wkSteps(w.key), rr = wk(w.key), end = new Date(w.monday.getFullYear(), w.monday.getMonth(), w.monday.getDate() + 6);
+      const tag = s.done ? '<span class="tag tag--ok">' + esc(t('wk.statusDone')) + '</span>'
+        : (!isRequired(w.key) ? '<span class="tag tag--muted">' + esc(t('wk.statusExempt')) + '</span>'
+          : (w.key === cur ? '<span class="tag tag--warn">' + esc(t('wk.statusOpen')) + '</span>' : '<span class="tag tag--bad">' + esc(t('wk.statusMissed')) + '</span>'));
+      return '<tr><td class="num" data-label="' + esc(t('hist.week')) + '">' + esc(w.key) + '</td><td data-label="' + esc(t('hist.period')) + '">' + esc(fmtRangeDay(w.monday) + ' – ' + fmtRangeDay(end)) + '</td>' +
+        '<td data-label="' + esc(t('hist.state')) + '">' + tag + '</td><td class="num" data-label="' + esc(t('hist.exported')) + '">' + (rr.exportedAt ? esc(fmtStamp(rr.exportedAt)) : '—') + '</td>' +
+        '<td class="num" data-label="' + esc(t('hist.uploaded')) + '">' + (rr.uploadedAt ? esc(fmtStamp(rr.uploadedAt)) : '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+
+/* ============================================================
+   Modale piste
+   ============================================================ */
+let draft = null, isNewOpp = false, lastFocus = null;
+
+function openOpp(id) {
+  const found = id ? state.opps.find(o => o.id === id) : null;
+  isNewOpp = !found;
+  draft = found ? JSON.parse(JSON.stringify(found)) : sanitizeOpp({ id: uid(), org: 'x', role: 'x', identifiedOn: todayISO(), status: 'identified' });
+  if (isNewOpp) { draft.org = ''; draft.role = ''; }
+  lastFocus = document.activeElement;
+  $('#opp-modal-title').textContent = isNewOpp ? t('opp.new') : t('opp.editTitle');
+  $('#f-org').value = draft.org; $('#f-role').value = draft.role; $('#f-location').value = draft.location;
+  $('#f-modality').value = draft.modality; $('#f-source').value = draft.source; $('#f-url').value = draft.url;
+  $('#f-contact').value = draft.contact; $('#f-identified').value = draft.identifiedOn; $('#f-applied').value = draft.appliedOn;
+  $('#f-status').value = draft.status; $('#f-notes').value = draft.notes;
+  $('#f-cv').checked = !!draft.cvCustom; $('#f-letter').checked = !!draft.letterCustom;
+  $('#e-date').value = todayISO(); $('#e-note').value = ''; $('#e-kind').value = 'applied';
+  $$('#opp-form .form-error').forEach(e => e.classList.add('hidden'));
+  $$('#opp-form [aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+  $('#btn-del-opp').classList.toggle('hidden', isNewOpp);
+  $('#opp-stamps').textContent = isNewOpp ? '' : t('opp.stamps', { created: fmtStamp(draft.createdAt), updated: fmtStamp(draft.updatedAt) });
+  renderHistory();
+  $('#opp-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  $('#f-org').focus();
+}
+function closeOpp() {
+  $('#opp-modal').classList.add('hidden'); document.body.style.overflow = '';
+  draft = null; if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function renderHistory() {
+  if (!draft) return;
+  const ev = draft.events.slice().sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id));
+  $('#history-list').innerHTML = ev.length ? ev.map(e =>
+    '<li><span class="when">' + esc(fmtDate(e.date)) + '</span><span class="what">' + esc(t('ev.' + e.kind)) + (e.note ? '<small>' + esc(e.note) + '</small>' : '') + (e.at ? '<small>' + esc(t('h.recorded', { at: fmtStamp(e.at) })) + '</small>' : '') + '</span>' +
+    '<button type="button" class="btn btn--icon" data-action="rm-event" data-eid="' + esc(e.id) + '" aria-label="' + esc(t('h.remove')) + '">✕</button></li>').join('')
+    : '<li><span class="text-muted">' + esc(t('h.empty')) + '</span></li>';
+}
+function addEvent() {
+  if (!draft) return;
+  const date = isoDateOrEmpty($('#e-date').value) || todayISO(), kind = $('#e-kind').value;
+  draft.events.push({ id: uid(), date: date, kind: pick(kind, EVENT_KINDS, 'followup'), note: str($('#e-note').value, 300), at: new Date().toISOString() });
+  if (kind === 'applied' && !$('#f-applied').value) $('#f-applied').value = date;
+  if (EVENT_STATUS[kind]) $('#f-status').value = EVENT_STATUS[kind];
+  $('#e-note').value = '';
+  renderHistory();
+}
+function setErr(id, on) {
+  const input = $('#' + id), err = $('#' + id + '-error');
+  if (err) err.classList.toggle('hidden', !on);
+  if (on) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+}
+function saveOpp(ev) {
+  ev.preventDefault();
+  if (!draft) return;
+  const org = $('#f-org').value.trim(), role = $('#f-role').value.trim();
+  let url = $('#f-url').value.trim(), urlOk = true;
+  if (url) { if (!/^https?:\/\//i.test(url)) url = 'https://' + url; try { const u = new URL(url); urlOk = /^https?:$/.test(u.protocol) && u.hostname.indexOf('.') > 0; } catch (e) { urlOk = false; } }
+  setErr('f-org', !org); setErr('f-role', !role); setErr('f-url', !urlOk);
+  if (!org || !role || !urlOk) { ($('#opp-form [aria-invalid="true"]') || {}).focus && $('#opp-form [aria-invalid="true"]').focus(); return; }
+  const now = new Date().toISOString();
+  const o = Object.assign(draft, {
+    org: org, role: role, location: str($('#f-location').value, 120), modality: pick($('#f-modality').value, MODALITIES, ''),
+    source: pick($('#f-source').value, SOURCES, ''), url: url, contact: str($('#f-contact').value, 160),
+    identifiedOn: isoDateOrEmpty($('#f-identified').value) || todayISO(), appliedOn: isoDateOrEmpty($('#f-applied').value),
+    status: pick($('#f-status').value, STATUSES, 'identified'), notes: str($('#f-notes').value, 2000), cvCustom: $('#f-cv').checked, letterCustom: $('#f-letter').checked, updatedAt: now
+  });
+  const i = state.opps.findIndex(x => x.id === o.id);
+  if (i >= 0) state.opps[i] = o; else if (state.opps.length >= CONFIG.maxOpps) { toast('max ' + CONFIG.maxOpps); return; } else state.opps.push(o);
+  if (i < 0) o.createdAt = now;
+  stampMilestones(o, now);
+  recordEdit(i >= 0 ? 'lead_edit' : 'lead_add', o.id);
+  saveState(); closeOpp(); renderAll(); toast(t('opp.saved'));
+}
+$('#f-status').addEventListener('change', e => {
+  if (APPLIED_STATUSES.indexOf(e.target.value) >= 0 && !$('#f-applied').value) $('#f-applied').value = todayISO();
+});
+$('#opp-form').addEventListener('submit', saveOpp);
+['f-org', 'f-role', 'f-url'].forEach(id => $('#' + id).addEventListener('input', () => setErr(id, false)));
+function deleteOpp() {
+  if (!draft || isNewOpp) return;
+  if (!window.confirm(t('opp.deleteConfirm'))) return;
+  state.opps = state.opps.filter(o => o.id !== draft.id);
+  recordEdit('lead_delete', draft.id); saveState(); closeOpp(); renderAll(); toast(t('opp.deleted'));
+}
+
+/* ── Remise à zéro ────────────────────────────────────────── */
+function openReset() { lastFocus = document.activeElement; $('#reset-confirm').value = ''; $('#reset-go').disabled = true; $('#reset-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; $('#reset-confirm').focus(); }
+function closeReset() { $('#reset-modal').classList.add('hidden'); document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+$('#reset-confirm').addEventListener('input', e => {
+  const v = e.target.value.trim().toUpperCase();
+  $('#reset-go').disabled = !(v === 'SUPPRIMER' || v === 'DELETE');
+});
+function doReset() { state = defaultState(); closeReset(); renderAll(); location.hash = '#profile'; route(); toast(t('reset.done')); }
+
+/* ── Piège de focus + Échap pour les modales ──────────────── */
+document.addEventListener('keydown', e => {
+  const open = $$('.modal-overlay').filter(m => !m.classList.contains('hidden')).pop();
+  if (!open) return;
+  if (e.key === 'Escape') { if (open.id === 'opp-modal') closeOpp(); else closeReset(); return; }
+  if (e.key !== 'Tab') return;
+  const f = $$('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])', open).filter(x => x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+/* ============================================================
+   Résultat : stage trouvé ou passage au Hub d'innovation
+   ============================================================ */
+let ocEditing = false;
+
+function readTasks() { return $$('#oc-tasks .oc-task').map(i => i.value); }
+function renderTaskRows(vals) {
+  vals = vals.slice(0, CONFIG.tasksMax); while (vals.length < CONFIG.tasksMin) vals.push('');
+  $('#oc-tasks').innerHTML = vals.map((v, i) => '<div class="task-row"><input type="text" class="oc-task" maxlength="300" autocomplete="off" value="' + esc(v) + '" placeholder="' + esc(t('oc.taskPh', { n: i + 1 })) + '" aria-label="' + esc(t('oc.taskPh', { n: i + 1 })) + '">' +
+    (i >= CONFIG.tasksMin ? '<button type="button" class="btn btn--icon" data-action="rm-task" data-i="' + i + '" aria-label="' + esc(t('oc.rmTask')) + '">✕</button>' : '') + '</div>').join('');
+  $('[data-action=add-task]').classList.toggle('hidden', vals.length >= CONFIG.tasksMax);
+}
+function fillOcForm(o) {
+  $('#oc-company').value = o ? o.company : ''; $('#oc-sup').value = o ? o.supervisorName : ''; $('#oc-email').value = o ? o.supervisorEmail : '';
+  renderTaskRows(o ? o.tasks.slice() : []);
+  ['oc-company', 'oc-sup', 'oc-email'].forEach(id => setErr(id, false)); $('#oc-tasks-error').classList.add('hidden');
+}
+function realMonth() { return new Date().getMonth() + 1; }
+function hubOpen() { return CONFIG.hubMonths.indexOf(realMonth()) >= 0; }   // mois réel : l'aperçu ?month= ne le déverrouille pas
+
+function outcomeSummaryHTML() {
+  const o = state.outcome, hub = o.type === 'hub';
+  let h = '<div class="card card--accent"><h2 class="card-title">' + esc(t(hub ? 'oc.doneHub' : 'oc.doneFound')) + '</h2><p class="card-hint">' + esc(t('oc.recordedOn', { date: fmtStamp(o.decidedAt) })) + '</p>';
+  if (!hub) {
+    h += '<dl class="summary-list"><dt>' + esc(t('oc.company')) + '</dt><dd>' + esc(o.company) + '</dd>' +
+      '<dt>' + esc(t('oc.sup')) + '</dt><dd>' + esc(o.supervisorName) + ' · <a href="mailto:' + esc(o.supervisorEmail) + '">' + esc(o.supervisorEmail) + '</a></dd>' +
+      '<dt>' + esc(t('oc.tasks')) + '</dt><dd><ol>' + o.tasks.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></dd></dl>';
+  }
+  h += '<div style="display:flex;flex-wrap:wrap;gap:var(--sp-3)">' + (hub ? '' : '<button type="button" class="btn btn--secondary btn--sm" data-action="oc-edit">' + esc(t('oc.edit')) + '</button>') +
+    '<button type="button" class="btn btn--ghost btn--sm" data-action="oc-reopen">' + esc(t('oc.reopen')) + '</button></div></div>';
+
+  const name = jsonFileName(), url = uploadUrl(), done = finalDone(), exp = finalExported();
+  const f1body = '<div class="wk-state"><code>' + esc(name) + '</code></div>' + (finalStale() ? '<div class="wk-state warn">⚠ ' + esc(t('fin.stale')) + '</div>'
+    : (exp ? '<div class="wk-state">✓ ' + esc(t('s2.done', { date: fmtStamp(o.exportedAt), leads: tp('unit.lead', state.opps.length) })) + '</div>' : ''));
+  const f2body = (done ? '<div class="wk-state">✓ ' + esc(t('s3.done', { date: fmtStamp(o.uploadedAt) })) + '</div>' : '') + '<div class="form-hint">' + esc(t('s3.note')) + '</div>' +
+    (!url ? '<div class="wk-state warn">' + esc(t('s3.nolink')) + '</div>' : '') + (!exp && !done ? '<div class="form-hint">' + esc(t('s3.needExport')) + '</div>' : '');
+  h += '<div class="card"><h2 class="card-title">' + esc(t('fin.title')) + (done ? ' <span class="tag tag--ok">✓</span>' : '') + '</h2><p class="card-hint">' + esc(done ? t('fin.allDone') : t('fin.desc')) + '</p>' +
+    stepHTML(1, exp, t('fin.s1'), t('fin.s1desc'), f1body, '<button type="button" class="btn btn--primary" data-action="export-json">' + esc(t('s2.btn')) + '</button>') +
+    stepHTML(2, done, t('fin.s2'), t('fin.s2desc', { name: name }), f2body, (url ? '<a class="btn btn--primary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('s3.open')) + ' ↗</a>' : '') +
+      '<button type="button" class="btn btn--secondary" data-action="mark-final-uploaded"' + (exp && !done ? '' : ' disabled') + '>' + esc(t('s3.mark')) + '</button>') + '</div>';
+  return h;
+}
+function renderOutcome() {
+  $('#oc-banner').innerHTML = (!state.outcome && prepOverNow()) ? alertHTML('error', '⚠', t('b.over'), t('b.overSub'), '', '') : '';
+  const o = state.outcome, showForm = !o || (ocEditing && o.type === 'internship');
+  $('#oc-choose').classList.toggle('hidden', !showForm);
+  $('#oc-done').classList.toggle('hidden', !o || showForm);
+  $('#oc-hub-card').classList.toggle('hidden', !!o);
+  $('#oc-lead-group').classList.toggle('hidden', !!o);
+  $('#oc-cancel').classList.toggle('hidden', !(o && ocEditing));
+  $('#oc-found-title').textContent = o ? t('oc.editTitle') : t('oc.foundTitle');
+  $('#oc-save').textContent = o ? t('oc.update') : t('oc.save');
+  const open = hubOpen(); $('#btn-hub').disabled = !open; $('#hub-note').classList.toggle('hidden', open);
+  // pistes proposées pour préremplir
+  const sel = $('#oc-lead'), keep = sel.value;
+  fillSelect(sel, [{ v: '', l: t('oc.noLead') }].concat(state.opps.map(x => ({ v: x.id, l: x.org + ' — ' + x.role }))), state.opps.some(x => x.id === keep) ? keep : '');
+  // lignes de tâches : on conserve ce qui est saisi
+  if (!$('#oc-tasks').children.length) renderTaskRows([]); else renderTaskRows(readTasks());
+  if (o && !showForm) $('#oc-done').innerHTML = outcomeSummaryHTML();
+}
+$('#oc-lead').addEventListener('change', e => {
+  const l = state.opps.find(x => x.id === e.target.value);
+  if (l) { $('#oc-company').value = l.org; setErr('oc-company', false); if (l.contact && !$('#oc-sup').value) $('#oc-sup').value = l.contact; }
+});
+['oc-company', 'oc-sup', 'oc-email'].forEach(id => $('#' + id).addEventListener('input', () => setErr(id, false)));
+$('#oc-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const company = $('#oc-company').value.trim(), sup = $('#oc-sup').value.trim(), email = $('#oc-email').value.trim();
+  const tasks = readTasks().map(x => x.trim()).filter(Boolean);
+  const okTasks = tasks.length >= CONFIG.tasksMin && tasks.length <= CONFIG.tasksMax, okEmail = EMAIL_RE.test(email);
+  setErr('oc-company', !company); setErr('oc-sup', !sup); setErr('oc-email', !okEmail);
+  $('#oc-tasks-error').classList.toggle('hidden', okTasks);
+  if (!company || !sup || !okEmail || !okTasks) {
+    const first = !company ? '#oc-company' : !sup ? '#oc-sup' : !okEmail ? '#oc-email' : '#oc-tasks .oc-task'; $(first).focus(); return;
+  }
+  const isNew = !state.outcome;
+  if (isNew && !window.confirm(t('oc.confirmFound'))) return;
+  const now = new Date().toISOString(), leadId = $('#oc-lead').value;
+  if (isNew) state.outcome = { type: 'internship', decidedAt: now, updatedAt: now, company: '', supervisorName: '', supervisorEmail: '', tasks: [], leadId: '', exportedAt: '', uploadedAt: '' };
+  Object.assign(state.outcome, { company: str(company, 160), supervisorName: str(sup, 160), supervisorEmail: str(email, 160), tasks: tasks.map(x => str(x, 300)), updatedAt: now });
+  const lead = isNew ? state.opps.find(x => x.id === leadId) : null;
+  if (lead) {
+    state.outcome.leadId = lead.id; lead.status = 'accepted'; lead.updatedAt = now;
+    if (!lead.events.some(x => x.kind === 'accepted')) lead.events.push({ id: uid(), date: todayISO(), kind: 'accepted', note: '', at: now });
+    stampMilestones(lead, now);
+  }
+  ocEditing = false; recordEdit(isNew ? 'outcome' : 'outcome_edit'); saveState(); renderAll(); toast(t('oc.saved')); window.scrollTo(0, 0);
+});
+function hubMove() {
+  if (state.outcome || !hubOpen() || !window.confirm(t('oc.hubConfirm'))) return;
+  const now = new Date().toISOString();
+  state.outcome = { type: 'hub', decidedAt: now, updatedAt: now, company: '', supervisorName: '', supervisorEmail: '', tasks: [], leadId: '', exportedAt: '', uploadedAt: '' };
+  recordEdit('outcome'); saveState(); renderAll(); toast(t('oc.hubSaved'));
+}
+function reopenSearch() {
+  if (!state.outcome || !window.confirm(t('oc.reopenConfirm'))) return;
+  // Les semaines écoulées depuis l'enregistrement restent « non requises » : on ne punit pas la reprise.
+  const end = mondayOf(new Date());
+  for (let m = mondayOf(new Date(state.outcome.decidedAt)); m <= end; m.setDate(m.getDate() + 7)) {
+    const k = isoWeekKey(m); if (state.exempt.indexOf(k) < 0) state.exempt.push(k);
+  }
+  state.outcome = null; ocEditing = false; fillOcForm(null); recordEdit('outcome_reopen'); saveState(); renderAll(); toast(t('oc.reopened'));
+}
+
+/* ============================================================
+   Profil
+   ============================================================ */
+function renderProfile() {
+  const first = !profileComplete();
+  $('#onboard').classList.toggle('hidden', !first);
+  $('#onboard-import').classList.toggle('hidden', !first);
+  $('#btn-reset').classList.toggle('hidden', first);
+  $('#pf-submit').textContent = first ? t('pf.start') : t('pf.save');
+  const p = state.profile;
+  if (!pfDirty) { $('#pf-id').value = p.studentId; $('#pf-email').value = p.email; $('#pf-program').value = p.program; }
+}
+let pfDirty = false;   // vrai dès que la personne a tapé dans le formulaire : on ne l'écrase pas au changement de langue
+['pf-id', 'pf-email', 'pf-program'].forEach(id => $('#' + id).addEventListener('input', () => { setErr(id, false); pfDirty = true; }));
+$('#profile-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = $('#pf-id').value.trim(), email = $('#pf-email').value.trim(), prog = $('#pf-program').value.trim().toUpperCase();
+  const okId = ID_RE.test(id), okEmail = emailOk(email), okProg = PROGRAM_RE.test(prog);
+  setErr('pf-id', !okId); setErr('pf-email', !okEmail); setErr('pf-program', !okProg);
+  const bad = !okId ? '#pf-id' : !okEmail ? '#pf-email' : !okProg ? '#pf-program' : '';
+  if (bad) { $(bad).focus(); return; }
+  const p = state.profile, wasFirst = !profileComplete(), brandNew = !p.studentId;
+  const changed = p.studentId !== id || p.email !== email || p.program !== prog;
+  Object.assign(p, { studentId: id, email: email, program: prog });
+  if (brandNew) p.createdAt = new Date().toISOString();
+  if (changed) recordEdit('profile');
+  pfDirty = false; saveState(); renderAll(); toast(t('pf.saved'));
+  if (wasFirst) { location.hash = '#dashboard'; route(); }
+});
+
+/* Infobulles : survol, focus clavier, toucher (épinglée) ; Échap ou clic ailleurs les ferme */
+function initTips() {
+  const btnOf = w => w.querySelector('button');
+  const set = (w, on) => { w.classList.toggle('open', on); btnOf(w).setAttribute('aria-expanded', on ? 'true' : 'false'); };
+  const wrapOf = el => (el && el.closest) ? el.closest('.tip-wrap') : null;
+  const closeAll = except => $$('.tip-wrap').forEach(w => { if (w !== except) { w.classList.remove('pinned'); set(w, false); } });
+  document.addEventListener('mouseover', e => { const w = wrapOf(e.target); if (w) set(w, true); });
+  document.addEventListener('mouseout', e => { const w = wrapOf(e.target); if (w && !w.contains(e.relatedTarget)) set(w, w.classList.contains('pinned')); });
+  document.addEventListener('focusin', e => { const w = wrapOf(e.target); if (w) set(w, true); });
+  document.addEventListener('focusout', e => { const w = wrapOf(e.target); if (w) { w.classList.remove('pinned'); set(w, false); } });
+  document.addEventListener('click', e => {
+    const w = wrapOf(e.target);
+    if (w && e.target.closest('button')) { const on = !w.classList.contains('pinned'); w.classList.toggle('pinned', on); set(w, on); closeAll(w); }
+    else if (!w) closeAll(null);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(null); });
+}
+
+/* ============================================================
+   Routage et rendu global
+   ============================================================ */
+const VIEWS = ['dashboard', 'opportunities', 'weekly', 'outcome', 'profile'];
+let currentView = '';
+function route(focus) {
+  let v = (location.hash || '').replace('#', '');
+  if (VIEWS.indexOf(v) < 0) v = 'dashboard';
+  if (!profileComplete()) v = 'profile';
+  currentView = v;
+  $$('.view').forEach(s => s.classList.toggle('hidden', s.id !== 'view-' + v));
+  $$('[data-view]').forEach(a => { const on = a.getAttribute('data-view') === v; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $$('.site-nav .nav-link[data-view], .mobile-nav-item').forEach(a => a.classList.toggle('hidden', !profileComplete()));
+  renderAll();
+  if (focus !== false) { window.scrollTo(0, 0); const h = $('#view-' + v + ' h1'); if (h) h.focus({ preventScroll: true }); }
+}
+function renderFileStatus() {
+  const el = $('#fn-status'); if (!el) return;
+  const has = state.opps.length > 0 || profileComplete() || state.profile.studentId;
+  if (!has) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+  const dirty = editedSinceExport();
+  el.classList.remove('hidden'); el.classList.toggle('dirty', dirty);
+  el.innerHTML = dirty
+    ? '<span>⚠ ' + esc(t('fn.dirty')) + '</span>' + (profileComplete() ? ' <button type="button" class="btn btn--primary btn--sm" data-action="export-json">' + esc(t('fn.export')) + '</button>' : '')
+    : '<span>✓ ' + esc(t('fn.clean')) + '</span>';
+}
+function renderAll() {
+  renderFileStatus();
+  if (currentView === 'dashboard') renderDashboard();
+  else if (currentView === 'opportunities') { renderOpps(); }
+  else if (currentView === 'weekly') renderWeekly();
+  else if (currentView === 'outcome') renderOutcome();
+  else if (currentView === 'profile') renderProfile();
+}
+window.addEventListener('hashchange', () => route());
+
+/* ── Actions (délégation) ─────────────────────────────────── */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]'); if (!el) return;
+  const a = el.getAttribute('data-action');
+  if (a === 'new-opp') openOpp(null);
+  else if (a === 'open-opp') openOpp(el.getAttribute('data-id'));
+  else if (a === 'close-opp') closeOpp();
+  else if (a === 'del-opp') deleteOpp();
+  else if (a === 'add-event') addEvent();
+  else if (a === 'rm-event') { if (draft) { draft.events = draft.events.filter(x => x.id !== el.getAttribute('data-eid')); renderHistory(); } }
+  else if (a === 'mark-final-uploaded') { if (state.outcome) { state.outcome.uploadedAt = recordEdit('upload'); saveState(); renderAll(); toast(t('toast.uploaded')); } }
+  else if (a === 'add-task') { renderTaskRows(readTasks().concat('')); const l = $$('#oc-tasks .oc-task'); l[l.length - 1].focus(); }
+  else if (a === 'rm-task') { const v = readTasks(); v.splice(parseInt(el.getAttribute('data-i'), 10), 1); renderTaskRows(v); }
+  else if (a === 'hub-move') hubMove();
+  else if (a === 'oc-edit') { ocEditing = true; fillOcForm(state.outcome); renderAll(); $('#oc-company').focus(); }
+  else if (a === 'oc-cancel') { ocEditing = false; renderAll(); }
+  else if (a === 'oc-reopen') reopenSearch();
+  else if (a === 'export-json') exportJson();
+  else if (a === 'mark-uploaded') { const r = ensureWk(currentWeekKey()); r.uploadedAt = recordEdit('upload'); saveState(); renderAll(); toast(t('toast.uploaded')); }
+  else if (a === 'no-change') { ensureWk(currentWeekKey()).noChangeAt = recordEdit('no_change'); saveState(); renderAll(); toast(t('toast.noChange')); }
+  else if (a === 'follow-filter') { ui.follow = true; $('#flt-follow').checked = true; }
+  else if (a === 'open-reset') openReset();
+  else if (a === 'close-reset') closeReset();
+  else if (a === 'do-reset') doReset();
+});
+$('#import-json').addEventListener('change', e => { importJson(e.target.files[0]); e.target.value = ''; });
+$('#import-json-first').addEventListener('change', e => { importJson(e.target.files[0]); e.target.value = ''; });
+
+/* ============================================================
+   Démarrage
+   ============================================================ */
+(function init() {
+  try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); } catch (e) { storageOk = false; }
+  initTheme();
+  $('#nav-upload').setAttribute('href', uploadUrl() || '#');
+  initTips();
+  currentLang = store.get(CONFIG.langKey) === 'en' ? 'en' : 'fr';
+  applyLanguage(currentLang);
+  route(false);
+})();
+
+})();
+</script>
+</body>
+</html>

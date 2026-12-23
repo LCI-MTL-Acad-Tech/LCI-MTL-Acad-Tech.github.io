@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Suivi de la préparation de stage / Internship prep tracking</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2300587c'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='white' stroke-width='2.4'/%3E%3Cpath d='M18.5 18.5L25 25' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+/* ============================================================
+   Recherche de stage — suivi hebdomadaire des pistes de stage
+   Même système de design que le Journal de stage (LCI Education Design System)
+   ============================================================ */
+
+/* ── Fonts ────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Modern Gothic';
+  src: local('Modern Gothic'), local('Modern Gothic Regular'),
+       url('https://dam.lcieducation.com/1fipm6Snk5jh2rLnFu4uq2hg8_sNzVmOTU5OWM0YzA4MDQ5/ModernGothic-Regular.woff2') format('woff2');
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'Modern Gothic';
+  src: local('Modern Gothic Medium'),
+       url('https://dam.lcieducation.com/1fidCrXy5z5kbAmnhACmEhth5_sYWE3Njc1ZTY2OGYwM2E1/ModernGothic-Medium.woff2') format('woff2');
+  font-weight: 500; font-display: swap;
+}
+@font-face {
+  font-family: 'Modern Gothic';
+  src: local('Modern Gothic Bold'),
+       url('https://dam.lcieducation.com/1fihEASn3qmjdpL2S77vCoz7w_sOWYzOTAxMGM2OTk3OTI5/ModernGothic-Bold.woff2') format('woff2');
+  font-weight: 700; font-display: swap;
+}
+
+/* ── Design tokens ────────────────────────────────────────── */
+:root {
+  --color-blue-500:        #00587c;
+  --color-blue-50:         #e0ebef;
+  --color-blue-100:        #b8d0da;
+  --color-blue-200:        #99bccb;
+  --color-blue-400:        #337996;
+  --color-blue-600:        #00435e;
+  --color-blue-700:        #00354a;
+  --color-red-500:         #eb2d37;
+  --color-red-error:       #c52806;
+  --color-cream-500:       #f8f5e9;
+  --color-cream-600:       #e5e2d6;
+  --color-cream-700:       #c7c4ba;
+  --color-charcoal-900:    #07181e;
+  --color-charcoal-800:    #202a2f;
+  --color-charcoal-700:    #2a3438;
+  --color-charcoal-600:    #343d41;
+  --color-charcoal-500:    #424f54;
+  --color-charcoal-400:    #576266;
+  --color-charcoal-300:    #6d7478;
+  --color-charcoal-200:    #9ca3a5;
+  --color-charcoal-100:    #babfc0;
+  --color-charcoal-50:     #e1e3e4;
+  --color-white:           #fff;
+  --color-cobalt-500:      #685ef7;
+  --color-gold-500:        #cc9f11;
+  --color-chlorophyll-500: #5b8000;
+  --color-chlorophyll-700: #3d5600;
+  --color-taupe-500:       #cdc19e;
+
+  --sp-1: 0.4rem; --sp-2: 0.8rem; --sp-3: 1.2rem; --sp-4: 1.6rem;
+  --sp-5: 2.0rem; --sp-6: 2.4rem; --sp-8: 3.2rem; --sp-10: 4.0rem;
+  --sp-12: 4.8rem;
+
+  --dur-fast: 0.1s; --dur-mod: 0.25s; --dur-slow: 0.4s;
+  --ease-exp:  cubic-bezier(0.4, 0.14, 0.3, 1);
+  --ease-prod: cubic-bezier(0.2, 0, 0.38, 0.9);
+
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px; --r-pill: 999px;
+
+  --shadow-sm: 0 1px 4px rgba(7,24,30,.06);
+  --shadow-md: 0 2px 12px rgba(7,24,30,.08);
+  --shadow-lg: 0 8px 24px rgba(0,88,124,.12);
+  --shadow-xl: 0 16px 48px rgba(7,24,30,.16);
+}
+
+/* ── Light theme ──────────────────────────────────────────── */
+:root, [data-theme="light"] {
+  --bg:          var(--color-cream-500);
+  --bg-card:     var(--color-white);
+  --bg-input:    var(--color-white);
+  --bg-subtle:   var(--color-cream-600);
+  --bg-header:   var(--color-charcoal-900);
+  --border:      var(--color-cream-700);
+  --border-focus:var(--color-blue-500);
+  --text:        var(--color-charcoal-900);
+  --text-muted:  var(--color-charcoal-400);
+  --text-subtle: var(--color-charcoal-300);
+  --text-on-dark:var(--color-white);
+  --accent:      var(--color-blue-500);
+  --accent-hover:var(--color-blue-600);
+  --danger:      var(--color-red-error);
+  --success:     var(--color-chlorophyll-500);
+  --warning:     var(--color-gold-500);
+  --tag-bg:      var(--color-blue-50);
+  --tag-text:    var(--color-blue-700);
+  --overlay:     rgba(7,24,30,.4);
+  --focus-ring:  var(--color-blue-50);
+
+  /* Statuts des pistes */
+  --st-identified: var(--color-charcoal-200);
+  --st-applied:    var(--color-blue-500);
+  --st-replied:    var(--color-cobalt-500);
+  --st-interview:  var(--color-gold-500);
+  --st-offer:      var(--color-chlorophyll-500);
+  --st-accepted:   var(--color-chlorophyll-700);
+  --st-rejected:   var(--color-red-error);
+  --st-withdrawn:  var(--color-taupe-500);
+
+  /* Séries du graphique hebdomadaire */
+  --series-a: var(--color-charcoal-200);
+  --series-b: var(--color-blue-500);
+  --series-c: var(--color-cobalt-500);
+  --series-d: var(--color-gold-500);
+}
+
+/* ── Dark theme ───────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg:          var(--color-charcoal-900);
+  --bg-card:     var(--color-charcoal-800);
+  --bg-input:    var(--color-charcoal-700);
+  --bg-subtle:   var(--color-charcoal-700);
+  --bg-header:   var(--color-charcoal-800);
+  --border:      var(--color-charcoal-600);
+  --border-focus:#4da6c4;
+  --text:        var(--color-cream-500);
+  --text-muted:  var(--color-charcoal-200);
+  --text-subtle: var(--color-charcoal-200);
+  --text-on-dark:var(--color-cream-500);
+  --accent:      #4da6c4;
+  --accent-hover:#6bbedd;
+  --danger:      #ff6b70;
+  --success:     #7ec850;
+  --warning:     #e6b830;
+  --tag-bg:      var(--color-charcoal-700);
+  --tag-text:    #4da6c4;
+  --overlay:     rgba(0,0,0,.6);
+  --focus-ring:  rgba(51,121,150,.25);
+
+  --st-identified: var(--color-charcoal-200);
+  --st-applied:    #4da6c4;
+  --st-replied:    #8e82f5;
+  --st-interview:  #e6b830;
+  --st-offer:      #7ec850;
+  --st-accepted:   #a3dd7a;
+  --st-rejected:   #ff6b70;
+  --st-withdrawn:  var(--color-taupe-500);
+
+  --series-a: var(--color-charcoal-200);
+  --series-b: #4da6c4;
+  --series-c: #8e82f5;
+  --series-d: #e6b830;
+}
+
+/* ── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 62.5%; scroll-behavior: smooth; }
+button { color: inherit; font-family: inherit; font-size: inherit; }
+body {
+  font-family: 'Modern Gothic', system-ui, -apple-system, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  transition: background var(--dur-mod) var(--ease-prod), color var(--dur-mod) var(--ease-prod);
+}
+h1,h2,h3,h4,h5,h6 { font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; color: var(--text); }
+h1 { font-size: clamp(3.2rem, 4vw, 5.6rem); }
+h2 { font-size: clamp(2.4rem, 3vw, 4.4rem); }
+h3 { font-size: clamp(2rem, 2.5vw, 2.8rem); }
+h4 { font-size: clamp(1.8rem, 2vw, 2.4rem); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { line-height: 1.6; }
+ul, ol { padding-left: var(--sp-6); }
+:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+/* ── Layout ───────────────────────────────────────────────── */
+.page-wrap { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; }
+.container { max-width: 80rem; margin: 0 auto; padding: 0 var(--sp-4); width: 100%; }
+.container--wide { max-width: 112rem; }
+.main-content { padding: var(--sp-8) 0; }
+
+/* ── Header ───────────────────────────────────────────────── */
+.site-header {
+  background: var(--bg-header);
+  color: var(--text-on-dark);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 5.6rem; gap: var(--sp-4); }
+.site-title { font-size: 1.8rem; font-weight: 500; color: var(--text-on-dark); letter-spacing: -0.02em; white-space: nowrap; }
+.site-nav { display: flex; align-items: center; }
+.nav-link {
+  color: var(--color-charcoal-200);
+  font-size: 1.4rem;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  transition: color var(--dur-fast), background var(--dur-fast);
+  text-decoration: none;
+}
+.nav-link:hover { color: var(--color-white); background: rgba(255,255,255,.08); text-decoration: none; }
+.nav-link.active { color: var(--color-white); font-weight: 500; }
+.header-actions { display: flex; align-items: center; gap: var(--sp-2); }
+.header-actions .btn--ghost {
+  color: var(--text-on-dark);
+  border-color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+}
+.header-actions .btn--ghost:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.5); color: var(--color-white); }
+.header-actions .lang-toggle-btn.active {
+  background: rgba(255,255,255,0.22);
+  border-color: rgba(255,255,255,0.6);
+  color: var(--color-white);
+  font-weight: 700;
+}
+.theme-toggle-btn { padding: var(--sp-2) !important; line-height: 0; min-width: 3.2rem; min-height: 3.2rem; display: inline-flex !important; align-items: center; justify-content: center; }
+.theme-toggle-btn svg { transition: transform var(--dur-mod) var(--ease-exp); }
+.theme-toggle-btn:hover svg { transform: rotate(20deg) scale(1.15); }
+[data-theme="dark"] .icon-moon, :root:not([data-theme="dark"]) .icon-sun { display: none; }
+
+/* ── Cards ────────────────────────────────────────────────── */
+.card { background: var(--bg-card); border-radius: var(--r-lg); padding: var(--sp-6); box-shadow: var(--shadow-md); }
+.card--flat { box-shadow: none; border: 1px solid var(--border); }
+.card--accent { border-left: 4px solid var(--accent); }
+.card-title { font-size: 1.8rem; font-weight: 500; margin-bottom: var(--sp-4); color: var(--text); }
+.card-hint { font-size: 1.4rem; color: var(--text-muted); margin: calc(-1 * var(--sp-2)) 0 var(--sp-4); }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-md);
+  font-family: inherit; font-size: 1.5rem; font-weight: 500;
+  cursor: pointer; border: none;
+  transition: all var(--dur-fast) var(--ease-prod);
+  text-decoration: none; white-space: nowrap;
+}
+.btn:hover { text-decoration: none; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+.btn--primary { background: var(--accent); color: var(--color-white); }
+[data-theme="dark"] .btn--primary { color: var(--color-charcoal-900); }
+.btn--primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn--secondary { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.btn--secondary:hover { background: var(--tag-bg); }
+.btn--ghost { background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); }
+.btn--ghost:hover { color: var(--text); border-color: var(--text-muted); }
+.btn--danger { background: var(--danger); color: var(--color-white); }
+[data-theme="dark"] .btn--danger { color: var(--color-charcoal-900); }
+.btn--danger:hover { filter: brightness(0.92); }
+.btn--icon { padding: var(--sp-2); background: transparent; color: var(--text-muted); border: none; font-size: 1.8rem; line-height: 1; }
+.btn--icon:hover { background: var(--bg-subtle); color: var(--text); }
+.btn--sm { font-size: 1.3rem; padding: var(--sp-1) var(--sp-3); }
+.btn--lg { font-size: 1.7rem; padding: var(--sp-3) var(--sp-6); }
+.btn--link { background: none; border: none; color: var(--text-subtle); text-decoration: underline; padding: 0; font-size: 1.3rem; cursor: pointer; font-family: inherit; }
+.btn--link:hover { color: var(--danger); }
+
+/* ── Forms ────────────────────────────────────────────────── */
+.form-group { margin-bottom: var(--sp-5); }
+.form-group:last-child { margin-bottom: 0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.form-row--3 { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 600px) { .form-row, .form-row--3 { grid-template-columns: 1fr; } }
+label { display: block; font-size: 1.4rem; font-weight: 500; color: var(--text-muted); margin-bottom: var(--sp-1); }
+.req { color: var(--danger); }
+input[type="text"], input[type="email"], input[type="date"], input[type="url"], input[type="search"],
+select, textarea {
+  width: 100%;
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2) var(--sp-3);
+  font-family: inherit; font-size: 1.5rem;
+  transition: border-color var(--dur-fast) var(--ease-prod), box-shadow var(--dur-fast);
+  outline: none; appearance: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--focus-ring); }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); }
+textarea { resize: vertical; min-height: 8rem; }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23576266' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right var(--sp-3) center;
+  padding-right: var(--sp-8); cursor: pointer;
+}
+input[type="checkbox"] { width: 2rem; height: 2rem; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
+.form-hint { font-size: 1.3rem; color: var(--text-subtle); margin-top: var(--sp-1); }
+.form-error { font-size: 1.3rem; color: var(--danger); margin-top: var(--sp-1); }
+.check-label { display: flex; align-items: center; gap: var(--sp-2); cursor: pointer; font-size: 1.4rem; font-weight: 400; color: var(--text); margin: 0; min-height: 4rem; user-select: none; }
+@media (max-width: 768px) {
+  input[type="text"], input[type="email"], input[type="date"], input[type="url"], input[type="search"], select, textarea { font-size: 1.6rem; }
+}
+
+/* ── Section headings ─────────────────────────────────────── */
+.section-title {
+  font-size: 1.2rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-subtle); margin-bottom: var(--sp-4); padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--border);
+}
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-6); }
+.page-head h1 { font-size: clamp(2.8rem, 3.4vw, 4.2rem); }
+.page-head p { margin-top: var(--sp-2); }
+.text-muted { color: var(--text-muted); }
+.hidden { display: none !important; }
+.stack > * + * { margin-top: var(--sp-5); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+/* ── Tags / statuts ───────────────────────────────────────── */
+.tag {
+  display: inline-flex; align-items: center; gap: var(--sp-1);
+  padding: 0.2rem var(--sp-2); border-radius: var(--r-pill);
+  font-size: 1.2rem; font-weight: 500;
+  background: var(--tag-bg); color: var(--tag-text); white-space: nowrap;
+}
+.tag--status {
+  background: color-mix(in srgb, var(--st) 16%, var(--bg-card));
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--st) 45%, transparent);
+}
+.tag--status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--st); flex-shrink: 0; }
+.st-identified { --st: var(--st-identified); }
+.st-applied    { --st: var(--st-applied); }
+.st-replied    { --st: var(--st-replied); }
+.st-interview  { --st: var(--st-interview); }
+.st-offer      { --st: var(--st-offer); }
+.st-accepted   { --st: var(--st-accepted); }
+.st-rejected   { --st: var(--st-rejected); }
+.st-withdrawn  { --st: var(--st-withdrawn); }
+.tag--muted { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+.tag--warn { background: color-mix(in srgb, var(--warning) 18%, var(--bg-card)); color: var(--text); border: 1px solid color-mix(in srgb, var(--warning) 50%, transparent); }
+.tag--ok   { background: color-mix(in srgb, var(--success) 16%, var(--bg-card)); color: var(--text); border: 1px solid color-mix(in srgb, var(--success) 45%, transparent); }
+.tag--bad  { background: color-mix(in srgb, var(--danger) 12%, var(--bg-card)); color: var(--text); border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent); }
+
+/* ── Alerts ───────────────────────────────────────────────── */
+.alert { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-4); border-radius: var(--r-lg); font-size: 1.4rem; margin-bottom: var(--sp-4); }
+.alert-icon { font-size: 2rem; flex-shrink: 0; line-height: 1; }
+.alert-body { flex: 1; min-width: 0; }
+.alert-body strong { display: block; font-weight: 500; font-size: 1.5rem; }
+.alert-body p { margin-top: 2px; }
+.alert--info    { background: var(--color-blue-50); color: var(--color-blue-700); border: 1px solid var(--color-blue-100); }
+.alert--warning { background: rgba(204,159,17,.08); color: var(--text); border: 1px solid rgba(204,159,17,.35); }
+.alert--error   { background: rgba(235,45,55,.07); color: var(--danger); border: 1px solid rgba(235,45,55,.2); }
+.alert--success { background: rgba(91,128,0,.07); color: var(--text); border: 1px solid rgba(91,128,0,.25); }
+[data-theme="dark"] .alert--info { background: rgba(0,88,124,.2); color: var(--color-blue-200); }
+[data-theme="dark"] .alert--warning { background: rgba(204,159,17,.15); }
+[data-theme="dark"] .alert--success { background: rgba(126,200,80,.1); }
+.alert--success .alert-icon { color: var(--success); }
+.alert--warning .alert-icon { color: var(--warning); }
+@media (max-width: 600px) { .alert { flex-wrap: wrap; } }
+
+/* ── Stat tiles ───────────────────────────────────────────── */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--sp-4); margin-bottom: var(--sp-6); }
+.stat-tile { background: var(--bg-card); border-radius: var(--r-lg); padding: var(--sp-5); box-shadow: var(--shadow-md); }
+.stat-val { font-size: 3.6rem; letter-spacing: -0.04em; color: var(--accent); line-height: 1; margin-bottom: var(--sp-1); }
+.stat-label { font-size: 1.3rem; color: var(--text-muted); }
+.stat-sub { font-size: 1.2rem; color: var(--text-subtle); margin-top: var(--sp-1); }
+
+/* ── Tableau de bord : sections réordonnées selon le mois ─── */
+#view-dashboard { display: flex; flex-direction: column; }
+
+/* ── Accent du mois ───────────────────────────────────────── */
+.focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+@media (max-width: 900px) { .focus-grid { grid-template-columns: 1fr; } }
+.focus-tile { border: 1.5px solid var(--border); border-radius: var(--r-lg); padding: var(--sp-4); }
+.focus-tile.is-focus { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--bg-card)); box-shadow: var(--shadow-md); }
+.focus-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.focus-head strong { font-size: 1.7rem; font-weight: 500; }
+.focus-tile p { font-size: 1.4rem; color: var(--text-muted); margin-bottom: var(--sp-3); }
+.focus-metric { font-size: 1.3rem; color: var(--text); font-weight: 500; }
+
+/* ── Résultat ─────────────────────────────────────────────── */
+.task-row { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-2); align-items: center; }
+.task-row input { flex: 1; }
+.summary-list { display: grid; grid-template-columns: 18rem 1fr; gap: var(--sp-3) var(--sp-4); font-size: 1.5rem; margin: var(--sp-4) 0; }
+.summary-list dt { color: var(--text-muted); font-size: 1.4rem; }
+.summary-list dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.summary-list ol { padding-left: var(--sp-5); }
+@media (max-width: 600px) { .summary-list { grid-template-columns: 1fr; gap: var(--sp-1); } .summary-list dd { margin-bottom: var(--sp-3); } }
+
+/* ── Grille tableau de bord ───────────────────────────────── */
+.dash-grid { display: grid; grid-template-columns: 3fr 2fr; gap: var(--sp-4); margin-bottom: var(--sp-4); }
+@media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } }
+
+/* ── Graphique hebdomadaire (SVG) ─────────────────────────── */
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.chart .axis-label { fill: var(--text-subtle); font-size: 11px; font-family: inherit; }
+.chart .axis-label.current { fill: var(--text); font-weight: 700; }
+.chart .bar-a { fill: var(--series-a); }
+.chart .bar-b { fill: var(--series-b); }
+.chart .bar-c { fill: var(--series-c); }
+.chart .bar-d { fill: var(--series-d); }
+.chart .line-a, .chart .line-b, .chart .line-c { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line-a { stroke: var(--series-a); } .chart .line-b { stroke: var(--series-b); } .chart .line-c { stroke: var(--series-c); }
+.chart .dot-a, .chart .dot-b, .chart .dot-c { stroke: var(--bg-card); stroke-width: 1.5; }
+.chart .dot-a { fill: var(--series-a); } .chart .dot-b { fill: var(--series-b); } .chart .dot-c { fill: var(--series-c); }
+.chart-data { margin-top: var(--sp-3); font-size: 1.3rem; }
+.chart-data summary { cursor: pointer; color: var(--text-muted); }
+.label-row { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-1); }
+.label-row label { margin-bottom: 0; }
+.has-tip { position: relative; }
+.tip-row { display: block; margin-top: var(--sp-2); }
+.tip-text { display: inline-flex; align-items: center; gap: var(--sp-2); background: none; border: 0; padding: var(--sp-1) 0; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: help; }
+.tip-i { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; font-style: italic; font-weight: 700; flex-shrink: 0; }
+.fn-status { margin-top: var(--sp-3); display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; font-weight: 600; }
+.fn-status.dirty { color: var(--danger); }
+.tip-btn { width: 2.2rem; height: 2.2rem; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text); font-family: inherit; font-size: 1.2rem; font-weight: 700; font-style: italic; line-height: 1; cursor: help; display: inline-flex; align-items: center; justify-content: center; }
+.tip-btn:hover, .tip-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+.tooltip { position: absolute; left: 0; right: 0; top: 3rem; z-index: 40; padding: var(--sp-3) var(--sp-4); background: var(--bg-header); color: var(--text-on-dark); border: 1px solid var(--color-charcoal-500); border-radius: var(--r-md); box-shadow: var(--shadow-lg); font-size: 1.35rem; line-height: 1.45; visibility: hidden; opacity: 0; transition: opacity var(--dur-fast) var(--ease-prod); pointer-events: none; }
+.tip-wrap.open .tooltip { visibility: visible; opacity: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: 1.3rem; color: var(--text-muted); margin-top: var(--sp-3); }
+.legend-item { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--st, var(--series-a)); flex-shrink: 0; }
+.swatch--a { background: var(--series-a); } .swatch--b { background: var(--series-b); } .swatch--c { background: var(--series-c); } .swatch--d { background: var(--series-d); }
+
+/* ── Barre de pipeline ────────────────────────────────────── */
+.pipeline { display: flex; height: 2.4rem; border-radius: var(--r-pill); overflow: hidden; background: var(--bg-subtle); gap: 2px; }
+.pipeline-seg { background: var(--st); min-width: 6px; }
+.pipeline-legend { list-style: none; padding: 0; margin-top: var(--sp-4); display: grid; gap: var(--sp-2); font-size: 1.4rem; }
+.pipeline-legend li { display: flex; align-items: center; gap: var(--sp-2); }
+.pipeline-legend .count { margin-left: auto; font-weight: 500; }
+
+/* ── Liste à relancer ─────────────────────────────────────── */
+.mini-list { list-style: none; padding: 0; }
+.mini-list li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--border); }
+.mini-list li:last-child { border-bottom: none; }
+.mini-list .grow { flex: 1; min-width: 0; }
+.mini-list .grow strong { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-list .grow span { font-size: 1.3rem; color: var(--text-muted); }
+
+/* ── Barre d'outils + tableau ─────────────────────────────── */
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-bottom: var(--sp-4); }
+.toolbar .grow { flex: 1; min-width: 18rem; }
+.toolbar select { width: auto; min-width: 16rem; }
+.table-wrap { background: var(--bg-card); border-radius: var(--r-lg); box-shadow: var(--shadow-md); overflow: hidden; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 1.4rem; }
+.data-table th {
+  text-align: left; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-subtle); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.data-table td { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); vertical-align: middle; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: color-mix(in srgb, var(--bg-subtle) 45%, transparent); }
+.data-table .opp-main strong { display: block; font-weight: 500; }
+.data-table .opp-main span { color: var(--text-muted); font-size: 1.3rem; }
+.data-table .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.data-table .actions { text-align: right; white-space: nowrap; }
+@media (max-width: 768px) {
+  .data-table thead { display: none; }
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+  .data-table tr { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table td { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding: var(--sp-1) 0; border: none; text-align: right; }
+  .data-table td::before { content: attr(data-label); color: var(--text-subtle); font-size: 1.2rem; text-align: left; flex-shrink: 0; }
+  .data-table td.cell-main { display: block; text-align: left; padding-bottom: var(--sp-2); }
+  .data-table td.cell-main::before { display: none; }
+  .data-table td.actions { justify-content: flex-end; padding-top: var(--sp-2); }
+  .data-table td.actions::before { display: none; }
+}
+.empty-state { text-align: center; padding: var(--sp-10) var(--sp-6); }
+.empty-state .empty-icon { font-size: 4rem; line-height: 1; margin-bottom: var(--sp-3); }
+.empty-state h3 { margin-bottom: var(--sp-2); }
+.empty-state p { max-width: 44rem; margin: 0 auto var(--sp-5); color: var(--text-muted); }
+
+/* ── Remise hebdomadaire ──────────────────────────────────── */
+.wk-step { display: grid; grid-template-columns: 3.6rem 1fr auto; gap: var(--sp-4); padding: var(--sp-5) 0; border-bottom: 1px solid var(--border); align-items: start; }
+.wk-step:first-of-type { padding-top: 0; }
+.wk-step:last-of-type { border-bottom: none; padding-bottom: 0; }
+.wk-mark {
+  width: 3.2rem; height: 3.2rem; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid var(--border); color: var(--text-muted); font-weight: 500; font-size: 1.4rem;
+}
+.wk-step.done .wk-mark { background: var(--success); border-color: var(--success); color: var(--color-white); }
+[data-theme="dark"] .wk-step.done .wk-mark { color: var(--color-charcoal-900); }
+.wk-step h4 { font-size: 1.7rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: var(--sp-1); }
+.wk-step p { font-size: 1.4rem; color: var(--text-muted); }
+.wk-step .wk-state { margin-top: var(--sp-2); font-size: 1.3rem; color: var(--text); }
+.wk-step .wk-state.warn { color: var(--danger); }
+.wk-step .wk-state code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.2rem; background: var(--bg-subtle); padding: 1px 6px; border-radius: var(--r-sm); word-break: break-all; }
+.wk-actions { display: flex; flex-direction: column; gap: var(--sp-2); align-items: stretch; min-width: 22rem; }
+@media (max-width: 768px) {
+  .wk-step { grid-template-columns: 3.6rem 1fr; }
+  .wk-actions { grid-column: 1 / -1; min-width: 0; }
+}
+.week-line { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; color: var(--text-muted); font-size: 1.4rem; margin-top: var(--sp-2); }
+
+/* ── Modales ──────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; background: var(--overlay); z-index: 500;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: var(--sp-6) var(--sp-4); overflow-y: auto;
+  animation: fadeIn var(--dur-mod) var(--ease-exp);
+}
+.modal-box {
+  background: var(--bg-card); border-radius: var(--r-xl); width: 100%; max-width: 48rem;
+  box-shadow: var(--shadow-xl); margin: auto;
+  animation: slideUp var(--dur-mod) var(--ease-exp);
+}
+.modal-box--wide { max-width: 68rem; }
+.modal-header { padding: var(--sp-5) var(--sp-6); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.modal-header h3 { font-size: 2.2rem; margin: 0; }
+.modal-header.danger h3 { color: var(--danger); }
+.modal-body { padding: var(--sp-5) var(--sp-6); }
+.modal-footer { padding: var(--sp-4) var(--sp-6); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.modal-footer .right { display: flex; gap: var(--sp-3); margin-left: auto; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(2rem); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.history-list { list-style: none; padding: 0; margin-bottom: var(--sp-4); }
+.history-list li { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--border); font-size: 1.4rem; }
+.history-list .when { color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 9.5rem; }
+.history-list .what { flex: 1; min-width: 0; }
+.history-list .what small { display: block; color: var(--text-muted); font-size: 1.3rem; }
+.add-event { display: grid; grid-template-columns: 15rem 1fr; gap: var(--sp-3); align-items: end; }
+.add-event .span-2 { grid-column: 1 / -1; display: flex; gap: var(--sp-3); }
+.add-event .span-2 input { flex: 1; }
+@media (max-width: 600px) { .add-event { grid-template-columns: 1fr; } .add-event .span-2 { flex-direction: column; } }
+
+/* ── Toast ────────────────────────────────────────────────── */
+.toast {
+  position: fixed; left: 50%; bottom: var(--sp-6); transform: translateX(-50%);
+  background: var(--color-charcoal-900); color: var(--color-cream-500);
+  padding: var(--sp-3) var(--sp-5); border-radius: var(--r-md); box-shadow: var(--shadow-xl);
+  z-index: 700; font-size: 1.4rem; max-width: calc(100vw - 3.2rem);
+}
+[data-theme="dark"] .toast { background: var(--color-cream-500); color: var(--color-charcoal-900); }
+
+/* ── Intégration (première visite) ────────────────────────── */
+.onboard-steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: var(--sp-3); margin: var(--sp-4) 0; }
+.onboard-steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; gap: var(--sp-3); align-items: start; font-size: 1.5rem; }
+.onboard-steps li::before {
+  content: counter(s); width: 3rem; height: 3rem; border-radius: 50%;
+  background: var(--tag-bg); color: var(--tag-text); font-weight: 500;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem;
+}
+
+/* ── Pied de page + mention IA ────────────────────────────── */
+.site-footer { padding: var(--sp-6) 0; border-top: 1px solid var(--border); font-size: 1.3rem; color: var(--text-subtle); }
+.making-of { font-size: 1.1rem; color: var(--text-subtle); line-height: 1.65; opacity: 0.9; }
+.making-of-inner { text-align: left; max-width: 72rem; margin: 0 auto; padding: 0 var(--sp-4); }
+.making-of-toggle {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  cursor: pointer; padding: var(--sp-2) 0; gap: var(--sp-3); color: var(--text-subtle);
+  list-style: none;
+}
+.making-of-toggle::-webkit-details-marker { display: none; }
+.making-of-toggle:hover { color: var(--text-muted); }
+.making-of-label { font-size: 1.05rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; flex: 1; }
+.making-of-chevron { font-size: 1.4rem; line-height: 1; display: inline-block; transition: transform var(--dur-mod) var(--ease-exp); }
+details[open] > .making-of-toggle .making-of-chevron { transform: rotate(90deg); }
+.making-of-body { padding-bottom: var(--sp-4); }
+.making-of p { margin-bottom: var(--sp-2); }
+.making-of strong { color: var(--text); font-weight: 500; }
+.making-of-divider { width: 3.2rem; height: 2px; background: var(--accent); margin: var(--sp-3) 0 var(--sp-4); border-radius: var(--r-pill); }
+
+/* ── Navigation mobile ────────────────────────────────────── */
+.mobile-nav { display: none; }
+@media (max-width: 768px) {
+  .site-nav { display: none; }
+  .page-wrap { padding-bottom: calc(5.6rem + env(safe-area-inset-bottom)); }
+  .header-actions { gap: var(--sp-1); }
+  .header-actions .btn--ghost { padding: var(--sp-1) var(--sp-2); font-size: 1.2rem; }
+  .main-content { padding: var(--sp-5) 0; }
+  .card { padding: var(--sp-4); }
+  .mobile-nav {
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: var(--bg-header); border-top: 1px solid rgba(255,255,255,.1);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mobile-nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    height: 5.6rem; color: var(--color-charcoal-200); font-size: 1.1rem; text-decoration: none;
+  }
+  .mobile-nav-item.active { color: var(--color-white); font-weight: 500; }
+  .mobile-nav-icon { font-size: 1.8rem; line-height: 1; }
+  .site-title { font-size: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .site-header, .mobile-nav, .toast, .site-footer { display: none !important; }
+}
+/* ── track.html : ajouts propres au suivi ─────────────────── */
+.st-ok { --st: var(--success); } .st-pending { --st: var(--warning); } .st-late { --st: var(--danger); } .st-internship { --st: var(--series-b); } .st-hub { --st: var(--series-c); } .st-invalid { --st: var(--series-a); }
+.dropzone { border: 2px dashed var(--border); border-radius: var(--r-xl); padding: var(--sp-8) var(--sp-5); text-align: center; background: var(--bg-card); transition: border-color var(--dur-fast) var(--ease-prod), background var(--dur-fast) var(--ease-prod); }
+.dropzone.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--bg-card)); }
+.dropzone.compact { padding: var(--sp-4) var(--sp-5); display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; justify-content: space-between; text-align: left; }
+.dropzone .dz-icon { font-size: 4rem; line-height: 1; margin-bottom: var(--sp-3); }
+.dropzone.compact .dz-icon { display: none; }
+.dz-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; align-items: center; margin-top: var(--sp-4); }
+.dropzone.compact .dz-actions { margin-top: 0; }
+.dz-actions label.btn { margin: 0; cursor: pointer; }
+.check-inline { display: inline-flex; gap: var(--sp-2); align-items: center; font-size: 1.4rem; }
+.check-inline input { width: auto; }
+.settings { margin-bottom: var(--sp-5); }
+.settings summary { cursor: pointer; font-weight: 500; }
+.settings .form-row { margin-top: var(--sp-4); }
+.th-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; display: inline-flex; gap: .4rem; align-items: center; }
+.th-btn:hover { color: var(--accent); }
+.th-btn[aria-sort] .arr::after { content: '↕'; opacity: .35; }
+th[aria-sort="ascending"] .arr::after { content: '↑'; opacity: 1; } th[aria-sort="descending"] .arr::after { content: '↓'; opacity: 1; }
+.data-table tbody tr.row-click { cursor: pointer; }
+.data-table .id-cell strong { display: block; font-weight: 500; }
+.data-table .id-cell span { color: var(--text-muted); font-size: 1.3rem; overflow-wrap: anywhere; }
+.data-table td.num, .data-table th.num { text-align: right; }
+.mini-pipe { display: flex; height: 1.2rem; min-width: 12rem; border-radius: var(--r-pill); overflow: hidden; background: var(--bg-subtle); gap: 2px; }
+.mini-pipe i { display: block; background: var(--st); min-width: 4px; }
+.week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); gap: var(--sp-2); margin: var(--sp-3) 0; }
+.wcell { border: 1.5px solid var(--border); border-radius: var(--r-md); padding: var(--sp-2); text-align: center; font-size: 1.2rem; line-height: 1.3; }
+.wcell b { display: block; font-size: 1.3rem; font-weight: 500; }
+.wcell.ok { border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--bg-card)); }
+.wcell.miss { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--bg-card)); }
+.wcell.cur { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 14%, var(--bg-card)); }
+.wcell.skip { color: var(--text-muted); border-style: dashed; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: var(--sp-1) var(--sp-4); font-size: 1.4rem; margin: var(--sp-3) 0; }
+.kv dt { color: var(--text-muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+.flag-list { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+.chart .bar-need { fill: var(--series-a); opacity: .55; }
+.chart .bar-sent { fill: var(--series-b); }
+.swatch--need { background: var(--series-a); opacity: .55; } .swatch--sent { background: var(--series-b); }
+.privacy-note { font-size: 1.3rem; color: var(--text-muted); margin-top: var(--sp-3); }
+.rej-list { list-style: none; padding: 0; font-size: 1.4rem; }
+.rej-list li { padding: var(--sp-2) 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+@media (max-width: 720px) { .data-table td.num, .data-table th.num { text-align: left; } .data-table td[data-l]::before { content: attr(data-l) ' : '; color: var(--text-muted); } }
+.table-wrap { overflow-x: auto; }
+.table-wrap + .legend, .table-wrap + p { margin-top: var(--sp-3); }
+.id-cell span { overflow-wrap: normal; white-space: nowrap; }
+.data-table .id-cell { min-width: 20rem; }
+
+.stat-tile.is-alert .stat-val { color: var(--danger); }
+.stat-tile.is-alert .stat-sub { color: var(--danger); font-weight: 600; }
+#tbl-groups th, #tbl-groups td { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+#tbl-groups .mini-pipe { min-width: 8rem; }
+  </style>
+</head>
+<body>
+<noscript><p style="padding:2rem">Cet outil nécessite JavaScript. / This tool requires JavaScript.</p></noscript>
+<div class="page-wrap">
+
+  <header class="site-header">
+    <div class="container container--wide">
+      <div class="header-inner">
+        <div class="site-title" data-i18n="app.title">Suivi de la préparation de stage</div>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="#overview" class="nav-link" data-view="overview" data-i18n="nav.overview">Vue d'ensemble</a>
+          <a href="#students" class="nav-link" data-view="students" data-i18n="nav.students">Étudiant·es</a>
+          <a href="#late" class="nav-link" data-view="late"><span data-i18n="nav.late">En retard</span> <span class="tag tag--bad hidden" id="late-badge"></span></a>
+          <a href="#files" class="nav-link" data-view="files" data-i18n="nav.files">Fichiers</a>
+          <a href="#" id="nav-folder" class="nav-link" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.folder">Dossier OneDrive</span> ↗</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="btn btn--ghost btn--sm lang-toggle-btn" id="btnLangFr" data-lang="fr" lang="fr">FR</button>
+          <button type="button" class="btn btn--ghost btn--sm lang-toggle-btn" id="btnLangEn" data-lang="en" lang="en">EN</button>
+          <button type="button" class="btn btn--ghost btn--sm theme-toggle-btn" id="btnThemeToggle" data-i18n-aria="theme.toggle" data-i18n-title="theme.toggle" aria-label="Changer de thème">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" id="main">
+    <div class="container container--wide">
+
+      <!-- Zone de dépôt (toujours visible) -->
+      <div id="dropzone" class="dropzone" aria-label="Dépôt des fichiers JSON">
+        <div class="dz-icon" aria-hidden="true">📂</div>
+        <div>
+          <h2 class="card-title" id="dz-title" data-i18n="dz.title" style="margin-bottom:var(--sp-1)"></h2>
+          <p class="text-muted" id="dz-hint" data-i18n="dz.hint"></p>
+        </div>
+        <div class="dz-actions">
+          <label class="btn btn--primary"><input type="file" id="in-files" accept=".json,application/json" multiple class="sr-only"><span data-i18n="dz.files">Choisir des fichiers</span></label>
+          <label class="btn btn--secondary"><input type="file" id="in-folder" webkitdirectory multiple class="sr-only"><span data-i18n="dz.folder">Choisir un dossier</span></label>
+          <label class="check-inline"><input type="checkbox" id="chk-replace"><span data-i18n="dz.replace">Remplacer les données existantes</span></label>
+          <button type="button" class="btn btn--link hidden" id="btn-clear" data-i18n="dz.clear">Vider</button>
+        </div>
+      </div>
+      <p class="privacy-note" data-i18n="dz.privacy"></p>
+
+      <!-- Vue d'ensemble -->
+      <section id="view-overview" class="view hidden" aria-labelledby="ov-title" style="margin-top:var(--sp-6)">
+        <div class="page-head"><div><h1 id="ov-title" tabindex="-1" data-i18n="ov.title">Vue d'ensemble</h1><p class="text-muted" id="ov-sub"></p></div></div>
+        <details class="card settings" id="settings">
+          <summary data-i18n="set.title">Paramètres du suivi</summary>
+          <div class="form-row form-row--3">
+            <div class="form-group"><label for="set-asof" data-i18n="set.asof">Date de référence</label><input type="date" id="set-asof"><div class="form-hint" data-i18n="set.asofHint"></div></div>
+            <div class="form-group"><label for="set-start" data-i18n="set.start">Première semaine exigée</label><input type="date" id="set-start"><div class="form-hint" data-i18n="set.startHint"></div></div>
+            <div class="form-group"><label for="set-group" data-i18n="set.group">Regrouper par</label><select id="set-group"></select><div class="form-hint" data-i18n="set.groupHint"></div></div>
+          </div>
+          <button type="button" class="btn btn--link" id="set-reset" data-i18n="set.reset">Rétablir les valeurs par défaut</button>
+        </details>
+        <div id="ov-body"></div>
+      </section>
+
+      <!-- Étudiant·es -->
+      <section id="view-students" class="view hidden" aria-labelledby="st-title" style="margin-top:var(--sp-6)">
+        <div class="page-head"><div><h1 id="st-title" tabindex="-1" data-i18n="st.title">Étudiant·es</h1><p class="text-muted" id="st-sub"></p></div>
+          <button type="button" class="btn btn--secondary" id="btn-csv" data-i18n="st.csv">Exporter le tableau (CSV)</button></div>
+        <div class="toolbar">
+          <div class="grow"><label class="sr-only" for="flt-q" data-i18n="flt.q">Recherche</label><input type="search" id="flt-q" autocomplete="off" data-i18n-placeholder="flt.qph" placeholder="Numéro ou courriel"></div>
+          <label class="sr-only" for="flt-group" data-i18n="flt.group">Profil</label><select id="flt-group"></select>
+          <label class="sr-only" for="flt-status" data-i18n="flt.status">Statut</label><select id="flt-status"></select>
+          <button type="button" class="btn btn--ghost btn--sm" id="flt-reset" data-i18n="flt.reset">Réinitialiser</button>
+        </div>
+        <div id="st-body"></div>
+      </section>
+
+      <!-- En retard -->
+      <section id="view-late" class="view hidden" aria-labelledby="lt-title" style="margin-top:var(--sp-6)">
+        <div class="page-head"><div><h1 id="lt-title" tabindex="-1" data-i18n="lt.title">En retard</h1><p class="text-muted" id="lt-sub"></p></div></div>
+        <div id="lt-body"></div>
+      </section>
+
+      <!-- Fichiers -->
+      <section id="view-files" class="view hidden" aria-labelledby="fl-title" style="margin-top:var(--sp-6)">
+        <div class="page-head"><div><h1 id="fl-title" tabindex="-1" data-i18n="fl.title">Fichiers chargés</h1><p class="text-muted" id="fl-sub"></p></div></div>
+        <div id="fl-body"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="making-of">
+      <div class="making-of-inner">
+        <details class="ai-attribution">
+          <summary class="making-of-toggle">
+            <span class="making-of-label" data-i18n="aiAttribTitle">Comment cet outil a été créé</span>
+            <span class="making-of-chevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="making-of-body">
+            <div class="making-of-divider"></div>
+            <p data-i18n="aiAttribP1"></p>
+            <p data-i18n="aiAttribP2"></p>
+            <p><strong data-i18n="aiAttribP3Strong"></strong> — <span data-i18n="aiAttribP3Rest"></span></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Fiche étudiant·e -->
+<div id="stu-modal" class="modal-overlay hidden">
+  <div class="modal-box modal-box--wide" role="dialog" aria-modal="true" aria-labelledby="stu-title">
+    <div class="modal-header"><h3 id="stu-title"></h3><button type="button" class="btn btn--ghost btn--sm" data-action="close-stu" data-i18n-aria="act.close" aria-label="Fermer">✕</button></div>
+    <div class="modal-body" id="stu-body"></div>
+    <div class="modal-footer"><span></span><div class="right"><button type="button" class="btn btn--ghost" data-action="close-stu" data-i18n="act.close">Fermer</button></div></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<nav class="mobile-nav" aria-label="Navigation principale (mobile)">
+  <a href="#overview" class="mobile-nav-item" data-view="overview"><span class="mobile-nav-icon" aria-hidden="true">📊</span><span data-i18n="nav.overviewShort">Résumé</span></a>
+  <a href="#students" class="mobile-nav-item" data-view="students"><span class="mobile-nav-icon" aria-hidden="true">👥</span><span data-i18n="nav.students">Étudiant·es</span></a>
+  <a href="#late" class="mobile-nav-item" data-view="late"><span class="mobile-nav-icon" aria-hidden="true">⏰</span><span data-i18n="nav.late">En retard</span></a>
+  <a href="#files" class="mobile-nav-item" data-view="files"><span class="mobile-nav-icon" aria-hidden="true">📁</span><span data-i18n="nav.files">Fichiers</span></a>
+</nav>
+
+<script>
+(function () {
+'use strict';
+
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const CONFIG = {
+  langKey: 'lci-track-lang', themeKey: 'lci-track-theme',
+  appId: 'lci-prep',
+  folderUrl: 'https://lcieducation-my.sharepoint.com/:f:/g/personal/elisa_schaeffer_collegelasalle_com/IgAC8VPoPVfVR43SmjJxtXM6AU8fOwsTm70EzlDiX9_Ou3w?e=oZRV4x',
+  maxFileBytes: 2 * 1024 * 1024, maxFiles: 3000, maxOpps: 500, maxChartWeeks: 60,
+  emailsPerMailto: 40,
+  endMonth: 4,   // la préparation se termine en avril
+  hubMonths: [4, 5, 6, 7, 8]   // le pôle d'innovation s'ouvre en avril et reste accessible ensuite (jusqu'en août)
+};
+
+/* ============================================================
+   Traductions
+   ============================================================ */
+const TRANSLATIONS = {
+fr: {
+  "app.title": "Suivi de la préparation de stage",
+  "nav.overview": "Vue d'ensemble", "nav.overviewShort": "Résumé", "nav.students": "Étudiant·es", "nav.late": "En retard", "nav.files": "Fichiers", "nav.folder": "Dossier OneDrive",
+  "theme.toggle": "Changer de thème", "theme.toDark": "Mode sombre", "theme.toLight": "Mode clair",
+  "act.close": "Fermer",
+  "dz.title": "Dépose les fichiers JSON des étudiant·es",
+  "dz.hint": "Glisse les fichiers prep_….json (ou un dossier entier) ici. Tout est lu dans ce navigateur : rien n'est envoyé ni conservé.",
+  "dz.files": "Choisir des fichiers", "dz.folder": "Choisir un dossier", "dz.replace": "Remplacer les données existantes", "dz.clear": "Vider",
+  "dz.privacy": "Les données restent dans cette page. Si tu la fermes ou la rafraîchis, il faut recharger les fichiers.",
+  "dz.loaded": "{n} fichier(s) lu(s) : {ok} accepté(s), {dup} doublon(s), {bad} refusé(s).",
+  "dz.none": "Aucun fichier JSON trouvé.", "dz.cleared": "Données effacées.",
+  "dz.compact": "{n} étudiant·es chargé·es. Ajoute d'autres fichiers pour mettre à jour (le plus récent l'emporte).",
+  "ov.title": "Vue d'ensemble", "ov.sub": "Au {date} · semaine {week} · première semaine exigée : {start}",
+  "ov.empty": "Aucun fichier chargé pour l'instant.", "ov.emptyHint": "Dépose les fichiers JSON de la zone ci-dessus pour voir qui est à jour, qui est en retard et les totaux.",
+  "set.title": "Paramètres du suivi", "set.asof": "Date de référence", "set.asofHint": "Vide = aujourd'hui. Sert à calculer les retards à une date donnée.",
+  "set.start": "Première semaine exigée", "set.startHint": "Une remise est exigée chaque semaine à partir de celle-ci (ou de la création du profil, si plus tard).",
+  "set.group": "Regrouper par", "set.groupHint": "Profil : code complet (420.BG). Programme : les trois premiers caractères (420).",
+  "set.reset": "Rétablir les valeurs par défaut", "grp.profile": "Profil (XXX.XX)", "grp.program": "Programme (XXX)",
+  "kpi.students": "Étudiant·es", "kpi.ok": "À jour", "kpi.pending": "À remettre cette semaine", "kpi.late": "En retard",
+  "kpi.leads": "Pistes repérées", "kpi.applied": "Candidatures envoyées", "kpi.responses": "Réponses reçues", "kpi.interviews": "Entrevues", "kpi.offers": "Offres",
+  "kpi.rate": "Taux de remise", "kpi.rateSub": "semaines exigées remises",
+  "kpi.perStudent": "{n} par étudiant·e",
+  "kpi.searching": "En attente (en recherche)", "kpi.internship": "Stage trouvé", "kpi.hub": "Pôle d'innovation", "kpi.ofStudents": "{pct} des étudiant·es", "kpi.overdue": "Échéance du 30 avril passée : à régulariser",
+  "ov.placement": "Placement", "ov.weekly": "Suivi hebdomadaire (étudiant·es en recherche)", "ov.activity": "Activité",
+  "ov.alertOver": "Après le 30 avril, étudiant·es sans stage ni pôle d'innovation : {n}.", "ov.alertOverCta": "Voir la liste", "ov.allPlaced": "Tout le monde est placé : chaque étudiant·e a déclaré un stage ou son passage au pôle d'innovation.",
+  "lt.unresolvedTitle": "Sans stage ni pôle d'innovation après avril ({n})", "lt.unresolvedHint": "La préparation est terminée : chaque étudiant·e doit avoir déclaré un stage trouvé ou son passage au pôle d'innovation.",
+  "lt.subjectUnresolved": "Préparation de stage : déclare ton stage ou ton passage au pôle d'innovation",
+  "flag.unresolved": "ni stage ni pôle après avril", "col.searching": "En attente", "col.internship": "Stage", "col.hub": "Pôle", "flt.searching": "En attente (en recherche)",
+  "prog.title": "Résumé par {by}", "prog.byProfile": "profil", "prog.byProgram": "programme",
+  "col.group": "Groupe", "col.n": "Étudiant·es", "col.status": "Répartition", "col.rate": "Taux de remise", "col.leads": "Pistes", "col.applied": "Candidatures", "col.responses": "Réponses", "col.interviews": "Entrevues", "col.offers": "Offres", "col.late": "En retard",
+  "col.id": "Étudiant·e", "col.statusOne": "Statut", "col.last": "Dernière remise", "col.missed": "Semaines manquées", "col.program": "Profil", "col.outcome": "Résultat", "col.days": "Jours sans remise",
+  "ch.timeline": "Chronologie de la cohorte", "ch.a": "Pistes repérées", "ch.b": "Candidatures envoyées", "ch.c": "Réponses reçues",
+  "ch.note": "Totaux cumulatifs à la fin de chaque semaine, selon la date et l'heure d'enregistrement de chaque modification.",
+  "ch.empty": "Pas encore de données à tracer.", "ch.week": "S{n}", "ch.aria": "Au total : {a} pistes, {b} candidatures, {c} réponses.", "ch.data": "Voir les données du graphique",
+  "ch.subs": "Remises par semaine", "ch.need": "Remises attendues", "ch.sent": "Remises reçues", "ch.subsNote": "Pour chaque semaine : étudiant·es dont la remise était exigée et celles qui ont remis (fichier exporté avec mise à jour confirmée).",
+  "ch.subsAria": "Dernière semaine : {sent} remises sur {need} attendues.",
+  "tbl.week": "Semaine", "tbl.sent": "Remises", "tbl.need": "Attendues",
+  "status.ok": "À jour", "status.pending": "À remettre", "status.late": "En retard", "status.internship": "Stage trouvé", "status.hub": "Pôle d'innovation", "status.invalid": "Profil invalide",
+  "st.title": "Étudiant·es", "st.sub": "{shown} sur {total} étudiant·es", "st.csv": "Exporter le tableau (CSV)",
+  "flt.q": "Recherche", "flt.qph": "Numéro ou courriel", "flt.group": "Profil", "flt.status": "Statut", "flt.reset": "Réinitialiser",
+  "flt.allGroups": "Tous les profils", "flt.allPrograms": "Tous les programmes", "flt.allStatus": "Tous les statuts",
+  "st.empty": "Aucun·e étudiant·e ne correspond aux filtres.", "st.none": "Aucun fichier chargé.",
+  "st.open": "Ouvrir la fiche",
+  "lt.title": "En retard", "lt.sub": "{n} étudiant·es avec au moins une remise manquée",
+  "lt.noneLate": "Personne n'est en retard à cette date.", "lt.pendingTitle": "À remettre avant dimanche 23 h 59 ({n})", "lt.lateTitle": "En retard ({n})",
+  "lt.copy": "Copier les courriels", "lt.mail": "Écrire (courriel)", "lt.copied": "{n} courriels copiés.", "lt.copyFail": "Copie impossible : sélectionne les adresses manuellement.",
+  "lt.mailMax": "Le courriel groupé est limité à {n} destinataires; utilise « Copier les courriels » pour les autres.",
+  "lt.missed": "Semaines manquées", "lt.since": "{d} j", "lt.never": "jamais",
+  "lt.subject": "Rappel : remise hebdomadaire de ton fichier JSON (préparation de stage)",
+  "fl.title": "Fichiers chargés", "fl.sub": "{ok} accepté(s) · {dup} doublon(s) · {bad} refusé(s)",
+  "fl.ok": "Fichiers acceptés", "fl.dup": "Doublons (remplacés ou ignorés)", "fl.bad": "Fichiers refusés", "fl.none": "Aucun fichier.",
+  "fl.col.file": "Fichier", "fl.col.id": "Numéro", "fl.col.exported": "Exporté le", "fl.col.mod": "Date du fichier", "fl.col.flags": "Alertes",
+  "fl.reasonOlder": "ignoré : plus ancien que {file}", "fl.reasonReplaced": "remplacé par {file}, plus récent",
+  "fl.r.size": "fichier trop volumineux", "fl.r.json": "JSON invalide", "fl.r.app": "ce n'est pas un fichier de l'outil de préparation de stage", "fl.r.state": "contenu absent ou incomplet", "fl.r.read": "lecture impossible",
+  "flag.invalid": "profil invalide", "flag.name": "nom de fichier ≠ numéro", "flag.dup": "même numéro, courriels différents", "flag.shared": "courriel partagé avec un autre numéro", "flag.future": "horodatage dans le futur", "flag.hub": "pôle d'innovation daté d'avant avril",
+  "flag.name.tip": "Le fichier devrait s'appeler prep_<numéro>.json", 
+  "det.leads": "Pistes", "det.weeks": "Remises hebdomadaires", "det.week": "S{n}", "det.ok": "remise", "det.miss": "manquée", "det.open": "à remettre", "det.skip": "non exigée", "det.partial": "sans mise à jour",
+  "det.timeline": "Chronologie", "det.outcome": "Résultat", "det.file": "Fichier", "det.info": "Identification",
+  "det.id": "Numéro", "det.email": "Courriel", "det.program": "Profil", "det.created": "Profil créé le", "det.lastEdit": "Dernière modification", "det.lastExport": "Dernière exportation", "det.fileName": "Nom du fichier", "det.fileDate": "Date du fichier",
+  "det.fileDateHint": "Date de modification telle que lue par le navigateur : fiable si le fichier vient du dossier OneDrive synchronisé, pas s'il a été téléchargé de nouveau.",
+  "det.noOutcome": "Recherche en cours.", "det.internship": "Stage trouvé", "det.hub": "Pôle d'innovation", "det.company": "Entreprise", "det.supervisor": "Superviseur·e", "det.tasks": "Tâches", "det.decided": "Enregistré le",
+  "det.upload": "téléversement noté",
+  "lead.org": "Organisation", "lead.role": "Poste", "lead.status": "Statut", "lead.more": "… et {n} autres pistes",
+  "lead.st.identified": "Repérée", "lead.st.applied": "Candidature envoyée", "lead.st.replied": "Réponse reçue", "lead.st.interview": "Entrevue", "lead.st.offer": "Offre", "lead.st.accepted": "Acceptée", "lead.st.rejected": "Refusée", "lead.st.withdrawn": "Retirée",
+  "csv.done": "Tableau exporté.", "toast.copied": "Copié.",
+  "unit.week": "semaine", "na": "—",
+  "aiAttribTitle": "Comment cet outil a été créé", 
+  "aiAttribP1": "Cet outil a été construit par une collaboration itérative entre Elisa Schaeffer, Doyenne de la Technologie et du Design au Collège LaSalle Montréal, et Claude (Anthropic), un assistant IA. Le contenu pédagogique, la structure, les fonctionnalités, les priorités et les choix éditoriaux ont été définis, questionnés et affinés par Elisa à chaque étape. Claude a généré le code, proposé des formulations et signalé les incohérences — mais chaque décision substantielle a été prise par un être humain.",
+  "aiAttribP2": "Ce n'est pas du contenu IA généré en une seule fois. C'est le résultat d'un dialogue de révision prolongé : chaque session a été lue, critiquée et corrigée. L'outil évolue.",
+  "aiAttribP3Strong": "Utilisation réfléchie de l'IA",
+  "aiAttribP3Rest": "L'IA générative est un outil de travail, non un substitut au jugement professionnel. Ce projet illustre une approche où l'humain reste l'auteur·rice : l'IA amplifie la capacité de production, mais la responsabilité éditoriale, pédagogique et éthique reste entièrement humaine. Dernière mise à jour : décembre 2026."
+},
+en: {
+  "app.title": "Internship prep tracking",
+  "nav.overview": "Overview", "nav.overviewShort": "Summary", "nav.students": "Students", "nav.late": "Late", "nav.files": "Files", "nav.folder": "OneDrive folder",
+  "theme.toggle": "Change theme", "theme.toDark": "Dark mode", "theme.toLight": "Light mode",
+  "act.close": "Close",
+  "dz.title": "Drop the students' JSON files",
+  "dz.hint": "Drag the prep_….json files (or a whole folder) here. Everything is read in this browser: nothing is sent or kept.",
+  "dz.files": "Choose files", "dz.folder": "Choose a folder", "dz.replace": "Replace existing data", "dz.clear": "Clear",
+  "dz.privacy": "Data stays in this page. If you close or refresh it, you have to load the files again.",
+  "dz.loaded": "{n} file(s) read: {ok} accepted, {dup} duplicate(s), {bad} rejected.",
+  "dz.none": "No JSON file found.", "dz.cleared": "Data cleared.",
+  "dz.compact": "{n} students loaded. Add more files to update (the most recent wins).",
+  "ov.title": "Overview", "ov.sub": "As of {date} · week {week} · first required week: {start}",
+  "ov.empty": "No files loaded yet.", "ov.emptyHint": "Drop the JSON files in the area above to see who is up to date, who is late and the totals.",
+  "set.title": "Tracking settings", "set.asof": "Reference date", "set.asofHint": "Empty = today. Used to work out who is late on a given date.",
+  "set.start": "First required week", "set.startHint": "A submission is required every week from this one on (or from profile creation, if later).",
+  "set.group": "Group by", "set.groupHint": "Profile: full code (420.BG). Program: first three characters (420).",
+  "set.reset": "Restore defaults", "grp.profile": "Profile (XXX.XX)", "grp.program": "Program (XXX)",
+  "kpi.students": "Students", "kpi.ok": "Up to date", "kpi.pending": "Due this week", "kpi.late": "Late",
+  "kpi.leads": "Leads identified", "kpi.applied": "Applications sent", "kpi.responses": "Responses received", "kpi.interviews": "Interviews", "kpi.offers": "Offers",
+  "kpi.rate": "Submission rate", "kpi.rateSub": "required weeks submitted",
+  "kpi.perStudent": "{n} per student",
+  "kpi.searching": "Pending (still searching)", "kpi.internship": "Internship found", "kpi.hub": "Innovation Hub", "kpi.ofStudents": "{pct} of students", "kpi.overdue": "April 30 deadline passed: must be resolved",
+  "ov.placement": "Placement", "ov.weekly": "Weekly follow-up (students still searching)", "ov.activity": "Activity",
+  "ov.alertOver": "After April 30, students with neither an internship nor the Innovation Hub: {n}.", "ov.alertOverCta": "See the list", "ov.allPlaced": "Everyone is placed: each student has reported an internship or a move to the Innovation Hub.",
+  "lt.unresolvedTitle": "No internship or Innovation Hub after April ({n})", "lt.unresolvedHint": "Preparation is over: every student must have reported an internship found or a move to the Innovation Hub.",
+  "lt.subjectUnresolved": "Internship prep: report your internship or your move to the Innovation Hub",
+  "flag.unresolved": "no internship or hub after April", "col.searching": "Pending", "col.internship": "Internship", "col.hub": "Hub", "flt.searching": "Pending (still searching)",
+  "prog.title": "Summary by {by}", "prog.byProfile": "profile", "prog.byProgram": "program",
+  "col.group": "Group", "col.n": "Students", "col.status": "Breakdown", "col.rate": "Submission rate", "col.leads": "Leads", "col.applied": "Applications", "col.responses": "Responses", "col.interviews": "Interviews", "col.offers": "Offers", "col.late": "Late",
+  "col.id": "Student", "col.statusOne": "Status", "col.last": "Last submission", "col.missed": "Missed weeks", "col.program": "Profile", "col.outcome": "Outcome", "col.days": "Days since submission",
+  "ch.timeline": "Cohort timeline", "ch.a": "Leads identified", "ch.b": "Applications sent", "ch.c": "Responses received",
+  "ch.note": "Cumulative totals at the end of each week, based on the date and time each edit was recorded.",
+  "ch.empty": "No data to plot yet.", "ch.week": "W{n}", "ch.aria": "In total: {a} leads, {b} applications, {c} responses.", "ch.data": "Show chart data",
+  "ch.subs": "Submissions per week", "ch.need": "Expected submissions", "ch.sent": "Received submissions", "ch.subsNote": "For each week: students whose submission was required and those who submitted (file exported with an update confirmed).",
+  "ch.subsAria": "Latest week: {sent} submissions out of {need} expected.",
+  "tbl.week": "Week", "tbl.sent": "Submitted", "tbl.need": "Expected",
+  "status.ok": "Up to date", "status.pending": "Due", "status.late": "Late", "status.internship": "Internship found", "status.hub": "Innovation Hub", "status.invalid": "Invalid profile",
+  "st.title": "Students", "st.sub": "{shown} of {total} students", "st.csv": "Export table (CSV)",
+  "flt.q": "Search", "flt.qph": "Student number or email", "flt.group": "Profile", "flt.status": "Status", "flt.reset": "Reset",
+  "flt.allGroups": "All profiles", "flt.allPrograms": "All programs", "flt.allStatus": "All statuses",
+  "st.empty": "No student matches the filters.", "st.none": "No files loaded.",
+  "st.open": "Open record",
+  "lt.title": "Late", "lt.sub": "{n} students with at least one missed submission",
+  "lt.noneLate": "Nobody is late on this date.", "lt.pendingTitle": "Due by Sunday 11:59 p.m. ({n})", "lt.lateTitle": "Late ({n})",
+  "lt.copy": "Copy emails", "lt.mail": "Write (email)", "lt.copied": "{n} emails copied.", "lt.copyFail": "Copy failed: select the addresses manually.",
+  "lt.mailMax": "The group email is limited to {n} recipients; use “Copy emails” for the rest.",
+  "lt.missed": "Missed weeks", "lt.since": "{d} d", "lt.never": "never",
+  "lt.subject": "Reminder: weekly submission of your JSON file (internship prep)",
+  "fl.title": "Loaded files", "fl.sub": "{ok} accepted · {dup} duplicate(s) · {bad} rejected",
+  "fl.ok": "Accepted files", "fl.dup": "Duplicates (replaced or ignored)", "fl.bad": "Rejected files", "fl.none": "No files.",
+  "fl.col.file": "File", "fl.col.id": "Number", "fl.col.exported": "Exported on", "fl.col.mod": "File date", "fl.col.flags": "Alerts",
+  "fl.reasonOlder": "ignored: older than {file}", "fl.reasonReplaced": "replaced by {file}, which is more recent",
+  "fl.r.size": "file too large", "fl.r.json": "invalid JSON", "fl.r.app": "not a file from the internship prep tool", "fl.r.state": "content missing or incomplete", "fl.r.read": "could not be read",
+  "flag.invalid": "invalid profile", "flag.name": "file name ≠ number", "flag.dup": "same number, different emails", "flag.shared": "email shared with another number", "flag.future": "timestamp in the future", "flag.hub": "innovation hub dated before April",
+  "flag.name.tip": "The file should be named prep_<number>.json",
+  "det.leads": "Leads", "det.weeks": "Weekly submissions", "det.week": "W{n}", "det.ok": "submitted", "det.miss": "missed", "det.open": "due", "det.skip": "not required", "det.partial": "no update",
+  "det.timeline": "Timeline", "det.outcome": "Outcome", "det.file": "File", "det.info": "Identification",
+  "det.id": "Number", "det.email": "Email", "det.program": "Profile", "det.created": "Profile created", "det.lastEdit": "Last edit", "det.lastExport": "Last export", "det.fileName": "File name", "det.fileDate": "File date",
+  "det.fileDateHint": "Modification date as read by the browser: reliable if the file comes from the synced OneDrive folder, not if it was downloaded again.",
+  "det.noOutcome": "Search in progress.", "det.internship": "Internship found", "det.hub": "Innovation Hub", "det.company": "Company", "det.supervisor": "Supervisor", "det.tasks": "Tasks", "det.decided": "Recorded on",
+  "det.upload": "upload noted",
+  "lead.org": "Organization", "lead.role": "Position", "lead.status": "Status", "lead.more": "… and {n} more leads",
+  "lead.st.identified": "Identified", "lead.st.applied": "Applied", "lead.st.replied": "Response received", "lead.st.interview": "Interview", "lead.st.offer": "Offer", "lead.st.accepted": "Accepted", "lead.st.rejected": "Rejected", "lead.st.withdrawn": "Withdrawn",
+  "csv.done": "Table exported.", "toast.copied": "Copied.",
+  "unit.week": "week", "na": "—",
+  "aiAttribTitle": "How this tool was made", 
+  "aiAttribP1": "This tool was built through an iterative collaboration between Elisa Schaeffer, Dean of Technology and Design at Collège LaSalle Montréal, and Claude (Anthropic), an AI assistant. The pedagogical content, structure, features, priorities, and editorial choices were defined, questioned, and refined by Elisa at every step. Claude generated the code, proposed wording, and flagged inconsistencies — but every substantive decision was made by a human.",
+  "aiAttribP2": "This is not one-shot AI-generated content. It is the result of an extended review dialogue: each session was read, critiqued, and corrected. The tool continues to evolve.",
+  "aiAttribP3Strong": "Thoughtful use of AI",
+  "aiAttribP3Rest": "Generative AI is a working tool, not a substitute for professional judgment. This project illustrates an approach where the human remains the author: AI amplifies production capacity, but editorial, pedagogical, and ethical responsibility remains entirely human. Last updated: December 2026."
+}
+};
+
+/* ============================================================
+   Utilitaires
+   ============================================================ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+let currentLang = 'fr';
+function t(key, vars) {
+  const d = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+  let s = key in d ? d[key] : (key in TRANSLATIONS.fr ? TRANSLATIONS.fr[key] : key);
+  if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
+  return s;
+}
+function locale() { return currentLang === 'en' ? 'en-CA' : 'fr-CA'; }
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* préférences d'affichage seulement */ } }
+};
+function pad(n) { return String(n).padStart(2, '0'); }
+function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function parseISO(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function mondayOf(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+function isoWeekKey(d) {
+  const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dow = x.getUTCDay() || 7;
+  x.setUTCDate(x.getUTCDate() + 4 - dow);
+  const y = x.getUTCFullYear();
+  const w = Math.ceil((((x - Date.UTC(y, 0, 1)) / 864e5) + 1) / 7);
+  return y + '-W' + pad(w);
+}
+function weekNum(key) { return parseInt(key.split('-W')[1], 10); }
+function fmtDate(d, opts) { return new Intl.DateTimeFormat(locale(), opts || { year: 'numeric', month: 'short', day: 'numeric' }).format(d); }
+function fmtStamp(iso) { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? fmtDate(d, { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; }
+function fmtDay(iso) { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? fmtDate(d) : ''; }
+const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const stamp = v => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v) && !isNaN(Date.parse(v))) ? new Date(Date.parse(v)).toISOString() : '';
+const pick = (v, list, fb) => (list.indexOf(v) >= 0 ? v : fb);
+const ID_RE = /^[A-Za-z0-9-]{3,20}$/, EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, PROGRAM_RE = /^[A-Z0-9]{3}\.[A-Z0-9]{2}$/, WEEK_RE = /^\d{4}-W\d{2}$/;
+const STATUSES = ['identified', 'applied', 'replied', 'interview', 'offer', 'accepted', 'rejected', 'withdrawn'];
+const EVENT_KINDS = ['applied', 'reply', 'interview', 'offer', 'accepted', 'rejection', 'withdrawn', 'followup'];
+const RESPONSE_KINDS = ['reply', 'interview', 'offer', 'accepted', 'rejection'];
+const APPLIED_STATUSES = ['applied', 'replied', 'interview', 'offer', 'accepted'];
+let toastTimer;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 3800); }
+
+/* ============================================================
+   État (en mémoire seulement)
+   ============================================================ */
+let records = new Map();          // clé -> enregistrement
+let dupes = [];                   // {file, id, reason}
+let rejects = [];                 // {file, reason}
+const cfg = { asOf: '', start: '', group: 'profile' };
+const ui = { q: '', group: '', status: '', sort: { key: 'status', dir: 1 } };
+let EV = [];                      // enregistrements évalués (selon cfg)
+let CTX = null;                   // contexte de calcul : now, startMon, curKey
+
+/* ── Lecture et normalisation d'un fichier ─────────────────── */
+function normalize(raw, file) {
+  const s = raw.state, p = (s.profile && typeof s.profile === 'object') ? s.profile : {};
+  const id = str(p.studentId, 20), email = str(p.email, 160), program = str(p.program, 6).toUpperCase();
+  const flagsOf = o => {
+    const kinds = new Set(o.events.map(e => e.kind)), st = o.status;
+    return {
+      applied: !!o.appliedOn || kinds.has('applied') || APPLIED_STATUSES.indexOf(st) >= 0,
+      replied: RESPONSE_KINDS.some(k => kinds.has(k)) || ['replied', 'interview', 'offer', 'accepted', 'rejected'].indexOf(st) >= 0,
+      interview: kinds.has('interview') || ['interview', 'offer', 'accepted'].indexOf(st) >= 0,
+      offer: kinds.has('offer') || kinds.has('accepted') || st === 'offer' || st === 'accepted'
+    };
+  };
+  const opps = (Array.isArray(s.opps) ? s.opps : []).slice(0, CONFIG.maxOpps).map(o => {
+    o = o && typeof o === 'object' ? o : {};
+    const events = (Array.isArray(o.events) ? o.events : []).slice(0, 100).map(e => ({ kind: pick(e && e.kind, EVENT_KINDS, 'followup') }));
+    const lead = { org: str(o.org, 160), role: str(o.role, 160), status: pick(o.status, STATUSES, 'identified'), appliedOn: str(o.appliedOn, 10), events: events,
+      createdAt: stamp(o.createdAt), updatedAt: stamp(o.updatedAt) };
+    const f = flagsOf(lead);
+    lead.applied = f.applied; lead.replied = f.replied; lead.interview = f.interview; lead.offer = f.offer;
+    lead.appliedAt = f.applied ? (stamp(o.appliedAt) || lead.updatedAt || lead.createdAt) : '';
+    lead.repliedAt = f.replied ? (stamp(o.repliedAt) || lead.updatedAt || lead.createdAt) : '';
+    return lead;
+  });
+  const weeks = {};
+  if (s.weeks && typeof s.weeks === 'object') Object.keys(s.weeks).filter(k => WEEK_RE.test(k)).slice(0, 120).forEach(k => {
+    const w = s.weeks[k] && typeof s.weeks[k] === 'object' ? s.weeks[k] : {};
+    weeks[k] = { touchedAt: stamp(w.touchedAt), noChangeAt: stamp(w.noChangeAt), exportedAt: stamp(w.exportedAt), uploadedAt: stamp(w.uploadedAt) };
+  });
+  let outcome = null;
+  if (s.outcome && typeof s.outcome === 'object' && ['internship', 'hub'].indexOf(s.outcome.type) >= 0) {
+    const o = s.outcome;
+    outcome = { type: o.type, decidedAt: stamp(o.decidedAt), company: str(o.company, 160), supervisorName: str(o.supervisorName, 160), supervisorEmail: str(o.supervisorEmail, 160),
+      tasks: (Array.isArray(o.tasks) ? o.tasks : []).slice(0, 6).map(x => str(x, 300)).filter(Boolean), exportedAt: stamp(o.exportedAt), uploadedAt: stamp(o.uploadedAt) };
+  }
+  const log = (Array.isArray(s.log) ? s.log : []).slice(-1000).map(x => stamp(x && x.at)).filter(Boolean);
+  const stamps = [];
+  opps.forEach(o => stamps.push(o.createdAt, o.updatedAt, o.appliedAt, o.repliedAt));
+  Object.keys(weeks).forEach(k => stamps.push(weeks[k].touchedAt, weeks[k].exportedAt, weeks[k].uploadedAt));
+  if (outcome) stamps.push(outcome.decidedAt, outcome.exportedAt);
+  stamps.push(stamp(p.createdAt), stamp(raw.exportedAt)); log.forEach(x => stamps.push(x));
+  const maxStamp = stamps.filter(Boolean).sort().pop() || '';
+  const exportedAt = [stamp(raw.exportedAt), outcome && outcome.exportedAt].concat(Object.keys(weeks).map(k => weeks[k].exportedAt)).filter(Boolean).sort().pop() || '';
+  return {
+    key: ID_RE.test(id) ? id : 'file:' + file.name,
+    id: id, email: email, program: program,
+    idOk: ID_RE.test(id), emailOk: EMAIL_RE.test(email), programOk: PROGRAM_RE.test(program),
+    createdAt: stamp(p.createdAt), kind: raw.kind === 'final' ? 'final' : 'weekly',
+    opps: opps, weeks: weeks, outcome: outcome, exempt: (Array.isArray(s.exempt) ? s.exempt : []).filter(k => typeof k === 'string' && WEEK_RE.test(k)).slice(0, 120),
+    exportedAt: exportedAt, lastEditAt: log.slice().sort().pop() || maxStamp, maxStamp: maxStamp,
+    file: { name: file.name, mod: file.lastModified || 0, size: file.size }, extraFlags: []
+  };
+}
+
+async function ingestFiles(fileList, replace) {
+  const files = Array.from(fileList).filter(f => /\.json$/i.test(f.name) || f.type === 'application/json').slice(0, CONFIG.maxFiles);
+  if (!files.length) { toast(t('dz.none')); return; }
+  if (replace) { records = new Map(); dupes = []; rejects = []; }
+  let ok = 0, dup = 0, bad = 0;
+  for (const f of files) {
+    if (f.size > CONFIG.maxFileBytes) { rejects.push({ file: f.name, reason: 'size' }); bad++; continue; }
+    let txt;
+    try { txt = await f.text(); } catch (e) { rejects.push({ file: f.name, reason: 'read' }); bad++; continue; }
+    let raw;
+    try { raw = JSON.parse(txt); } catch (e) { rejects.push({ file: f.name, reason: 'json' }); bad++; continue; }
+    if (!raw || typeof raw !== 'object' || raw.app !== CONFIG.appId) { rejects.push({ file: f.name, reason: 'app' }); bad++; continue; }
+    if (!raw.state || typeof raw.state !== 'object') { rejects.push({ file: f.name, reason: 'state' }); bad++; continue; }
+    const rec = normalize(raw, f);
+    const prev = records.get(rec.key);
+    if (prev) {
+      const sameFile = prev.file.name === rec.file.name;
+      const newer = (rec.exportedAt || '') >= (prev.exportedAt || '');
+      const emailDiffers = prev.email && rec.email && prev.email.toLowerCase() !== rec.email.toLowerCase();
+      if (newer) { dupes.push({ file: prev.file.name, id: prev.id, reason: 'replaced', by: rec.file.name }); rec.extraFlags = prev.extraFlags.concat(emailDiffers ? ['dup'] : []); records.set(rec.key, rec); }
+      else { dupes.push({ file: rec.file.name, id: rec.id, reason: 'older', by: prev.file.name }); if (emailDiffers && prev.extraFlags.indexOf('dup') < 0) prev.extraFlags.push('dup'); }
+      dup++; void sameFile;
+    } else { records.set(rec.key, rec); }
+    ok++;
+  }
+  toast(t('dz.loaded', { n: files.length, ok: ok - dup, dup: dup, bad: bad }));
+  recompute(); renderAll();
+}
+
+async function filesFromDrop(dt) {
+  const out = [];
+  const walk = async entry => {
+    if (!entry) return;
+    if (entry.isFile) { await new Promise(res => entry.file(f => { out.push(f); res(); }, res)); }
+    else if (entry.isDirectory) {
+      const rd = entry.createReader();
+      for (;;) {
+        const batch = await new Promise(res => rd.readEntries(res, () => res([])));
+        if (!batch.length) break;
+        for (const e of batch) await walk(e);
+      }
+    }
+  };
+  const items = dt.items ? Array.from(dt.items) : [];
+  if (items.length && items[0].webkitGetAsEntry) {
+    const entries = items.map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+    for (const e of entries) await walk(e);
+    return out;
+  }
+  return Array.from(dt.files || []);
+}
+
+/* ============================================================
+   Évaluation : retards, totaux, chronologie
+   ============================================================ */
+function nowDate() { if (cfg.asOf) { const d = parseISO(cfg.asOf); if (d) { d.setHours(12, 0, 0, 0); return d; } } return new Date(); }
+function defaultStart(now) {
+  const y = now.getMonth() <= 7 ? now.getFullYear() : now.getFullYear() + 1;
+  return mondayOf(new Date(y, 0, 4));   // la semaine ISO 1 contient toujours le 4 janvier
+}
+function startMonday(now) { const d = cfg.start ? parseISO(cfg.start) : null; return d ? mondayOf(d) : defaultStart(now); }
+
+function evaluate(rec) {
+  const now = CTX.now, curKey = CTX.curKey, curMon = mondayOf(now);
+  let from = new Date(CTX.startMon);
+  const created = rec.createdAt ? new Date(rec.createdAt) : null;
+  if (created && !isNaN(created)) { const cm = mondayOf(created); if (cm > from) from = cm; }
+  const dec = rec.outcome && rec.outcome.decidedAt ? new Date(rec.outcome.decidedAt) : null;
+  const ow = dec && !isNaN(dec) ? isoWeekKey(dec) : '';
+  const weeks = [];
+  for (let m = new Date(from); m <= curMon; m.setDate(m.getDate() + 7)) {
+    const key = isoWeekKey(m), w = rec.weeks[key] || {};
+    const exempt = rec.exempt.indexOf(key) >= 0, after = !!(ow && key >= ow);
+    const s1 = !!(w.touchedAt || w.noChangeAt), s2 = !!w.exportedAt;
+    const ended = new Date(m.getFullYear(), CONFIG.endMonth, 0, 23, 59, 59) < m;
+    weeks.push({ key: key, monday: new Date(m), required: !exempt && !after && !ended, exempt: exempt, after: after, current: key === curKey,
+      submitted: s1 && s2, partial: s2 && !s1, exportedAt: w.exportedAt || '', uploadedAt: w.uploadedAt || '' });
+  }
+  const missed = weeks.filter(w => w.required && !w.current && !w.submitted);
+  const curW = weeks.find(w => w.current);
+  const oType = rec.outcome ? rec.outcome.type : '';
+  const done = !!rec.outcome;
+  const invalid = !rec.idOk || !rec.emailOk || !rec.programOk;
+  let status = oType === 'hub' ? 'hub' : done ? 'internship' : missed.length ? 'late' : (curW && curW.required && !curW.submitted ? 'pending' : 'ok');
+  if (invalid && !done && status === 'ok') status = 'ok';
+  const flags = rec.extraFlags.slice();
+  const unresolved = !done && CTX.over;   // après le 30 avril : un stage ou le pôle d'innovation est obligatoire
+  if (unresolved) flags.push('unresolved');
+  if (invalid) flags.push('invalid');
+  if (rec.idOk && rec.file.name.replace(/\.json$/i, '').replace(/\s*\(\d+\)$/, '') !== 'prep_' + rec.id) flags.push('name');
+  if (rec.maxStamp && Date.parse(rec.maxStamp) > Math.max(now.getTime(), Date.now()) + 864e5) flags.push('future');   // horloge déréglée ou fichier modifié
+  if (rec.outcome && rec.outcome.type === 'hub' && rec.outcome.decidedAt) { const m = new Date(rec.outcome.decidedAt).getMonth() + 1; if (CONFIG.hubMonths.indexOf(m) < 0) flags.push('hub'); }
+  const reqPast = weeks.filter(w => w.required && !w.current);
+  const sentAll = weeks.filter(w => w.required && w.submitted && !w.current).length;
+  const last = rec.exportedAt;
+  const lastMs = last ? Date.parse(last) : NaN;
+  const days = !isNaN(lastMs) ? Math.max(0, Math.floor((now.getTime() - lastMs) / 864e5)) : null;
+  const tot = { leads: rec.opps.length, applied: rec.opps.filter(o => o.applied).length, responses: rec.opps.filter(o => o.replied).length,
+    interviews: rec.opps.filter(o => o.interview).length, offers: rec.opps.filter(o => o.offer).length };
+  const grpProfile = rec.programOk ? rec.program : '—';
+  return Object.assign({ rec: rec, key: rec.key, unresolved: unresolved, placement: oType || 'searching', weeks: weeks, missed: missed, status: status, flags: flags, last: last, days: days, reqPast: reqPast.length, sentPast: sentAll,
+    group: cfg.group === 'program' ? (rec.programOk ? rec.program.slice(0, 3) : '—') : grpProfile, profile: grpProfile }, tot);
+}
+
+function recompute() {
+  const now = nowDate();
+  const sm = startMonday(now);
+  CTX = { now: now, curKey: isoWeekKey(now), startMon: sm, over: now > new Date(sm.getFullYear(), CONFIG.endMonth, 0, 23, 59, 59) };
+  const recs = Array.from(records.values());
+  EV = recs.map(evaluate);
+  // courriels partagés entre plusieurs numéros
+  const byEmail = {};
+  EV.forEach(e => { if (e.rec.emailOk) { const k = e.rec.email.toLowerCase(); (byEmail[k] = byEmail[k] || []).push(e); } });
+  Object.keys(byEmail).forEach(k => { if (byEmail[k].length > 1) byEmail[k].forEach(e => { if (e.flags.indexOf('shared') < 0) e.flags.push('shared'); }); });
+}
+
+const STATUS_ORDER = { late: 0, pending: 1, ok: 2, internship: 3, hub: 4 };
+const STUDENT_STATUSES = ['ok', 'pending', 'late', 'internship', 'hub'];
+function counts(list) {
+  const c = { n: list.length, ok: 0, pending: 0, late: 0, internship: 0, hub: 0, unresolved: 0, leads: 0, applied: 0, responses: 0, interviews: 0, offers: 0, reqPast: 0, sentPast: 0 };
+  list.forEach(e => { c[e.status]++; if (e.unresolved) c.unresolved++; c.leads += e.leads; c.applied += e.applied; c.responses += e.responses; c.interviews += e.interviews; c.offers += e.offers; c.reqPast += e.reqPast; c.sentPast += e.sentPast; });
+  return c;
+}
+function pct(a, b) { return b ? Math.round(100 * a / b) : null; }
+function fmtPct(a, b) { const p = pct(a, b); return p == null ? t('na') : p + ' %'; }
+function fmtNum(n) { return new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(n); }
+
+/* ── Chronologie (cumulative) ──────────────────────────────── */
+function cohortTimeline(list) {
+  const curMon = mondayOf(CTX.now);
+  let first = new Date(CTX.startMon);
+  const cap = new Date(curMon); cap.setDate(cap.getDate() - 7 * (CONFIG.maxChartWeeks - 1));
+  if (first < cap) first = cap;
+  const A = [], B = [], C = [];
+  list.forEach(e => e.rec.opps.forEach(o => {
+    if (o.createdAt) A.push(Date.parse(o.createdAt));
+    if (o.applied && o.appliedAt) B.push(Date.parse(o.appliedAt));
+    if (o.replied && o.repliedAt) C.push(Date.parse(o.repliedAt));
+  }));
+  // inclure les semaines précédant la date de début si des pistes existent avant
+  const all = A.concat(B, C).filter(n => !isNaN(n));
+  if (all.length) { const m = mondayOf(new Date(Math.min.apply(null, all))); if (m < first && m >= cap) first = m; }
+  const weeks = [];
+  const cnt = (arr, lim) => arr.filter(ms => ms < lim).length;
+  for (let m = new Date(first); m <= curMon; m.setDate(m.getDate() + 7)) {
+    const mon = new Date(m), next = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 7).getTime();
+    weeks.push({ key: isoWeekKey(mon), a: cnt(A, next), b: cnt(B, next), c: cnt(C, next) });
+  }
+  return weeks;
+}
+function timelineChart(weeks) {
+  const N = weeks.length, last = weeks[N - 1];
+  const SERIES = [['a', 'ch.a'], ['b', 'ch.b'], ['c', 'ch.c']];
+  const legend = '<div class="legend">' + SERIES.map(s => '<span class="legend-item"><span class="swatch swatch--' + s[0] + '"></span>' + esc(t(s[1])) + '</span>').join('') + '</div>';
+  if (!N || (!last.a && !last.b && !last.c)) return '<p class="text-muted">' + esc(t('ch.empty')) + '</p>' + legend;
+  const W = 640, H = 230, pl = 34, pr = 12, pt = 12, pb = 28, pw = W - pl - pr, ph = H - pt - pb;
+  const maxV = Math.max(1, last.a, last.b, last.c), step = maxV <= 5 ? 1 : Math.ceil(maxV / 5), top = Math.ceil(maxV / step) * step;
+  const X = i => N === 1 ? pl + pw / 2 : pl + i * pw / (N - 1), Y = v => pt + ph - v / top * ph;
+  let svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t('ch.aria', { a: last.a, b: last.b, c: last.c })) + '">';
+  for (let v = 0; v <= top; v += step) { const y = Y(v); svg += '<line class="grid" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '"/><text class="axis-label" x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '</text>'; }
+  const every = N > 24 ? 4 : (N > 12 ? 2 : 1);
+  weeks.forEach((w, i) => { if ((N - 1 - i) % every) return; svg += '<text class="axis-label' + (i === N - 1 ? ' current' : '') + '" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(t('ch.week', { n: weekNum(w.key) })) + '</text>'; });
+  SERIES.forEach(s => { svg += '<polyline class="line-' + s[0] + '" points="' + weeks.map((w, i) => X(i).toFixed(1) + ',' + Y(w[s[0]]).toFixed(1)).join(' ') + '"/>'; });
+  SERIES.forEach(s => weeks.forEach((w, i) => { if (i === 0 || w[s[0]] !== weeks[i - 1][s[0]] || i === N - 1) svg += '<circle class="dot-' + s[0] + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(w[s[0]]).toFixed(1) + '" r="3.2"/>'; }));
+  svg += '</svg>';
+  const rows = weeks.map(w => '<tr><td>' + esc(t('ch.week', { n: weekNum(w.key) })) + '</td><td class="num">' + w.a + '</td><td class="num">' + w.b + '</td><td class="num">' + w.c + '</td></tr>').join('');
+  return svg + legend + '<p class="card-hint" style="margin-top:var(--sp-3)">' + esc(t('ch.note')) + '</p>' +
+    '<details class="chart-data"><summary>' + esc(t('ch.data')) + '</summary><div class="table-wrap" style="margin-top:var(--sp-2)"><table class="data-table"><thead><tr><th>' + esc(t('tbl.week')) + '</th><th class="num">' + esc(t('ch.a')) + '</th><th class="num">' + esc(t('ch.b')) + '</th><th class="num">' + esc(t('ch.c')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>';
+}
+function submissionsData(list) {
+  const out = {};
+  list.forEach(e => e.weeks.forEach(w => {
+    if (!w.required) return;
+    const o = out[w.key] = out[w.key] || { key: w.key, need: 0, sent: 0, cur: w.current };
+    o.need++; if (w.submitted) o.sent++;
+  }));
+  return Object.keys(out).sort().slice(-CONFIG.maxChartWeeks).map(k => out[k]);
+}
+function submissionsChart(data) {
+  if (!data.length) return '<p class="text-muted">' + esc(t('ch.empty')) + '</p>';
+  const N = data.length, W = 640, H = 230, pl = 34, pr = 12, pt = 12, pb = 28, pw = W - pl - pr, ph = H - pt - pb;
+  const maxV = Math.max(1, ...data.map(d => d.need)), step = maxV <= 5 ? 1 : Math.ceil(maxV / 5), top = Math.ceil(maxV / step) * step;
+  const Y = v => pt + ph - v / top * ph, bw = Math.min(28, pw / N * 0.7), cx = i => pl + (i + 0.5) * pw / N;
+  const last = data[N - 1];
+  let svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t('ch.subsAria', { sent: last.sent, need: last.need })) + '">';
+  for (let v = 0; v <= top; v += step) { const y = Y(v); svg += '<line class="grid" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '"/><text class="axis-label" x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '</text>'; }
+  const every = N > 24 ? 4 : (N > 12 ? 2 : 1);
+  data.forEach((d, i) => {
+    svg += '<rect class="bar-need" x="' + (cx(i) - bw / 2).toFixed(1) + '" y="' + Y(d.need).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (ph - (Y(d.need) - pt)).toFixed(1) + '" rx="2"/>';
+    svg += '<rect class="bar-sent" x="' + (cx(i) - bw / 2).toFixed(1) + '" y="' + Y(d.sent).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (ph - (Y(d.sent) - pt)).toFixed(1) + '" rx="2"/>';
+    if ((N - 1 - i) % every === 0) svg += '<text class="axis-label' + (i === N - 1 ? ' current' : '') + '" x="' + cx(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(t('ch.week', { n: weekNum(d.key) })) + '</text>';
+  });
+  svg += '</svg>';
+  const legend = '<div class="legend"><span class="legend-item"><span class="swatch swatch--need"></span>' + esc(t('ch.need')) + '</span><span class="legend-item"><span class="swatch swatch--sent"></span>' + esc(t('ch.sent')) + '</span></div>';
+  const rows = data.map(d => '<tr><td>' + esc(t('ch.week', { n: weekNum(d.key) })) + '</td><td class="num">' + d.sent + '</td><td class="num">' + d.need + '</td></tr>').join('');
+  return svg + legend + '<p class="card-hint" style="margin-top:var(--sp-3)">' + esc(t('ch.subsNote')) + '</p>' +
+    '<details class="chart-data"><summary>' + esc(t('ch.data')) + '</summary><div class="table-wrap" style="margin-top:var(--sp-2)"><table class="data-table"><thead><tr><th>' + esc(t('tbl.week')) + '</th><th class="num">' + esc(t('tbl.sent')) + '</th><th class="num">' + esc(t('tbl.need')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>';
+}
+
+/* ============================================================
+   Rendu
+   ============================================================ */
+function statusTag(s) { const cls = { ok: 'tag--ok', pending: 'tag--warn', late: 'tag--bad', internship: 'tag--ok', hub: 'tag--muted' }[s] || 'tag--muted'; return '<span class="tag ' + cls + '">' + esc(t('status.' + s)) + '</span>'; }
+function pipe(c) {
+  const seg = STUDENT_STATUSES.filter(k => c[k]).map(k => '<i class="st-' + k + '" style="flex:' + c[k] + '" title="' + esc(t('status.' + k) + ' : ' + c[k]) + '"></i>').join('');
+  return '<div class="mini-pipe" role="img" aria-label="' + esc(STUDENT_STATUSES.map(k => t('status.' + k) + ' ' + c[k]).join(', ')) + '">' + seg + '</div>';
+}
+function lateWeeksLabel(e) { return e.missed.map(w => t('ch.week', { n: weekNum(w.key) })).join(', '); }
+
+function renderOverview() {
+  const body = $('#ov-body');
+  $('#ov-sub').textContent = EV.length ? t('ov.sub', { date: fmtDate(CTX.now, { year: 'numeric', month: 'long', day: 'numeric' }), week: weekNum(CTX.curKey), start: fmtDate(CTX.startMon, { year: 'numeric', month: 'long', day: 'numeric' }) }) : '';
+  if (!EV.length) { body.innerHTML = '<div class="card empty-state"><div class="empty-icon" aria-hidden="true">📊</div><h3>' + esc(t('ov.empty')) + '</h3><p>' + esc(t('ov.emptyHint')) + '</p></div>'; return; }
+  const c = counts(EV), tile = (v, l, sub, cls) => '<div class="stat-tile' + (cls ? ' ' + cls : '') + '"><div class="stat-val">' + v + '</div><div class="stat-label">' + esc(l) + '</div>' + (sub ? '<div class="stat-sub">' + esc(sub) + '</div>' : '') + '</div>';
+  const per = k => t('kpi.perStudent', { n: fmtNum(c.n ? c[k] / c.n : 0) });
+  const searching = c.ok + c.pending + c.late, over = CTX.over;
+  const kpiP = '<h2 class="section-title">' + esc(t('ov.placement')) + '</h2><div class="stat-grid">' + tile(c.n, t('kpi.students')) +
+    tile(searching, t('kpi.searching'), over && searching ? t('kpi.overdue') : t('kpi.ofStudents', { pct: fmtPct(searching, c.n) }), over && searching ? 'is-alert' : '') +
+    tile(c.internship, t('kpi.internship'), t('kpi.ofStudents', { pct: fmtPct(c.internship, c.n) })) + tile(c.hub, t('kpi.hub'), t('kpi.ofStudents', { pct: fmtPct(c.hub, c.n) })) + '</div>';
+  const alertP = over ? (searching
+    ? '<div class="alert alert--error" style="margin-top:var(--sp-4)"><span class="alert-icon" aria-hidden="true">⚠</span><div class="alert-body"><strong>' + esc(t('ov.alertOver', { n: searching })) + '</strong></div><a class="btn btn--primary btn--sm" href="#late">' + esc(t('ov.alertOverCta')) + '</a></div>'
+    : '<div class="alert alert--success" style="margin-top:var(--sp-4)"><span class="alert-icon" aria-hidden="true">✓</span><div class="alert-body"><strong>' + esc(t('ov.allPlaced')) + '</strong></div></div>') : '';
+  const kpis1 = kpiP + alertP + '<h2 class="section-title">' + esc(t('ov.weekly')) + '</h2><div class="stat-grid">' + tile(c.ok, t('kpi.ok')) + tile(c.pending, t('kpi.pending')) + tile(c.late, t('kpi.late')) + tile(fmtPct(c.sentPast, c.reqPast), t('kpi.rate'), t('kpi.rateSub')) + '</div>';
+  const kpis2 = '<h2 class="section-title">' + esc(t('ov.activity')) + '</h2><div class="stat-grid">' + tile(c.leads, t('kpi.leads'), per('leads')) + tile(c.applied, t('kpi.applied'), per('applied')) + tile(c.responses, t('kpi.responses'), per('responses')) + tile(c.interviews, t('kpi.interviews'), per('interviews')) + tile(c.offers, t('kpi.offers'), per('offers')) + '</div>';
+  const groups = {};
+  EV.forEach(e => (groups[e.group] = groups[e.group] || []).push(e));
+  const gkeys = Object.keys(groups).sort();
+  const rows = gkeys.map(g => {
+    const k = counts(groups[g]);
+    return '<tr class="row-click" data-group="' + esc(g) + '" tabindex="0"><td data-l="' + esc(t('col.group')) + '"><strong>' + esc(g) + '</strong></td><td class="num" data-l="' + esc(t('col.n')) + '">' + k.n + '</td><td data-l="' + esc(t('col.status')) + '">' + pipe(k) + '</td>' +
+      '<td class="num" data-l="' + esc(t('col.searching')) + '">' + (k.ok + k.pending + k.late) + '</td><td class="num" data-l="' + esc(t('col.internship')) + '">' + k.internship + '</td><td class="num" data-l="' + esc(t('col.hub')) + '">' + k.hub + '</td>' +
+      '<td class="num" data-l="' + esc(t('col.late')) + '">' + k.late + '</td><td class="num" data-l="' + esc(t('col.rate')) + '">' + fmtPct(k.sentPast, k.reqPast) + '</td>' +
+      '<td class="num" data-l="' + esc(t('col.leads')) + '">' + k.leads + '</td><td class="num" data-l="' + esc(t('col.applied')) + '">' + k.applied + '</td><td class="num" data-l="' + esc(t('col.responses')) + '">' + k.responses + '</td></tr>';
+  }).join('');
+  const L = k => ' data-l="' + esc(t(k)) + '"';
+  const total = '<tr><td' + L('col.group') + '><strong>Total</strong></td><td class="num"' + L('col.n') + '>' + c.n + '</td><td' + L('col.status') + '>' + pipe(c) + '</td><td class="num"' + L('col.searching') + '>' + searching + '</td><td class="num"' + L('col.internship') + '>' + c.internship + '</td><td class="num"' + L('col.hub') + '>' + c.hub + '</td><td class="num"' + L('col.late') + '>' + c.late + '</td><td class="num"' + L('col.rate') + '>' + fmtPct(c.sentPast, c.reqPast) + '</td><td class="num"' + L('col.leads') + '>' + c.leads + '</td><td class="num"' + L('col.applied') + '>' + c.applied + '</td><td class="num"' + L('col.responses') + '>' + c.responses + '</td></tr>';
+  const legend = '<div class="legend">' + STUDENT_STATUSES.map(k => '<span class="legend-item"><span class="swatch st-' + k + '"></span>' + esc(t('status.' + k)) + '</span>').join('') + '</div>';
+  const table = '<h2 class="section-title">' + esc(t('prog.title', { by: t(cfg.group === 'program' ? 'prog.byProgram' : 'prog.byProfile') })) + '</h2>' +
+    '<div class="table-wrap"><table class="data-table" id="tbl-groups"><thead><tr><th>' + esc(t('col.group')) + '</th><th class="num">' + esc(t('col.n')) + '</th><th>' + esc(t('col.status')) + '</th><th class="num">' + esc(t('col.searching')) + '</th><th class="num">' + esc(t('col.internship')) + '</th><th class="num">' + esc(t('col.hub')) + '</th><th class="num">' + esc(t('col.late')) + '</th><th class="num">' + esc(t('col.rate')) + '</th><th class="num">' + esc(t('col.leads')) + '</th><th class="num">' + esc(t('col.applied')) + '</th><th class="num">' + esc(t('col.responses')) + '</th></tr></thead><tbody>' + rows + total + '</tbody></table></div>' + legend;
+  const charts = '<div class="dash-grid" style="margin-top:var(--sp-6)"><div class="card"><h2 class="card-title">' + esc(t('ch.timeline')) + '</h2><div id="ch-timeline">' + timelineChart(cohortTimeline(EV)) + '</div></div>' +
+    '<div class="card"><h2 class="card-title">' + esc(t('ch.subs')) + '</h2><div id="ch-subs">' + submissionsChart(submissionsData(EV)) + '</div></div></div>';
+  body.innerHTML = kpis1 + kpis2 + table + charts;
+}
+
+function filteredList() {
+  const q = ui.q.trim().toLowerCase();
+  let list = EV.filter(e => (!ui.group || e.profile === ui.group || e.group === ui.group) && (!ui.status || (ui.status === 'searching' ? e.placement === 'searching' : e.status === ui.status)) &&
+    (!q || e.rec.id.toLowerCase().indexOf(q) >= 0 || e.rec.email.toLowerCase().indexOf(q) >= 0));
+  const { key, dir } = ui.sort;
+  const val = e => ({ id: e.rec.id.toLowerCase(), program: e.profile, status: STATUS_ORDER[e.status], leads: e.leads, applied: e.applied, responses: e.responses, last: e.last || '', missed: e.missed.length, days: e.days == null ? -1 : e.days }[key]);
+  list.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : a.rec.id.localeCompare(b.rec.id)) * dir; });
+  return list;
+}
+function groupOptions() {
+  const keys = Array.from(new Set(EV.map(e => cfg.group === 'program' ? e.group : e.profile))).sort();
+  return [{ v: '', l: t(cfg.group === 'program' ? 'flt.allPrograms' : 'flt.allGroups') }].concat(keys.map(k => ({ v: k, l: k })));
+}
+function fillSelect(sel, items, value) { sel.innerHTML = items.map(i => '<option value="' + esc(i.v) + '">' + esc(i.l) + '</option>').join(''); sel.value = items.some(i => i.v === value) ? value : items[0].v; }
+function renderStudents() {
+  fillSelect($('#flt-group'), groupOptions(), ui.group); ui.group = $('#flt-group').value;
+  fillSelect($('#flt-status'), [{ v: '', l: t('flt.allStatus') }, { v: 'searching', l: t('flt.searching') }].concat(['late', 'pending', 'ok', 'internship', 'hub'].map(k => ({ v: k, l: t('status.' + k) }))), ui.status); ui.status = $('#flt-status').value;
+  const list = filteredList();
+  $('#st-sub').textContent = EV.length ? t('st.sub', { shown: list.length, total: EV.length }) : '';
+  $('#btn-csv').disabled = !list.length;
+  if (!EV.length) { $('#st-body').innerHTML = '<div class="card empty-state"><div class="empty-icon" aria-hidden="true">👥</div><h3>' + esc(t('st.none')) + '</h3><p>' + esc(t('ov.emptyHint')) + '</p></div>'; return; }
+  if (!list.length) { $('#st-body').innerHTML = '<div class="card empty-state"><h3>' + esc(t('st.empty')) + '</h3></div>'; return; }
+  const cols = [['id', 'col.id', ''], ['program', 'col.program', ''], ['status', 'col.statusOne', ''], ['leads', 'col.leads', 'num'], ['applied', 'col.applied', 'num'], ['responses', 'col.responses', 'num'], ['last', 'col.last', ''], ['missed', 'col.missed', 'num']];
+  const th = cols.map(c => { const on = ui.sort.key === c[0]; return '<th class="' + c[2] + '"' + (on ? ' aria-sort="' + (ui.sort.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" class="th-btn" data-sort="' + c[0] + '"><span>' + esc(t(c[1])) + '</span><span class="arr" aria-hidden="true"></span></button></th>'; }).join('');
+  const rows = list.map(e => {
+    const fl = e.flags.length ? ' <span title="' + esc(e.flags.map(f => t('flag.' + f)).join(' · ')) + '" aria-label="' + esc(e.flags.map(f => t('flag.' + f)).join(', ')) + '">⚠</span>' : '';
+    return '<tr class="row-click" data-key="' + esc(e.key) + '" tabindex="0"><td class="id-cell" data-l="' + esc(t('col.id')) + '"><strong>' + esc(e.rec.id || e.rec.file.name) + fl + '</strong><span>' + esc(e.rec.email) + '</span></td>' +
+      '<td data-l="' + esc(t('col.program')) + '">' + esc(e.profile) + '</td><td data-l="' + esc(t('col.statusOne')) + '">' + statusTag(e.status) + '</td>' +
+      '<td class="num" data-l="' + esc(t('col.leads')) + '">' + e.leads + '</td><td class="num" data-l="' + esc(t('col.applied')) + '">' + e.applied + '</td><td class="num" data-l="' + esc(t('col.responses')) + '">' + e.responses + '</td>' +
+      '<td data-l="' + esc(t('col.last')) + '">' + esc(e.last ? fmtDay(e.last) : t('na')) + '</td><td class="num" data-l="' + esc(t('col.missed')) + '">' + (e.missed.length ? esc(lateWeeksLabel(e)) : '0') + '</td></tr>';
+  }).join('');
+  $('#st-body').innerHTML = '<div class="table-wrap"><table class="data-table" id="tbl-students"><thead><tr>' + th + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+function emailsOf(list) { return Array.from(new Set(list.map(e => e.rec.email).filter(x => EMAIL_RE.test(x)))); }
+function lateTable(list, showMissed) {
+  const rows = list.map(e => '<tr class="row-click" data-key="' + esc(e.key) + '" tabindex="0"><td class="id-cell" data-l="' + esc(t('col.id')) + '"><strong>' + esc(e.rec.id) + '</strong><span>' + esc(e.rec.email) + '</span></td><td data-l="' + esc(t('col.program')) + '">' + esc(e.profile) + '</td>' +
+    (showMissed ? '<td data-l="' + esc(t('lt.missed')) + '">' + esc(lateWeeksLabel(e)) + ' <span class="text-muted">(' + e.missed.length + ')</span></td>' : '') +
+    '<td data-l="' + esc(t('col.last')) + '">' + esc(e.last ? fmtDay(e.last) : t('lt.never')) + '</td><td class="num" data-l="' + esc(t('col.days')) + '">' + (e.days == null ? esc(t('na')) : esc(t('lt.since', { d: e.days }))) + '</td></tr>').join('');
+  return '<div class="table-wrap"><table class="data-table"><thead><tr><th>' + esc(t('col.id')) + '</th><th>' + esc(t('col.program')) + '</th>' + (showMissed ? '<th>' + esc(t('lt.missed')) + '</th>' : '') + '<th>' + esc(t('col.last')) + '</th><th class="num">' + esc(t('col.days')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+function actionsFor(list, id) {
+  const n = emailsOf(list).length;
+  return '<div class="btn-row" style="margin-bottom:var(--sp-3)"><button type="button" class="btn btn--secondary btn--sm" data-action="copy-emails" data-set="' + id + '"' + (n ? '' : ' disabled') + '>' + esc(t('lt.copy')) + ' (' + n + ')</button>' +
+    '<a class="btn btn--secondary btn--sm" data-action="mail" data-set="' + id + '" href="#late" role="button"' + (n ? '' : ' aria-disabled="true"') + '>' + esc(t('lt.mail')) + '</a></div>';
+}
+function renderLate() {
+  const late = EV.filter(e => e.status === 'late').sort((a, b) => b.missed.length - a.missed.length || (b.days == null ? 1e9 : b.days) - (a.days == null ? 1e9 : a.days) || a.rec.id.localeCompare(b.rec.id));
+  const pending = EV.filter(e => e.status === 'pending').sort((a, b) => a.rec.id.localeCompare(b.rec.id));
+  $('#lt-sub').textContent = EV.length ? t('lt.sub', { n: late.length }) : '';
+  if (!EV.length) { $('#lt-body').innerHTML = '<div class="card empty-state"><div class="empty-icon" aria-hidden="true">⏰</div><h3>' + esc(t('st.none')) + '</h3><p>' + esc(t('ov.emptyHint')) + '</p></div>'; return; }
+  const unres = EV.filter(e => e.unresolved).sort((a, b) => a.rec.id.localeCompare(b.rec.id));
+  let h = '';
+  if (unres.length) h += '<h2 class="section-title">' + esc(t('lt.unresolvedTitle', { n: unres.length })) + '</h2><p class="card-hint">' + esc(t('lt.unresolvedHint')) + '</p>' + actionsFor(unres, 'unresolved') + lateTable(unres, false) + '<div style="height:var(--sp-8)"></div>';
+  h += '<h2 class="section-title">' + esc(t('lt.lateTitle', { n: late.length })) + '</h2>';
+  h += late.length ? actionsFor(late, 'late') + lateTable(late, true) : '<div class="alert alert--success"><span class="alert-icon" aria-hidden="true">✓</span><div class="alert-body"><p>' + esc(t('lt.noneLate')) + '</p></div></div>';
+  if (pending.length) h += '<h2 class="section-title" style="margin-top:var(--sp-8)">' + esc(t('lt.pendingTitle', { n: pending.length })) + '</h2>' + actionsFor(pending, 'pending') + lateTable(pending, false);
+  $('#lt-body').innerHTML = h;
+}
+
+function renderFiles() {
+  const okList = Array.from(records.values());
+  $('#fl-sub').textContent = (okList.length || dupes.length || rejects.length) ? t('fl.sub', { ok: okList.length, dup: dupes.length, bad: rejects.length }) : '';
+  if (!okList.length && !dupes.length && !rejects.length) { $('#fl-body').innerHTML = '<div class="card empty-state"><div class="empty-icon" aria-hidden="true">📁</div><h3>' + esc(t('fl.none')) + '</h3><p>' + esc(t('ov.emptyHint')) + '</p></div>'; return; }
+  const reason = r => t('fl.r.' + r);
+  let h = '<h2 class="section-title">' + esc(t('fl.ok')) + ' (' + okList.length + ')</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>' + esc(t('fl.col.file')) + '</th><th>' + esc(t('fl.col.id')) + '</th><th>' + esc(t('fl.col.exported')) + '</th><th>' + esc(t('fl.col.mod')) + '</th><th>' + esc(t('fl.col.flags')) + '</th></tr></thead><tbody>' +
+    EV.slice().sort((a, b) => a.rec.file.name.localeCompare(b.rec.file.name)).map(e => '<tr class="row-click" data-key="' + esc(e.key) + '" tabindex="0"><td data-l="' + esc(t('fl.col.file')) + '">' + esc(e.rec.file.name) + '</td><td data-l="' + esc(t('fl.col.id')) + '">' + esc(e.rec.id) + '</td><td data-l="' + esc(t('fl.col.exported')) + '">' + esc(fmtStamp(e.last) || t('na')) + '</td><td data-l="' + esc(t('fl.col.mod')) + '">' + esc(e.rec.file.mod ? fmtStamp(new Date(e.rec.file.mod).toISOString()) : t('na')) + '</td><td data-l="' + esc(t('fl.col.flags')) + '">' +
+      (e.flags.length ? e.flags.map(f => '<span class="tag tag--warn" title="' + esc(f === 'name' ? t('flag.name.tip') : '') + '">' + esc(t('flag.' + f)) + '</span>').join(' ') : '') + '</td></tr>').join('') + '</tbody></table></div>';
+  if (dupes.length) h += '<h2 class="section-title" style="margin-top:var(--sp-8)">' + esc(t('fl.dup')) + ' (' + dupes.length + ')</h2><ul class="rej-list">' + dupes.map(d => '<li><strong>' + esc(d.file) + '</strong> (' + esc(d.id) + ') — ' + esc(d.reason === 'older' ? t('fl.reasonOlder', { file: d.by }) : t('fl.reasonReplaced', { file: d.by })) + '</li>').join('') + '</ul>';
+  if (rejects.length) h += '<h2 class="section-title" style="margin-top:var(--sp-8)">' + esc(t('fl.bad')) + ' (' + rejects.length + ')</h2><ul class="rej-list">' + rejects.map(r => '<li><strong>' + esc(r.file) + '</strong> — ' + esc(reason(r.reason)) + '</li>').join('') + '</ul>';
+  $('#fl-body').innerHTML = h;
+}
+
+/* ── Fiche d'un·e étudiant·e ───────────────────────────────── */
+let lastFocus = null;
+function openStudent(key) {
+  const e = EV.find(x => x.key === key); if (!e) return;
+  const r = e.rec; lastFocus = document.activeElement;
+  $('#stu-title').textContent = (r.id || r.file.name) + ' · ' + e.profile;
+  const cells = e.weeks.map(w => {
+    const cls = !w.required ? 'skip' : w.submitted ? 'ok' : w.current ? 'cur' : 'miss';
+    const lab = !w.required ? t('det.skip') : w.submitted ? t('det.ok') : w.current ? t('det.open') : (w.partial ? t('det.partial') : t('det.miss'));
+    const tip = w.exportedAt ? fmtStamp(w.exportedAt) + (w.uploadedAt ? ' · ' + t('det.upload') : '') : '';
+    return '<div class="wcell ' + cls + '" title="' + esc(tip) + '"><b>' + esc(t('det.week', { n: weekNum(w.key) })) + '</b>' + esc(lab) + '</div>';
+  }).join('');
+  const o = r.outcome;
+  const outcome = o ? '<dl class="kv"><dt>' + esc(t('det.outcome')) + '</dt><dd>' + esc(t(o.type === 'hub' ? 'det.hub' : 'det.internship')) + '</dd><dt>' + esc(t('det.decided')) + '</dt><dd>' + esc(fmtStamp(o.decidedAt)) + '</dd>' +
+    (o.type === 'internship' ? '<dt>' + esc(t('det.company')) + '</dt><dd>' + esc(o.company) + '</dd><dt>' + esc(t('det.supervisor')) + '</dt><dd>' + esc(o.supervisorName) + (o.supervisorEmail ? ' · ' + esc(o.supervisorEmail) : '') + '</dd><dt>' + esc(t('det.tasks')) + '</dt><dd><ol style="margin:0;padding-left:2rem">' + o.tasks.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></dd>' : '') + '</dl>'
+    : '<p class="text-muted">' + esc(t('det.noOutcome')) + '</p>';
+  const leads = r.opps.slice(0, 100).map(l => '<tr><td>' + esc(l.org) + '</td><td>' + esc(l.role) + '</td><td>' + esc(t('lead.st.' + l.status)) + '</td></tr>').join('');
+  const flags = e.flags.length ? '<div class="flag-list">' + e.flags.map(f => '<span class="tag tag--warn">' + esc(t('flag.' + f)) + '</span>').join('') + '</div>' : '';
+  const modTxt = r.file.mod ? fmtStamp(new Date(r.file.mod).toISOString()) : t('na');
+  $('#stu-body').innerHTML =
+    '<div style="display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center">' + statusTag(e.status) + (e.missed.length ? '<span class="text-muted">' + esc(t('lt.missed')) + ' : ' + esc(lateWeeksLabel(e)) + '</span>' : '') + '</div>' + flags +
+    '<div class="stat-grid" style="margin-top:var(--sp-4)">' + [['kpi.leads', e.leads], ['kpi.applied', e.applied], ['kpi.responses', e.responses], ['kpi.interviews', e.interviews], ['kpi.offers', e.offers]].map(x => '<div class="stat-tile"><div class="stat-val">' + x[1] + '</div><div class="stat-label">' + esc(t(x[0])) + '</div></div>').join('') + '</div>' +
+    '<h4 class="section-title">' + esc(t('det.weeks')) + '</h4><div class="week-grid">' + (cells || '<p class="text-muted">' + esc(t('na')) + '</p>') + '</div>' +
+    '<h4 class="section-title">' + esc(t('det.timeline')) + '</h4>' + timelineChart(cohortTimeline([e])) +
+    '<h4 class="section-title" style="margin-top:var(--sp-5)">' + esc(t('det.outcome')) + '</h4>' + outcome +
+    '<h4 class="section-title">' + esc(t('det.info')) + '</h4><dl class="kv"><dt>' + esc(t('det.id')) + '</dt><dd>' + esc(r.id) + '</dd><dt>' + esc(t('det.email')) + '</dt><dd>' + esc(r.email) + '</dd><dt>' + esc(t('det.program')) + '</dt><dd>' + esc(r.program) + '</dd><dt>' + esc(t('det.created')) + '</dt><dd>' + esc(fmtStamp(r.createdAt) || t('na')) + '</dd><dt>' + esc(t('det.lastEdit')) + '</dt><dd>' + esc(fmtStamp(r.lastEditAt) || t('na')) + '</dd><dt>' + esc(t('det.lastExport')) + '</dt><dd>' + esc(fmtStamp(r.exportedAt) || t('na')) + '</dd>' +
+    '<dt>' + esc(t('det.fileName')) + '</dt><dd>' + esc(r.file.name) + '</dd><dt>' + esc(t('det.fileDate')) + '</dt><dd>' + esc(modTxt) + '<div class="form-hint">' + esc(t('det.fileDateHint')) + '</div></dd></dl>' +
+    '<h4 class="section-title">' + esc(t('det.leads')) + ' (' + r.opps.length + ')</h4>' + (r.opps.length ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>' + esc(t('lead.org')) + '</th><th>' + esc(t('lead.role')) + '</th><th>' + esc(t('lead.status')) + '</th></tr></thead><tbody>' + leads + '</tbody></table></div>' + (r.opps.length > 100 ? '<p class="text-muted">' + esc(t('lead.more', { n: r.opps.length - 100 })) + '</p>' : '') : '<p class="text-muted">' + esc(t('na')) + '</p>');
+  $('#stu-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  $('#stu-modal [data-action=close-stu]').focus();
+}
+function closeStudent() { $('#stu-modal').classList.add('hidden'); document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+
+/* ── Exports et courriels ──────────────────────────────────── */
+function csvCell(v) { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function exportCsv() {
+  const list = filteredList();
+  const head = ['student_id', 'email', 'profile', 'program', 'status', 'leads', 'applications', 'responses', 'interviews', 'offers', 'last_export', 'missed_weeks', 'missed_week_keys', 'outcome', 'file', 'alerts'];
+  const rows = list.map(e => [e.rec.id, e.rec.email, e.profile, e.profile === '—' ? '' : e.profile.slice(0, 3), e.status, e.leads, e.applied, e.responses, e.interviews, e.offers, e.last, e.missed.length, e.missed.map(w => w.key).join(' '), e.rec.outcome ? e.rec.outcome.type : '', e.rec.file.name, e.flags.join(' ')]);
+  const csv = '\ufeff' + [head].concat(rows).map(r => r.map(csvCell).join(',')).join('\r\n');
+  download('suivi_stages_' + toISO(CTX.now) + '.csv', csv, 'text/csv;charset=utf-8');
+  toast(t('csv.done'));
+}
+function download(name, text, mime) {
+  const url = URL.createObjectURL(new Blob([text], { type: mime }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function setOf(id) { return id === 'unresolved' ? EV.filter(e => e.unresolved) : EV.filter(e => e.status === id); }
+function copyEmails(id) {
+  const list = emailsOf(setOf(id)); if (!list.length) return;
+  const txt = list.join('; ');
+  const done = () => toast(t('lt.copied', { n: list.length }));
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt, done));
+  else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, done) {
+  const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove(); if (ok) done(); else toast(t('lt.copyFail'));
+}
+function mailTo(id) {
+  const list = emailsOf(setOf(id)); if (!list.length) return;
+  const use = list.slice(0, CONFIG.emailsPerMailto);
+  if (list.length > use.length) toast(t('lt.mailMax', { n: CONFIG.emailsPerMailto }));
+  location.href = 'mailto:?bcc=' + use.map(encodeURIComponent).join(',') + '&subject=' + encodeURIComponent(t(id === 'unresolved' ? 'lt.subjectUnresolved' : 'lt.subject'));
+}
+
+/* ============================================================
+   Routage, thème, langue
+   ============================================================ */
+const VIEWS = ['overview', 'students', 'late', 'files'];
+let currentView = 'overview';
+function route(focus) {
+  let v = (location.hash || '').replace('#', ''); if (VIEWS.indexOf(v) < 0) v = 'overview';
+  currentView = v;
+  $$('.view').forEach(s => s.classList.toggle('hidden', s.id !== 'view-' + v));
+  $$('[data-view]').forEach(a => { const on = a.getAttribute('data-view') === v; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  renderAll();
+  if (focus !== false) { window.scrollTo(0, 0); const h = $('#view-' + v + ' h1'); if (h) h.focus({ preventScroll: true }); }
+}
+function renderDropzone() {
+  const has = records.size > 0;
+  $('#dropzone').classList.toggle('compact', has);
+  $('#btn-clear').classList.toggle('hidden', !(has || dupes.length || rejects.length));
+  $('#dz-title').textContent = t('dz.title');
+  $('#dz-hint').textContent = has ? t('dz.compact', { n: records.size }) : t('dz.hint');
+}
+function renderAll() {
+  renderDropzone();
+  const lateN = EV.filter(e => e.status === 'late' || e.unresolved).length, b = $('#late-badge');
+  b.textContent = lateN; b.classList.toggle('hidden', !lateN);
+  if (currentView === 'overview') renderOverview();
+  else if (currentView === 'students') renderStudents();
+  else if (currentView === 'late') renderLate();
+  else renderFiles();
+  syncSettings();
+}
+function syncSettings() {
+  fillSelect($('#set-group'), [{ v: 'profile', l: t('grp.profile') }, { v: 'program', l: t('grp.program') }], cfg.group);
+  $('#set-asof').value = cfg.asOf; $('#set-start').value = cfg.start || toISO(CTX ? CTX.startMon : defaultStart(new Date()));
+}
+function isDarkTheme() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+function updateThemeButton() { const b = $('#btnThemeToggle'), label = isDarkTheme() ? t('theme.toLight') : t('theme.toDark'); b.setAttribute('aria-label', label); b.setAttribute('title', label); }
+function initTheme() {
+  const saved = store.get(CONFIG.themeKey);
+  document.documentElement.setAttribute('data-theme', saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+}
+$('#btnThemeToggle').addEventListener('click', () => { const next = isDarkTheme() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next); store.set(CONFIG.themeKey, next); updateThemeButton(); });
+function applyStaticI18n() {
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+  $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
+  $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+  $$('[data-i18n-title]').forEach(el => { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
+  document.documentElement.lang = currentLang; updateThemeButton();
+}
+function applyLanguage(lang) {
+  currentLang = lang; store.set(CONFIG.langKey, lang); applyStaticI18n();
+  $('#btnLangFr').classList.toggle('active', lang === 'fr'); $('#btnLangEn').classList.toggle('active', lang === 'en');
+  if (CTX) renderAll();
+  if (!$('#stu-modal').classList.contains('hidden')) { const cur = lastOpenKey; if (cur) openStudent(cur); }
+}
+let lastOpenKey = '';
+$('#btnLangFr').addEventListener('click', () => applyLanguage('fr'));
+$('#btnLangEn').addEventListener('click', () => applyLanguage('en'));
+window.addEventListener('hashchange', () => route());
+
+/* ── Événements ─────────────────────────────────────────────── */
+$('#in-files').addEventListener('change', e => { ingestFiles(e.target.files, $('#chk-replace').checked); e.target.value = ''; });
+$('#in-folder').addEventListener('change', e => { ingestFiles(e.target.files, $('#chk-replace').checked); e.target.value = ''; });
+$('#btn-clear').addEventListener('click', () => { records = new Map(); dupes = []; rejects = []; recompute(); renderAll(); toast(t('dz.cleared')); });
+['dragenter', 'dragover'].forEach(ev => window.addEventListener(ev, e => { e.preventDefault(); $('#dropzone').classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => window.addEventListener(ev, e => { if (ev === 'drop' || e.target === document.documentElement || !e.relatedTarget) $('#dropzone').classList.remove('over'); }));
+window.addEventListener('drop', async e => { e.preventDefault(); const files = await filesFromDrop(e.dataTransfer); ingestFiles(files, $('#chk-replace').checked); });
+$('#set-asof').addEventListener('change', e => { cfg.asOf = e.target.value; recompute(); renderAll(); });
+$('#set-start').addEventListener('change', e => { cfg.start = e.target.value; recompute(); renderAll(); });
+$('#set-group').addEventListener('change', e => { cfg.group = e.target.value; ui.group = ''; recompute(); renderAll(); });
+$('#set-reset').addEventListener('click', () => { cfg.asOf = ''; cfg.start = ''; cfg.group = 'profile'; ui.group = ''; recompute(); renderAll(); });
+$('#flt-q').addEventListener('input', e => { ui.q = e.target.value; renderStudents(); });
+$('#flt-group').addEventListener('change', e => { ui.group = e.target.value; renderStudents(); });
+$('#flt-status').addEventListener('change', e => { ui.status = e.target.value; renderStudents(); });
+$('#flt-reset').addEventListener('click', () => { ui.q = ''; ui.group = ''; ui.status = ''; $('#flt-q').value = ''; renderStudents(); });
+$('#btn-csv').addEventListener('click', exportCsv);
+document.addEventListener('click', e => {
+  const th = e.target.closest('[data-sort]');
+  if (th) { const k = th.getAttribute('data-sort'); ui.sort = ui.sort.key === k ? { key: k, dir: -ui.sort.dir } : { key: k, dir: 1 }; renderStudents(); return; }
+  const act = e.target.closest('[data-action]');
+  if (act) {
+    const a = act.getAttribute('data-action');
+    if (a === 'close-stu') { closeStudent(); return; }
+    if (a === 'copy-emails') { copyEmails(act.getAttribute('data-set')); return; }
+    if (a === 'mail') { e.preventDefault(); if (act.getAttribute('aria-disabled') !== 'true') mailTo(act.getAttribute('data-set')); return; }
+  }
+  const row = e.target.closest('tr[data-key]');
+  if (row) { lastOpenKey = row.getAttribute('data-key'); openStudent(lastOpenKey); return; }
+  const g = e.target.closest('tr[data-group]');
+  if (g) { ui.group = g.getAttribute('data-group'); ui.status = ''; ui.q = ''; $('#flt-q').value = ''; location.hash = '#students'; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#stu-modal').classList.contains('hidden')) { closeStudent(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr.row-click')) { e.preventDefault(); e.target.click(); }
+});
+$('#stu-modal').addEventListener('click', e => { if (e.target.id === 'stu-modal') closeStudent(); });
+
+/* ── Démarrage ──────────────────────────────────────────────── */
+(function init() {
+  initTheme();
+  const f = CONFIG.folderUrl; $('#nav-folder').setAttribute('href', /^https:\/\//i.test(f) ? f : '#');
+  currentLang = store.get(CONFIG.langKey) === 'en' ? 'en' : 'fr';
+  recompute();
+  applyLanguage(currentLang);
+  route(false);
+})();
+})();
+
+</script>
+</body>
+</html>
